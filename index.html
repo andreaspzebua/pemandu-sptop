@@ -11,6 +11,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#14201B">
+<meta name="color-scheme" content="light only">
 <meta name="author" content="Andreas Zebua (taxyapper · @tax.in.talk)">
 <meta name="robots" content="index, follow, noai, noimageai">
 <link rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.id">
@@ -37,7 +38,7 @@
    Tiga warna punya tugas tetap: KUNING = nama tab lampiran, MERAH MUDA = titik yang diklik di gambar, HIJAU = jawaban.
    Satu tema terang (gambar Coretax juga terang). */
 :root{
-  color-scheme:light;
+  color-scheme:light only; /* Revisi 40: Safari 27.3+ tidak boleh menggelapkan halaman ini sendiri (Adaptive Dark Mode) */
   --paper:#EEF1EA; --sheet:#FFFFFF; --sheet-2:#F6F8F2; --ink:#14201B; --muted:#52605A;
   --line:#C9D1C6; --rule:#14201B;
   --green:#0B6B50; --green-soft:#DDF1E6; --green-line:#8CCBAE;
@@ -511,6 +512,7 @@ details.bub .bub-in{border:1.5px solid var(--info-line);border-top:0;background:
 /* Revisi 37: dua versi unduhan */
 .dlv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:10px}
 .dlv>div{background:#fff;border:1.5px solid var(--rule);padding:10px 12px;display:grid;gap:7px;align-content:space-between}
+.inapp{background:#fff;border:1.5px solid var(--rule);padding:12px 14px;display:grid;gap:8px;font-size:15px}.inapp>b{font:700 1.05rem/1.2 var(--f-display)}.inapp ol{margin:0;padding-left:1.3em;display:grid;gap:4px}.inapp [data-inmsg]:empty{display:none}
 .dlv b{font:700 1rem/1.2 var(--f-display);display:block}
 .sum1{position:absolute;left:-20000px;top:0;width:794px;min-height:1123px;box-sizing:border-box;padding:34px 38px 24px;display:flex;flex-direction:column;gap:13px;font:12.5px/1.42 var(--f-body);color:var(--ink);background:#fff}
 .sum1 h1{font:900 27px/1.05 var(--f-display);margin:0}.sum1 h2{font:700 15px/1.2 var(--f-display);margin:0 0 7px}
@@ -536,9 +538,9 @@ details.bub .bub-in{border:1.5px solid var(--info-line);border-top:0;background:
 /* Revisi 14: klip animasi (autoplay tanpa suara, berulang); versi cetak memakai gambar diam */
 .clip{display:grid;gap:6px}
 .clip video{display:block;width:100%;height:auto;border:1.5px solid var(--rule);border-radius:6px;background:#14201B}
-.clip .clip-still{display:none;width:100%;height:auto;border:1.5px solid var(--rule)}
-.clip .clip-still.on{display:block}
-@media print{.clip video{display:none!important}.clip .clip-still{display:block}}
+.clip .clip-still{display:none;gap:12px}.clip .clip-still img{display:block;width:100%;max-width:720px;height:auto;border:1.5px solid var(--rule);break-inside:avoid}
+.clip .clip-still.on{display:grid}.pdfdoc .clip-still img{max-width:600px}
+@media print{.clip video{display:none!important}.clip .clip-still{display:grid}.clip .clip-still img{max-width:150mm}}
 .krow .kline{position:relative}
 .kit{display:grid;gap:14px}.kit [hidden]{display:none!important}
 .ksug{position:absolute;left:0;top:100%;z-index:20;margin:4px 0 0;padding:0;list-style:none;width:min(560px,86vw);max-height:300px;overflow:auto;background:#fff;border:1.5px solid var(--rule);box-shadow:var(--shadow)}
@@ -617,7 +619,7 @@ details.ex.cx>summary::after{content:"Buka ▾"}details.ex.cx[open]>summary::aft
     <h1><span class="h1a">Pemandu <mark>SPT Tahunan</mark></span><span class="h1b">bagi Orang Pribadi</span> <small class="by">by <a href="https://taxyapper.my.id" target="_blank" rel="noopener">taxyapper</a><span class="ver" title="Versi pemandu">v1.0</span></small></h1>
     <p class="lede">Jawab beberapa pertanyaan, lalu ikuti langkah bergambar Coretax sesuai kondisi Anda. Untuk Wajib Pajak yang tidak menyelenggarakan pembukuan.</p>
     <div class="dl" id="dl" role="note" aria-label="Batas lapor SPT Tahunan" hidden></div>
-    <p class="note-sm">SPT 2024 ke belakang: lapor lewat DJP Online. <span class="upd">Terakhir diperbarui: <time datetime="2026-12-31">31 Desember 2026</time>.</span></p>
+    <p class="note-sm">SPT 2024 ke belakang: lapor lewat DJP Online. <span class="upd">Terakhir diperbarui: <time datetime="2027-01-01">1 Januari 2027</time>.</span></p>
   </header>
 
   <div class="tabbar" id="tabbar">
@@ -1377,7 +1379,9 @@ const KLIP = {
   'zakat':['menambah zakat di L-5 Bagian B','L-5 Bagian B, +Tambah, Zakat atau Sumbangan keagamaan',6,1500,N_ISI],
   'cek-induk':['mengecek Induk sebelum lapor','Induk Bagian B sampai K, lalu Bayar dan Lapor',8,2004,N_ID]};
 function K(k, d){ const c = KLIP[k]; return {clip:{t:'Tutorial '+c[0], name:k, cap:c[1], w:1280, h:700, sw:1812, sh:c[3], d, note:c[4]}}; }
-const clipHTML = c => `<div class="part"><div class="part-h"><b>${L(esc(c.t))}</b><span class="gtag">Gambar bergerak</span></div>${c.d?`<div class="fd">${L(c.d)}</div>`:''}<figure class="clip"><video class="clipv" muted loop playsinline preload="none" poster="img/${c.name}-poster.webp" width="${c.w}" height="${c.h + clipBand(c.w)}" aria-label="Tutorial bergerak: ${esc(c.cap)}" data-src="img/${c.name}"></video><img class="clip-still" src="img/${c.name}-cetak.webp" alt="Urutan langkah: ${esc(c.cap)}" width="${c.sw}" height="${c.sh + clipBand(c.sw)}" loading="lazy" decoding="async">${c.note === '' ? '' : `<figcaption class="fignote">${c.note||'Data contoh, bukan data wajib pajak'}</figcaption>`}</figure></div>`;
+/* Revisi 40: unduhan dan cetakan memakai satu gambar per langkah (img/<nama>-s1.webp, dst.), berurutan ke bawah */
+const CLIPN = {'buat-konsep':7,'cek-bp21':10,'cek-bpa1':5,'cek-induk':8,'cek-nppn':5,'data-keluarga':4,'harta-kas':6,'harta-kendaraan':6,'kode-otorisasi':11,'l1e-ke-l1d':10,'posting-header':6,'pph-final':6,'utang':6,'zakat':6};
+const clipHTML = c => `<div class="part"><div class="part-h"><b>${L(esc(c.t))}</b><span class="gtag">Gambar bergerak</span></div>${c.d?`<div class="fd">${L(c.d)}</div>`:''}<figure class="clip"><video class="clipv" muted loop playsinline preload="none" poster="img/${c.name}-poster.webp" width="${c.w}" height="${c.h + clipBand(c.w)}" aria-label="Tutorial bergerak: ${esc(c.cap)}" data-src="img/${c.name}"></video><div class="clip-still">${Array.from({length:CLIPN[c.name]}, (_, i) => `<img src="img/${c.name}-s${i+1}.webp" alt="Langkah ${i+1} dari ${CLIPN[c.name]}: ${esc(c.cap)}" width="${c.name === 'l1e-ke-l1d' ? 960 : 900}" height="${c.name === 'l1e-ke-l1d' ? 502 : 524}" loading="lazy" decoding="async">`).join('')}</div>${c.note === '' ? '' : `<figcaption class="fignote">${c.note||'Data contoh, bukan data wajib pajak'}</figcaption>`}</figure></div>`;
 function buildForm(){
   $('#incs').innerHTML = chkHTML(INC,'inc');
   $('#istris').innerHTML = chkHTML(ISTRI,'istri');
@@ -2792,10 +2796,10 @@ function printBarIn(){
   const card = el.querySelector('.card'); if (!card) return;
   const bar = document.createElement('div'); bar.className = 'printbar';
   bar.innerHTML = `<b>Simpan panduan ini</b>
-    <div class="dlv"><div><span><b>Versi lengkap</b><span class="note-sm">Semua langkah dengan gambar, bisa dibuka tanpa internet. Ada kode QR ke versi daringnya.</span></span><div class="row"><button type="button" class="btn go" data-exp="html">Unduh HTML</button><button type="button" class="btn ghost" data-exp="pdf">Unduh PDF</button></div></div>
-    ${derive(read()).phmt ? '' : '<div><span><b>Versi ringkas, 1 halaman</b><span class="note-sm">Jawaban Induk, urutan lampiran, dan dokumen. Kode QR-nya membuka panduan lengkap ini.</span></span><div class="row"><button type="button" class="btn go" data-exp="ringkas">Unduh ringkasan (PDF)</button></div></div>'}</div>
-    <div class="row"><button type="button" class="btn ghost" data-share>Bagikan jawaban (kode QR)</button>${TOP ? '<button type="button" class="btn ghost" id="printbtn">Cetak</button>' : ''}</div>
-    ${INAPP ? '<p class="note-sm"><b>Anda membuka pemandu dari dalam aplikasi lain</b>, jadi unduhan bisa gagal. Buka menu ⋯ di aplikasi itu, lalu pilih <b>Buka di browser</b> (Chrome atau Safari). Jawaban Anda bisa dipindahkan lewat tombol <b>Bagikan jawaban</b>.</p>' : ''}<p class="note-sm pmsg" role="status" aria-live="polite"></p><div class="share" id="sharebox" hidden></div>`;
+    ${INAPP ? `<div class="inapp"><b>Unduh lewat Safari atau Chrome</b><span>Aplikasi ini tidak bisa menyimpan berkas. Pindah dulu, jawaban Anda ikut terbawa:</span><ol><li>Ketuk <b>⋯</b> di pojok layar.</li><li>Pilih <b>Buka di browser</b>.</li><li>Ketuk tombol unduh di sana.</li></ol><span>Pilihannya tidak ada? Salin tautan ini, lalu tempel di Safari atau Chrome.</span><div class="row"><button type="button" class="btn go" data-inlink>Salin tautan</button></div><span class="note-sm" data-inmsg role="status"></span></div>` : `<div class="dlv"><div><span><b>Versi lengkap</b><span class="note-sm">Semua langkah dengan gambar, bisa dibuka tanpa internet. Ada kode QR ke versi daringnya.</span></span><div class="row"><button type="button" class="btn go" data-exp="html">Unduh HTML</button><button type="button" class="btn ghost" data-exp="pdf">Unduh PDF</button></div></div>
+    ${derive(read()).phmt ? '' : '<div><span><b>Versi ringkas, 1 halaman</b><span class="note-sm">Jawaban Induk, urutan lampiran, dan dokumen. Kode QR-nya membuka panduan lengkap ini.</span></span><div class="row"><button type="button" class="btn go" data-exp="ringkas">Unduh ringkasan (PDF)</button></div></div>'}</div>`}
+    <div class="row"><button type="button" class="btn ghost" data-share>Bagikan jawaban (kode QR)</button>${TOP && !INAPP ? '<button type="button" class="btn ghost" id="printbtn">Cetak</button>' : ''}</div>
+    <p class="note-sm pmsg" role="status" aria-live="polite"></p><div class="share" id="sharebox" hidden></div>`;
   const mb = card.querySelector('.modebar'); mb ? card.insertBefore(bar, mb) : card.appendChild(bar);
 }
 /* Salinan panduan yang bersih untuk dicetak */
@@ -2849,6 +2853,7 @@ async function buildHTML(d, say){
   let css = [...document.querySelectorAll('style')].map(s => s.textContent).join('\n');
   for (const f of ['fonts/Satoshi-Bold.woff2','fonts/Satoshi-Black.woff2']) { const u = await toURI(f); if (u) css = css.split(f).join(u.replace(/^data:[^;,]*/, 'data:font/woff2')); }
   css += `\n.xbar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--ink);color:#fff;padding:10px max(16px,env(safe-area-inset-left,0px));margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)))}
+.xbar{padding-block:12px}@media(max-width:700px){.xbar{position:static}}
 .xbar .btn{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}.xbar span{font-size:13.5px}
 .res{margin-top:18px}.annbox{overflow:visible}.annin.strip-img{min-width:0}
 @page{size:A4;margin:12mm}@media print{.xbar{display:none!important}body{background:#fff}.res{margin-top:10px}}`;
@@ -2858,12 +2863,13 @@ async function buildHTML(d, say){
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light only">
 <title>Panduan SPT Tahunan saya · ${tglID(d)}</title>
 ${gf ? `<link rel="stylesheet" href="${gf.getAttribute('href')}">` : ''}
 <style>${css}</style>
 </head>
 <body>
-<div class="xbar"><button type="button" class="btn" onclick="window.print()">Cetak / Simpan sebagai PDF</button><span>Di jendela cetak, pilih tujuan <b>Simpan sebagai PDF</b> untuk menyimpan PDF.</span></div>
+<div class="xbar"><span id="xnj">Ingin PDF? Buka menu <b>Bagikan</b> di aplikasi ini, pilih <b>Cetak</b>, lalu simpan sebagai PDF.</span><button type="button" class="btn" id="xpr" style="display:none" onclick="window.print()">Cetak / Simpan sebagai PDF</button><script>document.getElementById('xnj').style.display='none';document.getElementById('xpr').style.display='';<\/script></div>
 <div class="wrap">
 ${expHead(d, await expQR())}
 ${c.outerHTML}
@@ -2931,7 +2937,7 @@ async function buildPDF(d, say){
     let y = 0, pages = 1;
     const newPage = () => { pdf.addPage(); pages++; y = 0; };
     const isHead = b => b.classList.contains('phase-h') || b.classList.contains('lgroup'), KEEP = 'h2,h3,h4,.part-h,.fd,.nt,.subh,summary,li.step>header,thead';
-    const sel = 'p,li,tr,figure,header,h2,h3,h4,table,ul,ol,dl,div,section,aside,details,summary,fieldset';
+    const sel = 'p,li,tr,figure,.clip-still img,header,h2,h3,h4,table,ul,ol,dl,div,section,aside,details,summary,fieldset';
     for (let bi = 0; bi < blocks.length; bi++) {
       const b = blocks[bi]; if (!b.offsetHeight) continue;
       say('Membuat PDF: bagian '+(bi+1)+' dari '+blocks.length+'…');
@@ -2940,24 +2946,22 @@ async function buildPDF(d, say){
       if (y > 0 && isHead(b)) { let need = total, n = bi + 1; while (n < blocks.length && isHead(blocks[n])) need += blocks[n++].offsetHeight + GAP / k; const nx = n < blocks.length ? blocks[n].offsetHeight : 0; if ((H - y) / k < need + Math.min(nx, PH * .5) + 2 * GAP / k) newPage(); }
       /* Revisi 33: jangan memotong tepat setelah judul; judul ikut gambar atau teks sesudahnya */
       const heads = [...b.querySelectorAll(KEEP)].map(e => { const q = e.getBoundingClientRect(); return [q.top - bt, q.bottom - bt]; })
-        .concat([...b.querySelectorAll('figure,.annbox,img,tr')].map(e => { const q = e.getBoundingClientRect(); return [q.top - bt, q.bottom - bt - 4]; }));
+        .concat([...b.querySelectorAll('figure:not(.clip),.annbox,img,tr')].map(e => { const q = e.getBoundingClientRect(); return [q.top - bt, q.bottom - bt - 4]; }));
       const cuts = [...b.querySelectorAll(sel)].map(e => Math.round(e.getBoundingClientRect().bottom - bt)).filter(v => v > 0 && v < total && !heads.some(([a, z]) => v > a + 2 && v <= z + 3)).sort((a, z) => a - z);
-      const cv = await html2canvas(b, { scale:S, backgroundColor:'#ffffff', logging:false, useCORS:true, ignoreElements: e => e.classList && e.classList.contains('wrap') });
-      const sx = cv.height / total;
-      const put = (a, z) => {
-        const h = Math.max(1, Math.round((z - a) * sx)), sl = document.createElement('canvas');
-        sl.width = cv.width; sl.height = h;
-        const g = sl.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, sl.width, h); g.drawImage(cv, 0, Math.round(a * sx), cv.width, h, 0, 0, cv.width, h);
-        pdf.addImage(sl.toDataURL('image/jpeg', .8), 'JPEG', M, M + y, W, (z - a) * k, undefined, 'FAST');
+      /* Revisi 40: digambar per potongan halaman dan hanya blok ini yang disalin, supaya memori HP (terutama iPhone) cukup */
+      const skip = e => !(e.contains(b) || b.contains(e) || document.head.contains(e));
+      const put = async (a, z) => {
+        const cv = await html2canvas(b, { scale:S, y:a, height:z - a, backgroundColor:'#ffffff', logging:false, useCORS:true, ignoreElements:skip });
+        pdf.addImage(cv.toDataURL('image/jpeg', .8), 'JPEG', M, M + y, W, (z - a) * k, undefined, 'FAST'); cv.width = cv.height = 0;
       };
       let top = 0;
       while (top < total - 1) {
         const avail = (H - y) / k, rest = total - top;
-        if (rest <= avail) { put(top, total); y += rest * k; top = total; break; }
+        if (rest <= avail) { await put(top, total); y += rest * k; top = total; break; }
         if (top === 0 && total <= PH && y > 0 && avail < PH * .5) { newPage(); continue; }
         let cut = 0; for (const v of cuts) { if (v > top + 40 && v <= top + avail) cut = v; }
         if (!cut) { if (y > 0) { newPage(); continue; } cut = Math.floor(top + avail); }
-        put(top, cut); top = cut; newPage();
+        await put(top, cut); top = cut; newPage();
       }
       y += GAP; if (y >= H) newPage();
       await new Promise(r => setTimeout(r));
@@ -2985,8 +2989,8 @@ async function doExport(kind, btn){
       try { await dl.save({ filename:name, data }); say('Tersimpan: '+name+'.'+(kind === 'html' ? ' Buka berkasnya, lalu klik "Cetak / Simpan sebagai PDF" bila ingin mencetak.' : '')); }
       catch(e) { const c = e && e.code; say(c === 'declined' ? 'Unduhan dibatalkan.' : c === 'rate_limited' ? 'Masih ada permintaan unduhan yang terbuka. Tunggu sebentar, lalu coba lagi.' : c === 'host_unavailable' ? 'Aplikasi ini tidak bisa menyimpan berkas. Buka pemandu di peramban atau komputer.' : 'Unduhan tidak tersedia di tampilan ini.'); }
     } else {
-      const u = URL.createObjectURL(data), a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 30000);
-      say('Unduhan dimulai: '+name+'. Berkasnya tidak muncul? Buka pemandu ini di Chrome atau Safari, lalu coba lagi.');
+      const u = URL.createObjectURL(data), a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 6e5);
+      msg.innerHTML = `Berkas siap. Tidak tersimpan otomatis? <a href="${u}" download="${name}"><b>Ketuk di sini untuk menyimpan</b></a>.`;
     }
   } finally { EXPBUSY = false; btns.forEach(b => b.disabled = false); }
 }
@@ -3896,7 +3900,8 @@ function show(tab, anchor){
   if (tab === 'kontak') tallyLoad();
   if (tab === 'ceknppn') cnLoad();
   try { localStorage.setItem('spt2-tab', tab); } catch(e) {}
-  try { if (location.hash !== '#'+tab) history.replaceState(null,'','#'+tab); } catch(e) {}
+  /* Revisi 39: di browser dalam aplikasi (Instagram dkk.), alamat memuat jawaban supaya ikut terbawa saat dibuka di Safari/Chrome */
+  try { const hs = '#' + (INAPP && tab === 'panduan' && !missing(read()).length ? ansShort(read()) : tab); if (location.hash !== hs) history.replaceState(null,'',hs); } catch(e) {}
   const t = anchor && document.getElementById(anchor);
   if (t && t.tagName === 'DETAILS') t.open = true;
   const lx = tab === 'panduan' && L1X.fresh && document.querySelector('#res [data-l1x]'); L1X.fresh = false;
@@ -4192,9 +4197,14 @@ document.addEventListener('click', e => {
   if (tg) { show(tg.dataset.tabgo); return; }
   if (e.target.closest('[data-ceke-u]')) { CEKE.u = !CEKE.u; cekeApply(); return; }
   const sh = e.target.closest('[data-share]'); if (sh) { shareOpen(sh); return; }
+  const il = e.target.closest('[data-inlink]');
+  if (il) { const link = shareLink(ansShort(read())), m = il.closest('.inapp').querySelector('[data-inmsg]'), fail = () => { m.innerHTML = 'Tekan lama untuk menyalin: <span style="user-select:all;-webkit-user-select:all;word-break:break-all">'+esc(link)+'</span>'; };
+    try { navigator.clipboard.writeText(link).then(() => { m.textContent = 'Tautan tersalin. Tempel di Safari atau Chrome.'; }, fail); } catch(x) { fail(); } return; }
   const xp = e.target.closest('[data-exp]');
   if (xp) { doExport(xp.dataset.exp, xp); return; }
-  if (e.target.id === 'printbtn') window.print();
+  if (e.target.id === 'printbtn') { /* gambar langkah tutorial dimuat dulu, paling lama 8 detik */
+    const im = [...document.querySelectorAll('#res .clip-still img')].map(i => { i.loading = 'eager'; const x = new Image(); x.src = i.src; return x.decode().catch(() => 0); });
+    Promise.race([Promise.all(im), new Promise(r => setTimeout(r, 8000))]).then(() => window.print()); }
 });
 document.addEventListener('change', e => {
   const t = e.target;
