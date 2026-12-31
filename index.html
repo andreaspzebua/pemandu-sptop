@@ -1418,7 +1418,7 @@ function buildForm(){
     <fieldset id="fs-pk"><legend>Berapa tempat kerja Anda selama tahun pajak itu?${REQ}</legend>${seg('pk',[['satu','Satu, sepanjang tahun'],['pindah','Pindah kerja'],['banyak','Lebih dari satu sekaligus']])}</fieldset>
     <div id="pk-msg" aria-live="polite"></div>`;
   /* Revisi 27: pertanyaan lanjutan usaha (kit-usaha) dan pekerjaan bebas (kit-bebas) dipakai bersama suami dan istri (satu NPWP). kitPlace() memindahkannya ke bawah pilihan istri bila suami tidak mencentangnya. */
-  $('#fu-inc-usaha').innerHTML = `<div id="kit-usaha" class="kit"><fieldset id="fs-omzet"><legend>Berapa omzet <span id="omz-own">usaha Anda setahun (ditambah jasa keahlian, bila ada)</span>?${REQ}</legend>${seg('omzet',OMZ)}</fieldset>
+  $('#fu-inc-usaha').innerHTML = `<div id="kit-usaha" class="kit"><fieldset id="fs-omzet"><legend>Berapa omzet <span id="omz-own">usaha Anda setahun (ditambah jasa keahlian, bila ada)</span>?${REQ}</legend>${seg('omzet',OMZ)}<p class="note info" id="omz-agr" hidden><span class="nt">Melebihi hanya karena digabung?</span><span>Omzet usaha Anda sendiri belum melebihi Rp4,8 miliar, tetapi melebihi setelah dijumlahkan dengan omzet suami/istri atau perseroan perorangan Anda? Tarif 0,5% masih boleh dipakai sampai tahun pajak 2026 (PP 20/2026). Pilih <b>Baru melebihi Rp4,8 miliar</b>.</span></p></fieldset>
     <fieldset id="fs-umum"><legend>Pernah menyampaikan pemberitahuan memilih tarif umum (bukan 0,5%)?${REQ}</legend>${seg('umum',[['tidak','Tidak / tidak tahu'],['ya','Ya, sudah memilih']])}</fieldset>
     <fieldset id="fs-bayar"><legend>PPh final 0,5%-nya dibayar lewat apa?${REQ}</legend>${seg('bayar',[['sendiri','Setor sendiri','termasuk bila ada yang belum disetor'],['potong','Dipotong marketplace atau pembeli','ada bukti potong atau invoice berisi PPh'],['dua','Keduanya'],['nihil','Tidak ada','omzet setahun tidak melebihi Rp500 juta, tidak ada setoran atau potongan']])}
       <p class="note-sm">Marketplace memungut sejak 1 Oktober 2026, kecuali Anda sudah menyerahkan surat pernyataan omzet sampai Rp500 juta.</p></fieldset>
@@ -1980,7 +1980,7 @@ function buildSteps(r){
         ['Negara Kreditur','Indonesia',''],
         ['Tahun Peminjaman','2025','Tahun akad kredit'],
         ['Saldo','400.000.000','Sisa pokok per 31 Desember, bukan nilai pinjaman awal'],
-        ['Keterangan','(kosong)','Opsional. Diisi hanya bila harta terkait Program Pengungkapan Sukarela']]}]});
+        ['Keterangan','(kosong)','Opsional. Diisi hanya bila utangnya terkait Program Pengungkapan Sukarela']]}]});
   add('L-1', {t:'L-1 Bagian C: tanggungan keluarga', w:'Tab L-1 → Bagian C', pts:['Terisi otomatis dari data Unit Pajak Keluarga yang berstatus Tanggungan. Jika tidak ada tanggungan, bagian ini dibiarkan kosong.','Jika ada yang salah, perbaiki di Profil Saya, lalu hapus dan buat ulang konsep SPT.']});
   /* Revisi 8. (1) Bukti potong selain penghasilan pekerjaan kadang ikut masuk L-1 Bagian D, dan bisa hanya sebagian: barisnya dihapus dan penghasilannya dilaporkan di lampiran yang sesuai.
      (2) Istri dari satu pemberi kerja (NPWP gabung): baris istri di Bagian D dan E dicatat, dihapus, lalu diisi di L-2 Bagian A.
@@ -2138,7 +2138,7 @@ function buildSteps(r){
         '<b>NPWP Sumber Penghasilan</b>: NIK atau NPWP pemberi penghasilan. <b>Nama Sumber Penghasilan</b> mengikuti nomor itu. Kedua kolom tidak bertanda bintang'+(l2bEx ? '.' : '; pada contoh diisi tanda hubung.'),
         '<b>Penghasilan Bruto</b>: nilai yang Anda terima, dalam rupiah.',
         'Klik <b>Simpan</b>. Ulangi +Tambah untuk jenis atau pemberi lain.'][i]])}],
-    note: [r.nobHarta.length ? {k:'warn', t:r.nobHarta.map(n => n.nm).join(' dan ')+': simpan buktinya', d:'Akta hibah atau surat keterangan waris. Hartanya yang masih Anda miliki pada akhir tahun pajak dicatat di L-1 Bagian A.'} : null,
+    note: [r.nobHarta.length ? {k:'warn', t:r.nobHarta.map(n => n.nm).join(' dan ')+': simpan buktinya', d:({hibah:'Akta hibah', waris:'Surat keterangan waris'}[r.nobHarta.length === 1 ? r.nobHarta[0].id : ''] || 'Akta hibah atau surat keterangan waris')+'. Hartanya yang masih Anda miliki pada akhir tahun pajak dicatat di L-1 Bagian A.'} : null,
       (r.nobDiv || !r.nob.length) ? {k:'info', t:'Dividen', d:'Hanya dividen yang memenuhi syarat investasi yang dilaporkan di sini. Yang tidak memenuhi syarat: dividen dalam negeri dilaporkan di L-2 Bagian A, dividen luar negeri di L-2 Bagian C.'} : null],
     post:['Jumlah Bagian B masuk ke Induk '+Q('14d')+'.']});
 
@@ -2431,7 +2431,9 @@ const L1X = {jp:'', q:'', c:'', pb:'', ow:'', open:false, res:null, prev:null};
 const L1X_BOX = '<details class="ex cx l1x" data-l1x><summary><span>Ada bukti potong lain di L-1 Bagian E? Tambahkan di sini</span></summary><div class="ex-in"></div></details>'.replace('L-1 Bagian E', L('L-1 Bagian E'));
 const L1JP = {'21-':'PPh Pasal 21','22-':'PPh Pasal 22','24-':'PPh Pasal 23'};
 /* Revisi 29: PPh Pasal 22 impor tidak punya kode, jadi ditawarkan sebagai pilihan sendiri. Memilihnya = mencentang #impor */
-const L1IMP = 'PPh Pasal 22 impor', IMP_RE = /\b(impor|pib|ntpn|bea|cukai|kiriman|luar negeri)/i;
+/* Revisi 43: bunga bank tidak ada di daftar kode DJP (KN), jadi dijawab langsung */
+const BUNGA_RE = /\b(deposito|tabungan|giro|bunga bank)\b/i, BUNGA_TX = 'Bunga deposito dan tabungan adalah PPh final yang dipotong bank. Tempatnya di L-2 Bagian A, dan bukan kredit pajak.';
+const L1IMP = 'PPh Pasal 22 impor', IMP_RE = /\b(impor|pib|ntpn|bea(?! ?siswa)|cukai|kiriman|luar negeri)/i;
 const l1xAsk = i => i.k === 'SW' ? [['ya',ASKQ.SW[1],ASKQ.SW[2]],['tidak',ASKQ.SW[3],ASKQ.SW[4]]] : CBOPT(i);
 /* Jawaban seandainya kode ini ditambahkan, termasuk centang penghasilan yang ikut terpasang */
 function l1xTry(){
@@ -2464,7 +2466,7 @@ function l1xList(){
   const imp = (!L1X.jp || L1X.jp === '22-') && (q ? IMP_RE.test(q) : L1X.jp === '22-');
   ul.hidden = !(a.length || imp) || !!L1X.c;
   ul.innerHTML = L1X.c ? '' : (imp ? `<li><button type="button" data-l1pick="${L1IMP}"><b>Impor</b><span>${L1IMP} (PIB atau bukti bayar NTPN, tanpa kode)</span></button></li>` : '') + a.slice(0,40).map(c => `<li><button type="button" data-l1pick="${c}"><b>${c}</b><span>${esc(kodeInfo(c).nm)}</span></button></li>`).join('');
-  msg.innerHTML = L1X.c || !q || a.length || imp ? '' : /^28/.test(q) ? `Kode berawalan 28 adalah PPh final. Tempatnya di ${L('L-2 Bagian A')}, bukan di ${L('L-1 Bagian E')}.` : 'Tidak ada yang cocok. Coba kata lain, atau periksa kolom Jenis Pajak yang dipilih.';
+  msg.innerHTML = L1X.c || !q || a.length || imp ? ''  : BUNGA_RE.test(q) ? L(BUNGA_TX) : /^28/.test(q) || cbFind(q).some(c => c.startsWith('28-')) ? `${/^28/.test(q) ? 'Kode berawalan 28 adalah' : 'Penghasilan ini dikenai'} PPh final. Tempatnya di ${L('L-2 Bagian A')}, bukan di ${L('L-1 Bagian E')}.` : 'Tidak ada yang cocok. Coba kata lain, atau periksa kolom Jenis Pajak yang dipilih.';
 }
 function l1xOut(){
   const el = document.querySelector('[data-l1out]'); if (!el) return;
@@ -3027,14 +3029,13 @@ function render0(){
   const r = derive(read()), el = $('#res');
   el.classList.remove('mode-step','mode-all','wz-in');
   if (!r.ready) { el.innerHTML = `<div class="card pop miss"><h2>Masih ada pertanyaan wajib yang kosong</h2><ul style="padding-left:1.2em">${r.miss.map(m=>`<li>${esc(m[1])}</li>`).join('')}</ul><div class="row"><button type="button" class="btn go" data-tabgo="pertanyaan">← Lengkapi pertanyaan</button></div></div>`; return; }
-  if (r.phmt) { el.innerHTML = phmtHTML(r); return; }
   if (r.blok && !r.wifeBlock) { el.innerHTML = bukuHTML(r) + nppnLagi(r); return; }
   if (r.wifeBlock) { el.innerHTML = `<div class="card pop"><p class="kicker">Wanita kawin · NPWP gabung dengan suami</p><h2>${r.nihil ? 'Harta dan utang' : 'Penghasilan'} Anda dilaporkan di SPT suami</h2>
     <p>Suami Anda berpenghasilan dan NPWP Anda bergabung dengan suami. Dalam keadaan ini Anda tidak menyampaikan SPT Tahunan sendiri: penghasilan, harta, dan utang Anda dilaporkan di SPT Tahunan suami sebagai kepala keluarga.</p>
     <ul style="padding-left:1.2em;display:grid;gap:6px">
       ${r.nihil ? '' : '<li>PTKP di bukti potong Anda tetap <b>TK/0</b> (Pasal 9 ayat (2) huruf a PMK 168/2023).</li>'}
       <li>Untuk menyusun panduan SPT suami, pilih status <b>Kawin</b> di pertanyaan 1, lalu isi penghasilan suami dan penghasilan Anda di kartu "Penghasilan istri".</li>
-      <li>Ingin melapor sendiri? Itu hanya bisa bila ada perjanjian pisah harta atau Anda memilih menjalankan kewajiban pajak terpisah. Jawab <b>Ya</b> pada pertanyaan pisah harta untuk melihat panduan PH/MT.</li></ul>
+      <li>Ingin melapor sendiri? Itu hanya bisa bila ada perjanjian pisah harta atau Anda memilih menjalankan kewajiban pajak terpisah. Pilih <b>Pisah harta / memilih terpisah</b> di pertanyaan 1 untuk melihat panduan PH/MT.</li></ul>
     <div class="row"><button type="button" class="btn go" data-tabgo="pertanyaan">← Ubah jawaban</button></div></div>`; return; }
   const rows = induk(r).map(([q,t,a,cls])=>{
     const tag = a === 'Ya' ? `<span class="ya">Ya</span>` : a === 'Tidak' ? `<span class="tdk">Tidak</span>` : cls === 'opt' ? `<span class="opt">${esc(a)}</span>` : `<b>${L(esc(a))}</b>`;
@@ -3134,57 +3135,6 @@ const reinvHTML = () => `<div class="card pop" id="reinv-next"><p class="kicker"
       <li>Laporan selesai bila kasusnya berstatus <b>Kasus Ditutup</b>. Arsipnya ada di <b>Portal Saya → Dokumen Saya</b>.</li></ol>
     <p><a href="${REINV_URL}" target="_blank" rel="noopener">Panduan DJP: Cara Lapor Realisasi Investasi pada Aplikasi Coretax (PDF)</a></p></div>`;
 
-/* ============ TUTORIAL PH/MT (Revisi 3, masih berupa teks; sumber: panduan DJP PH/MT) ============ */
-function phmtHTML(r){
-  const t = r.s.tanggungan, kode = 'K/I/' + t;
-  const ST = [
-    {t:'Bereskan data keluarga lebih dulu', w:'Portal Saya → Profil Saya → Informasi Umum → Edit → Unit Pajak Keluarga', pts:[
-      'Data SPT ditarik mengikuti susunan Unit Pajak Keluarga. Bila keliru, bukti potong pasangan ikut masuk ke SPT Anda.',
-      '<b>Di akun suami:</b> NIK istri berstatus <b>Kepala Unit Keluarga Lainnya (PH/MT/HB)</b>, bukan Tanggungan.',
-      '<b>Di akun istri:</b> status dirinya <b>Kepala Keluarga Lainnya (PH/MT)</b>. Isi NIK suami dan nomor Kartu Keluarga di Informasi Umum, klik <b>Validasi data terbaru ke Dukcapil</b>, centang pernyataan, lalu Submit.',
-      'Anak dan tanggungan lain tetap berstatus Tanggungan di akun kepala keluarga.']},
-    {t:'Buat konsep SPT dan lengkapi Header', w:'SPT → Konsep SPT → Buat Konsep SPT', pts:[
-      'Suami dan istri masing-masing membuat konsep SPT di akunnya sendiri.',
-      'Header: metode <b>Pencatatan</b>, pilih sumber penghasilan Anda sendiri. '+MUST('Klik Posting SPT')+' sebelum mengisi apa pun.']},
-    {t:'Pilih status perpajakan suami-istri', w:'Induk → A. Identitas Wajib Pajak', pts:[
-      Q('A.7','Status kewajiban perpajakan suami dan istri')+': pilih <b>Pisah Harta (PH)</b> atau <b>Memilih Terpisah (MT)</b>.',
-      Q('A.8')+'NIK/NPWP pasangan muncul. Periksa kebenarannya.',
-      'Setelah dipilih, tab L-4 terbuka.'], lamp:['L-4 Bagian B']},
-    {t:'Jawab Bagian B untuk penghasilan Anda sendiri', w:'Induk → B', pts:[
-      'Pertanyaan '+Q('1.a')+'sampai '+Q('1.d')+'dijawab hanya untuk penghasilan Anda. Penghasilan pasangan tidak dimasukkan di sini.',
-      'Lampiran penghasilan (L-1 Bagian D, L-3B, L-3A-4, L-2) diisi dengan cara yang sama seperti SPT biasa.',
-      '<b>Punya usaha UMKM 0,5%?</b> Batas omzet Rp500 juta setahun yang tidak kena pajak berlaku untuk '+MUST('masing-masing suami dan istri')+'. Tiap orang mengisi omzet usahanya sendiri di L-3B Bagian A SPT-nya sendiri, dan PPh final 0,5% dihitung dari omzetnya di atas Rp500 juta.']},
-    {t:'Bagian C terkunci, pajak diambil dari L-4', w:'Induk → C', pts:[
-      Q('5','PTKP')+': terkunci pada '+ANS(true,'-/-')+' dengan nilai 0.',
-      Q('6','Penghasilan Kena Pajak')+': 0.',
-      Q('7','PPh terutang')+': terisi otomatis dari L-4 Bagian B.']},
-    {t:'Bersihkan data pasangan di L-1', w:'Tab L-1 → Bagian C, D, E', pts:[
-      'L-1 Bagian D dan L-1 Bagian E: bila penghasilan atau bukti potong pasangan ikut muncul, <b>hapus</b>. Semua data pasangan dipindahkan ke L-4 Bagian B.',
-      'L-1 Bagian C: pasangan tidak muncul sebagai tanggungan.',
-      'L-1 Bagian A dan L-1 Bagian B (harta dan utang) diisi seperti biasa. Wajib '+MUST('minimal satu harta')+'.']},
-    {t:'Isi L-4 Bagian B: penghitungan PPh suami-istri', w:'Tab L-4 → Bagian B', pts:[
-      '<b>Penghasilan bruto</b> suami dan istri: isi seluruhnya, termasuk yang final dan yang bukan objek pajak.',
-      '<b>Penghasilan neto</b>: hanya dari penghasilan yang tidak final. Neto Anda terisi dari Induk '+Q('2')+'; neto pasangan Anda ketik sesuai SPT pasangan.',
-      '<b>PTKP gabungan</b>: pilih '+ANS(true,kode)+' (kawin, penghasilan istri digabung, '+t+' tanggungan).',
-      'Sistem menghitung PPh atas penghasilan gabungan, lalu membaginya <b>sebanding dengan neto</b> masing-masing. Bagian Anda masuk ke Induk '+Q('7')+'.',
-      'Pasangan hanya berpenghasilan final atau bukan objek pajak? Brutonya tetap diisi, netonya 0, dan PTKP gabungan menjadi K/'+t+'.'],
-      tbl:[['Neto suami','200.000.000','Contoh dari panduan DJP'],['Neto istri','300.000.000',''],['PTKP gabungan K/I/1','117.000.000',''],['PPh atas penghasilan gabungan','64.750.000','Tarif Pasal 17 atas Rp383.000.000'],['Bagian suami (200/500)','25.900.000','Masuk ke Induk nomor 7 SPT suami'],['Bagian istri (300/500)','38.850.000','Masuk ke Induk nomor 7 SPT istri']]},
-    {t:'Cek hasil, lalu Bayar dan Lapor', w:'Tab Induk → D, E, K', pts:[
-      Q('10a')+'hanya memuat bukti potong Anda sendiri.',
-      Q('11a')+'menunjukkan kurang atau lebih bayar bagian Anda. SPT suami-istri PH/MT sering kurang bayar; siapkan dananya.',
-      'Centang pernyataan, Simpan Konsep, lalu Bayar dan Lapor. Bila muncul pilihan perpanjangan jangka waktu, pilih <b>Tidak</b> kecuali Anda memang memperpanjang.',
-      'Tanda tangani dengan Kode Otorisasi DJP. Bila kurang bayar, kode billing terunduh otomatis.']}
-  ];
-  return `<div class="card pop"><p class="kicker">Pisah harta (PH) / memilih terpisah (MT)</p><h2>Panduan SPT suami-istri PH/MT</h2>
-    <p>Suami dan istri melapor SPT Tahunan <b>masing-masing</b>. Pajaknya dihitung dari penghasilan neto gabungan, lalu dibagi sebanding dengan neto masing-masing di ${L('L-4 Bagian B')}.</p>
-    <div class="note info"><span class="nt">Cara hitungnya</span><span>Neto suami + neto istri, dikurangi PTKP gabungan (${kode}), dikenai tarif progresif, lalu PPh-nya dibagi sesuai porsi neto masing-masing.</span></div>
-    <div class="note warn"><span class="nt">Tutorial versi teks</span><span>Langkah bergambar untuk PH/MT belum tersedia. Urutan di bawah mengikuti panduan DJP untuk Wajib Pajak PH/MT. Lampiran penghasilan, harta, dan utang diisi sama seperti SPT biasa.</span></div>
-    <div class="legend"><span><span class="lamp">L-4</span> nama tab lampiran</span><span><span class="ans">Ya</span> jawaban untuk Anda</span><span><span class="qno">7</span> nomor pertanyaan di Induk</span></div></div>
-  <section class="phase"><div class="phase-h"><span class="pn">PH/MT</span><div><h2>Langkah khusus suami-istri PH/MT</h2><p>${ST.length} langkah. Dikerjakan di akun suami dan di akun istri.</p></div></div>
-    <ol class="steps">${ST.map((st,i)=>stepHTML(st,String(i+1),r)).join('')}</ol></section>
-  <div class="card"><div class="sec-h"><h2>Tonton tutorial resmi DJP</h2></div>${vidHTML(VID.filter(v=>['duk','posting','bayar'].includes(v.id)))}</div>`;
-}
-
 /* ============ TAB AKUN, BUKTI POTONG SAYA, NILAI HARTA (dulu satu tab Bekal lapor) ============ */
 function renderBekal(){
   const V = id => VID.filter(v => id.includes(v.id));
@@ -3203,7 +3153,7 @@ function renderBekal(){
     ${vidHTML(V(['aktivasi','lupa']))}
     <h3>2. Kode Otorisasi DJP dan passphrase</h3>
     <p>Kode Otorisasi DJP adalah tanda tangan elektronik Anda di Coretax. Saat membuatnya, Anda menentukan <b>passphrase</b> (kata sandi tanda tangan). Passphrase inilah yang diminta di langkah terakhir pelaporan SPT, jadi catat baik-baik.</p>
-    <ul class="plain"><li>Passphrase minimal 8 karakter, berisi huruf besar, huruf kecil, angka, dan karakter khusus.</li><li>Cek statusnya di Portal Saya → Profil Saya → Nomor Identifikasi Eksternal → Sertifikat Digital. Status harus <b>VALID</b>.</li><li>Belum punya, atau lupa passphrase? Ikuti animasi atau video di bawah untuk membuat yang baru.</li></ul>
+    <ul class="plain"><li>Passphrase minimal 8 karakter, berisi huruf besar, huruf kecil, angka, dan karakter khusus.</li><li>Cek statusnya di Portal Saya → Profil Saya → Nomor Identifikasi Eksternal → Sertifikat Digital. Status harus <b>VALID</b>.</li><li>Belum punya, atau lupa passphrase? Ikuti tutorial atau video di bawah untuk membuat yang baru.</li></ul>
     ${clipHTML({t:'Tutorial membuat Kode Otorisasi DJP dan mengecek statusnya', name:'kode-otorisasi', cap:'Portal Saya, Permintaan Kode Otorisasi, passphrase, lalu status VALID', w:1280, h:700, sw:1812, sh:3012, note:''})}
     ${vidHTML(V(['kodjp']))}
     <p class="kontak"><b>Ada kendala?</b> Hubungi Kring Pajak <b>1500200</b> atau datang ke KPP terdekat.</p></div>`;
@@ -3302,7 +3252,7 @@ const CBIMG = {
   UMKM:['l3b-a','L-3B Bagian A',[]], UMKMF:['l3b-a','L-3B Bagian A',[]], L2A:['l2a-final','L-2 Bagian A',[]], EMB:['l1-lain-form','L-1 Bagian A, jendela +Tambah Harta Lainnya',[]]};
 const cbNorm = t => String(t).toLowerCase().replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
 /* Kata sehari-hari yang tidak ada di nama resmi objek pajak */
-const CBSYN = {'21-100-20':'freelance freelancer pekerja lepas jasa afiliator affiliate shopee tiktok komisi','21-100-09':'afiliator affiliate shopee komisi freelance','21-100-33':'youtuber selebgram tiktoker konten kreator endorse penyanyi','21-100-07':'bidan psikolog','21-100-18':'guru dosen trainer narasumber pembicara honor mengajar','21-100-05':'insurance prudential','21-100-23':'makelar calo broker reseller','21-100-01':'karyawan gaji a1 a2 bpa1 bpa2','21-100-02':'pensiunan taspen asabri','21-401-02':'bpjs ketenagakerjaan jht','21-401-01':'phk','28-405-01':'doorprize giveaway','28-403-02':'kontrakan ruko rumah kios gudang','24-100-02':'rental mobil alat kendaraan','24-105-01':'fintech pinjol','28-406-01':'jual saham bei','28-419-01':'saham','28-404-01':'deposito tabungan bank','22-102-02':'shopee tokopedia tiktok shop lazada','22-102-01':'shopee tokopedia tiktok shop lazada','28-402-01':'jual tanah rumah properti'};
+const CBSYN = {'21-100-20':'freelance freelancer pekerja lepas jasa afiliator affiliate shopee tiktok komisi','21-100-09':'afiliator affiliate shopee komisi freelance','21-100-33':'youtuber selebgram tiktoker konten kreator endorse penyanyi','21-100-07':'bidan psikolog','21-100-18':'guru dosen trainer narasumber pembicara honor mengajar','21-100-05':'insurance prudential','21-100-23':'makelar calo broker reseller','21-100-01':'karyawan gaji a1 a2 bpa1 bpa2','21-100-02':'pensiunan taspen asabri','21-401-02':'bpjs ketenagakerjaan jht','21-401-01':'phk','28-405-01':'doorprize giveaway','28-403-02':'kontrakan ruko rumah kios gudang','24-100-02':'rental mobil alat kendaraan','24-105-01':'fintech pinjol','28-406-01':'jual saham bei','28-419-01':'saham','22-102-02':'shopee tokopedia tiktok shop lazada','22-102-01':'shopee tokopedia tiktok shop lazada','28-402-01':'jual tanah rumah properti'};
 function cbFind(q){
   const d = q.replace(/\D/g,''), t = cbNorm(q);
   if (d && !/[a-z]/i.test(q)) return kAll().filter(c => c.replace(/-/g,'').startsWith(d));
@@ -3320,6 +3270,7 @@ function cbRow(){
 function cbList(){
   const q = $('#cb-in').value.trim(), el = $('#cb-list'), msg = $('#cb-msg');
   if (IMP_RE.test(q)) msg.innerHTML = `PPh Pasal 22 impor tidak punya kode bukti potong. <button type="button" class="fixbtn" data-cbimp>Lihat tabel barang impor</button>`;
+  else if (BUNGA_RE.test(q)) msg.innerHTML = L(BUNGA_TX);
   else msg.textContent = '';
   if (!q) { el.hidden = true; el.innerHTML = ''; return; }
   const a = cbFind(q);
@@ -3980,6 +3931,7 @@ function sync(){
   $('#fs-omzetb').hidden = s.nppn === 'tidak' || E.has('usaha'); $('#nppn-no').hidden = s.nppn !== 'tidak'; $('#nppn-cek').hidden = s.nppn !== 'belum';
   $('#fs-norma').hidden = !['ya','belum'].includes(s.nppn) || omzOf(s) === 'gt'; $('#fs-normau').hidden = s.umum !== 'ya' || s.omzet === 'gt';
   ['norma','normau'].forEach(k => { $('#'+k+'-msg').textContent = $('#'+k).value.trim() && !s[k] ? 'Isi angka 1 sampai 100, misalnya 50 atau 32,5.' : ''; });
+  $('#omz-agr').hidden = s.omzet !== 'gt';   /* Revisi 43: peralihan PP 20/2026 Pasal II, hanya untuk yang lewat batas karena agregasi */
   $('#fs-umum').hidden = s.omzet === 'gt'; $('#fs-bayar').hidden = s.omzet === 'gt' || s.umum === 'ya';
   $('#afil-box').hidden = !s.afil; $('#impor-box').hidden = !s.impor;
   $('#afcara-box').hidden = s.afu !== 'tidak';
