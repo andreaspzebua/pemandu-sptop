@@ -152,7 +152,7 @@ const PHMT = (() => {
       lam.items.splice(akhir + 1, 0, {grp:'L-4', d:'Pajak suami dan istri dihitung bersama, lalu dibagi.'},
         {t:'L-4 Bagian B: hitung PPh suami dan istri', w:'Tab L-4 → Bagian B', img:'pm-l4b',
           pre:['Pajak dihitung dari neto gabungan, lalu dibagi sebanding dengan neto masing-masing.'],
-          hl:[[51,21,48,7.4,'<b>Penghasilan Bruto</b> suami dan istri: diketik sendiri. Isi seluruh penghasilan setahun, '+MUST('termasuk yang final dan bukan objek pajak')+'.'+(r.s.psg === 'none' ? ' '+Pp+' tidak punya penghasilan sama sekali: isi 0.' : '')],
+          hl:[[51,21,48,7.4,'<b>Penghasilan Bruto</b> suami dan istri: diketik sendiri. Isi seluruh penghasilan setahun, '+MUST('termasuk yang final dan bukan objek pajak')+'.'+(r.s.psg === 'none' ? ' '+Pp+' tidak punya penghasilan sama sekali: isi 0. Bila angka 0 ditolak Coretax, isi 1.' : '')],
             [51,28.6,22.6,15.6,'Neto <b>Anda</b> terisi otomatis dari Induk '+Q('2')+'dan '+Q('4')+'.'],
             [76.6,28.6,22.6,15.6, nol ? 'Neto <b>'+p+'</b>: isi <b>0</b> di kedua baris, karena '+p+(r.s.psg === 'final' ? ' hanya punya penghasilan final.' : ' tidak punya penghasilan yang dikenai pajak.') : 'Neto <b>'+p+'</b>: salin dari Induk SPT '+p+' '+Q('2')+'dan '+Q('4')+'. Penghasilan final dan bukan objek pajak tidak dimasukkan.'],
             [51,59,48,7.4,'<b>PTKP gabungan</b>: '+(g.code === '-/-' ? 'suami dan istri tidak punya penghasilan yang dikenai tarif umum, jadi pajaknya tetap 0 apa pun pilihannya.' : 'pilih '+ANS(true, g.code)+' = '+rp(g.amt)+'. Samakan di SPT '+p+'.')],
