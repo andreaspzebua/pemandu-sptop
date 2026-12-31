@@ -609,6 +609,32 @@ details.ex.cx>summary::after{content:"Buka ▾"}details.ex.cx[open]>summary::aft
 .nin::placeholder{color:#9AA59F;font-weight:500}
 #fs-norma .kline,#fs-normau .kline{display:flex;gap:8px;align-items:center}
 .ex-in ul.clist,.ex-in ul.zl{padding:0;gap:0}
+/* ===== PH/MT  ===== */
+.pmc{display:grid;gap:12px;border:2px solid var(--ink);border-radius:12px;padding:14px;background:var(--paper);min-width:0}
+.pmc h4{margin:0;font:900 17px var(--f-display)}
+.pmc-t{width:100%;border-collapse:collapse;table-layout:fixed}
+.pmc-t th,.pmc-t td{border:0;border-bottom:1px solid var(--rule);padding:7px 5px;text-align:right;font-size:14px;vertical-align:middle;overflow-wrap:anywhere;background:none;color:inherit}
+.pmc-t th{font:700 13px var(--f-mono);text-transform:none;letter-spacing:0}
+.pmc-t th:first-child,.pmc-t td:first-child{text-align:left;width:38%}
+.pmc-t td b{font:700 14px var(--f-mono)}
+.pmc-t small{display:block;font-size:12px;opacity:.75}
+.pmc-t input,.pmc-t select{width:100%;min-width:0;box-sizing:border-box;font:16px var(--f-mono);text-align:right;padding:9px 7px;border:1.5px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink)}
+.pmc-t tr.hs td{background:var(--yellow);color:#14201B;font-weight:700}
+.pmbar{display:grid;gap:10px;border-top:1.5px solid var(--rule);padding-top:12px}
+.pmg{position:absolute;inset:0;container-type:inline-size}
+.annin:has(>.pmg) .mk{pointer-events:none}
+.pmg-c,.pmg-s{position:absolute;box-sizing:border-box;margin:0;border:0;border-radius:3px;background:transparent;font:400 1.62cqw/1 var(--f-body,sans-serif);color:#4a545e;text-align:right}
+.pmg-c{display:flex;align-items:center;justify-content:flex-end;padding:0 1.4cqw;min-width:0;white-space:nowrap}
+.pmg:not(.live) span.pmg-c{visibility:hidden}
+.pmg.live .pmg-c{background:#fff}.pmg.live .pmg-c.ab{background:#E7EBED}
+.pmg-c.ki{justify-content:flex-start;right:auto;padding-left:1.1cqw}.pmg.live .pmg-c.ki{width:34%!important}
+.pmg-s{opacity:0;cursor:pointer;appearance:none}
+.pmg input.pmg-c{cursor:text}.pmg input.pmg-c:hover{box-shadow:0 0 0 1.5px var(--ink)}
+.pmg input.pmg-c:focus,.pmg-s:focus+*{outline:0}.pmg input.pmg-c:focus{background:#fff;box-shadow:0 0 0 2.5px var(--ink);color:#14201B}
+.pmg-h{margin:0 0 6px}
+@media (max-width:560px){.pmc{padding:12px 10px}.pmc-t,.pmc-t thead,.pmc-t tbody{display:block}.pmc-t tr{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--rule)}
+  .pmc-t th,.pmc-t td{border:0;padding:5px 3px}.pmc-t th:first-child{display:none}.pmc-t th,.pmc-t tbody td:not(:first-child){text-align:right}.pmc-t td:first-child,.pmc-t td[colspan]{width:auto;grid-column:1/-1}.pmc-t td:first-child{padding-bottom:0}
+  .pmc-t input,.pmc-t select{padding:9px 6px}}
 </style>
 </head>
 <body>
@@ -798,6 +824,7 @@ details.ex.cx>summary::after{content:"Buka ▾"}details.ex.cx[open]>summary::aft
     <p>Kode program, tampilan, dan logika pemandu: hak cipta dilindungi, tidak berlisensi terbuka. Penyalinan situs, penggunaan untuk melatih atau mengisi model AI, dan pengambilan data otomatis tanpa izin tertulis tidak diperkenankan. Gambar tangkapan layar Coretax tetap milik Direktorat Jenderal Pajak; tanda dan susunan langkahnya karya taxyapper. Izin lain: <span style="user-select:all">taxyapper@gmail.com</span>.</p>
   </footer>
 </div>
+<script src="js/phmt.js"></script>
 <script>
 /* ============ DATA: ubah bagian ini bila aturan atau tampilan Coretax berubah ============ */
 /* Ukuran gambar [lebar, tinggi] dalam piksel. Nama = nama file di folder img/ (tanpa .webp). */
@@ -1996,19 +2023,21 @@ function buildSteps(r){
   const trashD = [cekOn && 'penghasilannya sudah dilaporkan di lampiran penghasilan lain, misalnya pekerjaan bebas atau penghasilan dalam negeri lainnya;',
     r.istriSatu && 'barisnya milik pemberi kerja istri (lihat kotak biru di atas);',
     'Anda tidak merasa menerima penghasilan itu dan tidak mengenali bukti potongnya. Hapus penghasilannya di sini dan bukti potongnya di L-1 Bagian E.'].filter(Boolean);
-  const trashFig = (sec, txt) => ({t:'Menghapus baris: letak ikon tempat sampah', img: (r.istriSatu ? 'l1-istri-hapus-' : 'l1-hapus-') + sec.toLowerCase(), cap: (r.istriSatu ? 'contoh dari materi DJP tentang penghasilan istri' : 'contoh dari materi DJP') + ', Bagian ' + sec,
+  const trashFig = (sec, txt) => ({t:'Menghapus baris: letak ikon tempat sampah', img: (r.istriSatu || (r.phmt && !r.wife) ? 'l1-istri-hapus-' : 'l1-hapus-') + sec.toLowerCase(), cap: (r.istriSatu || (r.phmt && !r.wife) ? 'contoh dari materi DJP tentang penghasilan istri' : 'contoh dari materi DJP') + ', Bagian ' + sec,
     d: '', nn:1,
     hl:[sec === 'D' ? [0.3,75.4,8.2,19.9,txt] : [0.3,72.8,8.2,26.7,txt]]});
   /* Revisi 12: kotak "Hapus hanya jika" dengan tiga kondisi bercentang. Centang dipakai bersama di Bagian D dan E (HZ).
      Istri dari satu pemberi kerja: kondisi 3 tercentang otomatis. Cara menghapus baru tampil bila ada yang dicentang. */
-  const hzIstri = r.married && !r.wife && !r.phmt && r.istriCat !== 'gabung';
+  const hzIstri = r.married && !r.wife && !r.phmt && r.istriCat !== 'gabung', hzPas = r.phmt ? (r.wife ? 'suami' : 'istri') : '';   /* Revisi 41: hzPas = pemilik baris yang dihapus pada PH/MT */
   /* Revisi 27: kondisi 3 dihitung ulang setiap kali golongan penghasilan istri berubah, supaya centang lama tidak tertinggal */
-  if (HZ_CAT !== r.istriCat) { HZ_CAT = r.istriCat; HZ.delete('3'); HZ_TOUCH.delete('3'); }
+  const hzCat = hzPas ? 'pm-'+hzPas : r.istriCat;
+  if (HZ_CAT !== hzCat) { HZ_CAT = hzCat; HZ.delete('3'); HZ_TOUCH.delete('3'); }
   if (r.istriSatu && !HZ_TOUCH.has('3')) HZ.add('3');
-  if (!hzIstri) HZ.delete('3');
+  if (!hzIstri && !hzPas) HZ.delete('3');
   const HZI = [['1','Anda tidak merasa menerima penghasilan tersebut (bukti potong salah atau ganda)',''],
     ['2','Penghasilan tersebut sudah atau akan dilaporkan di lampiran lain',strayLamps.length ? 'Untuk Anda: '+strayLamps.join(', ')+'.' : 'Misalnya pekerjaan bebas (NPPN), usaha UMKM, atau penghasilan dalam negeri lainnya.'],
-    hzIstri && ['3','Penghasilan istri dari satu pemberi kerja', r.istriSatu ? 'Tercentang otomatis karena jawaban Anda di pertanyaan penghasilan istri.' : 'Hanya bila istri bekerja di satu pemberi kerja saja.']].filter(Boolean);
+    hzIstri && ['3','Penghasilan istri dari satu pemberi kerja', r.istriSatu ? 'Tercentang otomatis karena jawaban Anda di pertanyaan penghasilan istri.' : 'Hanya bila istri bekerja di satu pemberi kerja saja.'],
+    hzPas && ['3','Penghasilan atau bukti potong milik '+hzPas+' (PH/MT)','Dilaporkan di SPT '+hzPas+' sendiri. Biasanya ikut muncul karena '+hzPas+' masih berstatus Tanggungan di Unit Pajak Keluarga.']].filter(Boolean);
   const hzBox = sec => L(`<div class="note bad hz" data-hz-sec="${sec}"><span class="nt">Hapus data L-1 Bagian ${sec} hanya jika:</span>${sec === 'D' && cekOn ? `
     <span>Bagian D hanya untuk penghasilan dari pekerjaan, sebagai pegawai tetap atau tidak tetap${r.l1dLain ? ', dan penghasilan '+r.lainNm+' yang Anda pilih laporkan di sini' : ''}.${strayKd.length || afilStray ? ' Bukti potong lain'+(afilStray ? ', misalnya afiliator,' : '')+' kadang ikut masuk ke sini.' : ''}</span>` : ''}
     <div class="hzl">${HZI.map(([k,t,d]) => `<label class="chk"><input type="checkbox" data-hz="${k}"${HZ.has(k)?' checked':''}><span><b>${k}. ${t}</b><small>${sec === 'E' && k === '2' ? 'Bukti potong di Bagian E <b>tetap dibiarkan</b>, karena pajaknya tetap kredit pajak Anda. Yang dihapus hanya baris penghasilannya di L-1 Bagian D.' : d}</small></span></label>`).join('')}</div>
@@ -2016,9 +2045,9 @@ function buildSteps(r){
   const HZHOW = {
     D:{'1':'Hapus baris penghasilannya di sini, lalu hapus juga bukti potongnya di L-1 Bagian E. Unduh dan baca dulu bukti potongnya di tab '+go('bupot','Bukti Potong Saya')+'; milik Anda sendiri'+(r.istriCat === 'gabung' ? ' atau istri' : '')+' jangan dihapus.',
        '2':'Hapus baris penghasilannya di sini. Bukti potongnya di L-1 Bagian E dibiarkan, karena pajaknya tetap kredit pajak Anda.',
-       '3':'Hapus baris pemberi kerja istri.'},
+       '3': hzPas ? 'Hapus baris penghasilan '+hzPas+' di sini. Bukti potongnya di L-1 Bagian E juga dihapus.' : 'Hapus baris pemberi kerja istri.'},
     E:{'1':'Hapus baris bukti potong itu di sini. Baris penghasilannya di L-1 Bagian D juga dihapus bila ada.',
-       '3':'Catat dulu datanya (kotak biru di atas), lalu hapus barisnya.'}};
+       '3': hzPas ? 'Hapus baris bukti potong '+hzPas+' di sini. Pajaknya menjadi kredit pajak di SPT '+hzPas+' sendiri.' : 'Catat dulu datanya (kotak biru di atas), lalu hapus barisnya.'}};
   const hzSteps = (sec, fig) => `<div class="hzsteps" data-hz-steps="${sec}"${hzOpen(sec) ? '' : ' hidden'}><div class="hz-how"><b>Cara menghapus, sesuai kondisi yang Anda centang:</b><ul>${Object.entries(HZHOW[sec]).map(([k,t]) => `<li data-hz-i="${k}"${HZ.has(k)?'':' hidden'}><b>Kondisi ${k}:</b> ${L(t)}</li>`).join('')}</ul></div>${figsHTML([fig])}</div>`;
 
   if (dShow) add('L-1', {t: r.gaji ? 'L-1 Bagian D: penghasilan dari pekerjaan'+(r.l1dLain ? ' dan '+r.lainNm : '') : r.l1dLain ? 'L-1 Bagian D: penghasilan '+r.lainNm : 'L-1 Bagian D: pastikan tidak ada baris yang salah tempat', w:'Tab L-1 → Bagian D', img:'l1-d',
@@ -3827,7 +3856,7 @@ function renderRef(){
     <div class="tblwrap"><table><thead><tr><th>Jenis penghasilan</th><th>Kode</th><th>Catatan</th></tr></thead><tbody>${NOB.map(n=>`<tr><td><b>${esc(n[1])}</b></td><td class="q">${n[2]||''}</td><td>${L(esc(n[3]))}${n[4]?' Bila berupa harta, hartanya juga dicatat di '+L('L-1 Bagian A')+'.':''}</td></tr>`).join('')}</tbody></table></div></div>
   <div class="card"><h2>Batas cakupan versi ini</h2><ul style="padding-left:1.2em;display:grid;gap:5px;font-size:15px">
     <li>Untuk Wajib Pajak orang pribadi yang tidak menyelenggarakan pembukuan.</li>
-    <li>Belum mencakup: pembukuan, penghasilan luar negeri, dan OPPT. Suami-istri PH/MT baru berupa tutorial teks.</li>
+    <li>Belum mencakup: pembukuan, penghasilan luar negeri, dan OPPT.</li>
     <li>Tanyakan ke Kring Pajak atau KPP: PPh 21 yang ditanggung pemerintah (DTP), dan cara memunculkan tempat usaha istri di SPT suami.</li></ul></div>
   <div class="card bk" id="rf-video"><h2>Semua video tutorial resmi DJP</h2><p class="note-sm">Dari kanal YouTube @DitjenPajakRI. Video terbuka di tab baru.</p>${vidHTML(VID)}</div>`;  /* Revisi 12: tiap bagian rujukan menjadi dropdown (judul diklik untuk membuka) */
   [...$('#ref').children].forEach(c => { const h = c.querySelector(':scope > h2'); if (!h) return;
@@ -4066,6 +4095,7 @@ function autoTidy(){
   if (AUTOBP && !(s.inc.has('gaji') && (s.peg === 'ya' || s.peg === 'pns'))) { $('#bpa1').checked = false; AUTOBP = false; }
 }
 
+PHMT.pasang();
 buildForm();
 renderBekal();
 renderCek();
