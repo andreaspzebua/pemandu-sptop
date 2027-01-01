@@ -230,9 +230,9 @@ details.fold>.fold-in{padding:0 20px 20px}
 .extbl td:nth-child(3){color:var(--muted);font-size:13.5px}
 .stchip{font-size:14.5px;border:1.5px solid var(--rule);background:var(--sheet-2);padding:8px 12px;display:block}
 .how{background:var(--yellow);border:1.5px solid var(--rule);box-shadow:var(--shadow);padding:18px 20px;display:grid;gap:12px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.how ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.how li{background:var(--sheet);border:1.5px solid var(--rule);padding:12px;font-size:14.5px;display:grid;gap:4px;align-content:start}
-.how li>b{font:800 1.5rem/1 var(--f-display)}
+.how ol{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.how li{background:var(--sheet);border:1.5px solid var(--rule);padding:10px 14px;font-size:14.5px;display:grid;grid-template-columns:1.1em minmax(0,1fr);gap:12px;align-items:center}
+.how li>b{font:800 1.5rem/1 var(--f-display);text-align:center}
 .annbox{overflow-x:auto;border:1.5px solid var(--rule);background:#fff}
 .annin{position:relative;width:100%}
 .annin.strip-img{min-width:680px}
@@ -248,7 +248,7 @@ details.fold>.fold-in{padding:0 20px 20px}
 .zoombtn{appearance:none;background:var(--sheet);border:1.5px solid var(--rule);padding:3px 9px;font-size:12.5px;font-weight:700;cursor:pointer}
 .annlist{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 .annlist li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;align-items:start}
-.annlist li .mk{margin-top:2px}
+.annlist li .mk{margin-top:2px;justify-self:start}
 @media(max-width:700px){.annin .mk{margin-left:calc(var(--sh,0)*27px)}}
 .ans{-webkit-box-decoration-break:clone;box-decoration-break:clone;line-height:1.75;font:700 .86em/1.75 var(--f-mono);color:#fff;background:var(--green);padding:2px 7px;white-space:normal;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .ans.no{color:var(--ink);background:var(--line)}
@@ -280,6 +280,7 @@ details.fold>.fold-in{padding:0 20px 20px}
 /* Revisi 3: penanda nomor dan nama pertanyaan Induk, penegasan, catatan gambar, contoh lipat */
 .qno{font:700 .82em/1 var(--f-mono);background:var(--ink);color:var(--yellow);padding:3px 6px;margin-right:5px;white-space:nowrap;display:inline-block;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .qlb{font-weight:700;background:linear-gradient(transparent 62%,var(--yellow) 62%);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+mark.hi{background:#FFE37D;color:var(--ink);font-weight:700;padding:1px 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 mark.must{background:var(--yellow);color:var(--ink);font-weight:800;padding:1px 6px;border:1.5px solid var(--rule);-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .fignote{font:700 11px/1.4 var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-top:5px}
 .upd{display:inline-block}
@@ -406,8 +407,6 @@ details.wz-toc>summary:hover{background:var(--yellow-soft)}
   .profile{grid-template-columns:minmax(0,1fr)}
   .tile{justify-self:start}
   .follow{margin-left:6px;padding:12px}
-  .how ol{grid-template-columns:minmax(0,1fr)}
-  .how li{grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center}
   .tabs{flex-wrap:nowrap}
   .tab{padding:8px 11px;font-size:13.5px}
   .tab.aux{font-size:13px}
@@ -458,6 +457,7 @@ details.rdd{grid-template-columns:minmax(0,1fr)}details.rdd::details-content{min
 .ckl-i{display:grid;gap:0;min-width:0}.ckl-i>.ex{border-top:0;background:var(--sheet)}
 .stat-panel .chk.mini .qno{margin-inline:2px}
 .errcta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border:1.5px solid var(--bad);background:var(--bad-soft);padding:12px 14px;font-size:14.5px}
+#pg-error details.ex{scroll-margin-top:72px}
 .errcta>span{flex:1 1 200px}
 .tab.err{background:var(--bad-soft)}.tab.err[aria-selected="true"]{background:var(--yellow)}
 details.ex>summary>span{flex:1 1 180px;min-width:0}
@@ -1293,6 +1293,8 @@ const go = (tab, txt) => `<a class="jump" href="#${tab}" data-go="${tab}">${txt}
 /* Penanda nomor pertanyaan Induk (kotak gelap) dan nama pertanyaannya (stabilo kuning) */
 const Q = (no, lb) => `<span class="qno">${no}</span>` + (lb ? `<span class="qlb">${lb}</span>` : '');
 const MUST = t => `<mark class="must">${t}</mark>`;
+/* Revisi 45: stabilo untuk hal yang perlu diperhatikan di tengah kalimat. Paling banyak satu atau dua per langkah, supaya tetap menonjol */
+const HI = t => `<mark class="hi">${t}</mark>`;
 /* Revisi 6: satu kalimat pendek; lampiran yang terbuka sudah disebut di kotak "Lampiran yang terbuka" tiap langkah */
 /* Revisi 26: satu kalimat untuk "lampiran terbuka" dan "angka otomatis"; opensHTML melewati lampiran yang sudah disebut di sini */
 const AUTO = l => `Lampiran ${l} terbuka.`;
@@ -1302,6 +1304,9 @@ const BY = o => Object.entries(o).map(([k,v]) => `<span data-st="${k}"${(stSPT||
 
 /* Saran untuk pekerjaan bebas tanpa NPPN (Revisi 5). Ini saran penyusun, bukan ketentuan.
    Revisi 9: ada dua tempat melapor, L-1 Bagian D atau L-3A-4 Bagian B. Revisi 10: email imbauan DJP tidak lagi disebut di layar. */
+/* Revisi 44 (arahan eas): setelah tahunnya lewat, NPPN bisa berstatus Expired tetapi tetap berlaku untuk SPT tahun pajak itu */
+const NPPN_EXP = 'Statusnya <b>Expired</b>? Wajar, karena tahunnya sudah lewat. '+HI('Tetap bisa dipakai')+' di SPT untuk tahun pajak itu.',
+  NPPN_DFS = 'Tidak ada di Fasilitas Aktif? Cari juga di <b>Layanan Wajib Pajak → Layanan Administrasi → Daftar Fasilitas Saya</b>.';
 const SARAN_DNL = `<span>Bila NPPN sudah tidak bisa diajukan dan Anda tidak menyelenggarakan pembukuan, seluruh penghasilan bruto dapat dilaporkan apa adanya, tanpa pengurang biaya. Pajaknya lebih besar daripada bila memakai norma.</span>
   <span>Ada dua tempat untuk melaporkannya: <b>Penghasilan dari Pekerjaan</b> (L-1 Bagian D) atau <b>Penghasilan Dalam Negeri Lainnya</b> (L-3A-4 Bagian B). Pajaknya sama; yang berbeda hanya tempat mengisinya.</span>
   <span><b>Ini saran penyusun pemandu, bukan ketentuan dan bukan keputusan DJP.</b> Hubungi KPP bila ragu.</span>`;
@@ -1339,7 +1344,7 @@ function kdText(x, r){
     case 'UMKM': return ['<b>Usaha UMKM final.</b> Omzetnya masuk L-3B Bagian A', 'Final, bukan kredit pajak. Dicatat di L-2 Bagian A; jumlahnya juga diisi di L-3B Bagian A pada baris "PPh final yang dipotong/dipungut pihak lain"'];
     case 'UMKMX': return ['<b>PPh final UMKM, tetapi usaha dengan tarif 0,5% belum ada di jawaban Anda.</b> Periksa lagi pertanyaan 2', FIN];
     case 'UMKMF': return ['<b>Usaha UMKM final.</b> '+(x.k === 'SW' ? 'Persewaan ini kegiatan usaha Anda, jadi penghasilannya' : 'Penghasilannya')+' ikut omzet di L-3B Bagian A, dan PPh final 0,5% atas omzet itu tetap dihitung', 'Dipotong sebagai tidak final, jadi tetap menjadi kredit pajak di L-1 Bagian E. Lebih bayar yang timbul diminta kembali lewat pengembalian pendahuluan (Induk bagian G)'];
-    case 'BUKU': return ['<b>Usaha atau pekerjaan bebas dengan pembukuan.</b> Dilaporkan di lampiran pembukuan, yang tidak dibahas pemandu ini', E];
+    case 'BUKU': return [r.omzetGt ? '<b>Usaha atau pekerjaan bebas dengan pembukuan.</b> Dilaporkan di lampiran pembukuan, yang tidak dibahas pemandu ini' : '<b>Pekerjaan bebas atau usaha tanpa NPPN.</b> Pilih cara melaporkannya di '+(r.bebas ? r.qB : r.qU)+', atau tanyakan ke KPP', E];
     case 'NOQ2B': return ['<b>Pekerjaan bebas, bukan usaha UMKM final.</b> Penghasilan kode ini tidak boleh ikut omzet PPh final 0,5%, walaupun Anda juga punya usaha UMKM. Centang '+(x.ow === 'i' ? '"Punya praktik atau jasa keahlian" di pertanyaan 3' : '"Jasa keahlian atau pekerjaan bebas" di pertanyaan 2'), E];
     case 'NOQ2': return ['<b>Belum bisa ditentukan.</b> Centang "Jasa keahlian atau pekerjaan bebas" atau "Usaha / jualan" di pertanyaan 2', E];
     case 'NOQ2U': return ['<b>Belum bisa ditentukan.</b> Centang '+(x.ow === 'i' ? '"Punya usaha UMKM final 0,5%" di pertanyaan 3' : '"Usaha / jualan (UMKM 0,5%)" di pertanyaan 2'), E];
@@ -1353,7 +1358,7 @@ const IQ = {
   'u2':['Peredaran bruto tertentu (UMKM 0,5%)',1,'L-3B Bagian A'],
   'u3':['Norma (NPPN)',0,'','Pilih Ya hanya bila Anda juga punya usaha atau pekerjaan bebas dengan NPPN.'],
   'n2':['Peredaran bruto tertentu (UMKM 0,5%)',0,'','Pilih Ya hanya bila Anda juga punya usaha UMKM 0,5%.'],
-  'n3':['Norma (NPPN)',1,'L-3B Bagian C dan L-3A-4 Bagian A','Pilihan ini hanya tersedia bila NPPN Anda aktif.'],
+  'n3':['Norma (NPPN)',1,'L-3B Bagian C dan L-3A-4 Bagian A','Pilihan ini hanya tersedia bila NPPN untuk tahun pajak itu sudah diberitahukan.'],
   '1.c':['Penghasilan dalam negeri lainnya',1,'L-3A-4 Bagian B'],
   '10a':['PPh yang dipotong/dipungut pihak lain',1,'L-1 Bagian E'],
   '14a':['Harta pada akhir tahun pajak',null,'L-1 Bagian A','Tidak ada pilihan Ya/Tidak. Lampirannya selalu terbuka.'],
@@ -1425,16 +1430,17 @@ function buildForm(){
     ${normaHTML('normau','cnu','usaha')}
     <p class="note-sm">Bagi orang pribadi tidak ada lagi batas jangka waktu memakai tarif 0,5% (PP 20/2026).</p></div>`;
   $('#fu-inc-sewa').innerHTML = '<p class="note-sm">Penyewanya orang pribadi? Ia umumnya tidak memotong pajak, jadi PPh final sewa 10% Anda setor sendiri. Penyewanya perusahaan atau instansi? Pajaknya dipotong dan Anda menerima bukti potong.</p>';
-  $('#fu-inc-bebas').innerHTML = `<div id="kit-bebas" class="kit"><p class="note info" id="nppn-istri" hidden><span class="nt">Pekerjaan bebas istri, NPWP gabung</span><span>Pemberitahuan NPPN dicek dan diajukan di <b>akun Coretax suami</b>, karena NPWP-nya satu.</span></p><fieldset id="fs-nppn"><legend>Sudah menyampaikan pemberitahuan NPPN di Coretax dalam 3 bulan pertama tahun pajak yang dilaporkan?${REQ}</legend>${seg('nppn',[['ya','Sudah','terlihat di Profil Saya → Fasilitas Aktif'],['belum','Belum tahu'],['tidak','Belum / terlambat']])}</fieldset>
+  $('#fu-inc-bebas').innerHTML = `<div id="kit-bebas" class="kit"><p class="note info" id="nppn-istri" hidden><span class="nt">Pekerjaan bebas istri, NPWP gabung</span><span>Pemberitahuan NPPN dicek dan diajukan di <b>akun Coretax suami</b>, karena NPWP-nya satu.</span></p><fieldset id="fs-nppn"><legend>Sudah menyampaikan pemberitahuan NPPN di Coretax dalam 3 bulan pertama tahun pajak yang dilaporkan?${REQ}</legend>${seg('nppn',[['ya','Sudah','tercatat di Coretax untuk tahun pajak itu, walau statusnya Expired'],['belum','Belum tahu'],['tidak','Belum / terlambat']])}</fieldset>
     <div class="note info" id="nppn-cek" hidden><span class="nt">Cara mengecek NPPN di Coretax</span>
       <ol><li>Masuk Coretax, buka <b>Portal Saya → Profil Saya</b>.</li>
       <li>Klik tab <b>Fasilitas Aktif</b> di bagian atas halaman Ikhtisar Profil Wajib Pajak.</li>
       <li>Cari baris <b>Pemberitahuan Penggunaan Norma Penghitungan Penghasilan Neto (NPPN)</b> (kode LA.04-01) untuk tahun pajak yang dilaporkan.</li>
-      <li>Ada dan masih berlaku: ubah jawaban menjadi <b>Sudah</b>. Tidak ada: ubah menjadi <b>Belum / terlambat</b>.</li></ol>${clipHTML(K('cek-nppn').clip)}</div>
+      <li>${NPPN_EXP}</li><li>${NPPN_DFS}</li>
+      <li>Ada untuk tahun pajak itu: ubah jawaban menjadi <b>Sudah</b>. Tidak ada: ubah menjadi <b>Belum / terlambat</b>.</li></ol>${clipHTML(K('cek-nppn').clip)}</div>
     <div id="nppn-no" hidden style="display:grid;gap:12px">
-      <p class="note bad"><span class="nt">Belum menyampaikan NPPN</span><span>Tanpa pemberitahuan NPPN, penghasilan neto pekerjaan bebas dihitung dengan pembukuan. Pembukuan tidak dibahas pemandu ini. Silakan hubungi KPP terdekat.</span></p>
+      <p class="note bad"><span class="nt">Belum menyampaikan NPPN</span><span>Norma tidak bisa dipakai untuk tahun pajak ini. Pilih cara melaporkannya di bawah, atau tanyakan dulu ke KPP.</span></p>
       <div class="note info"><span class="nt">Saran penyusun pemandu</span>${L(SARAN_DNL)}</div>
-      <fieldset id="fs-alt"><legend>Bagaimana Anda ingin melanjutkan?</legend>${seg('alt',[['buku','Pembukuan, atau tanya KPP dulu','panduan tidak ditampilkan'],['l1d',CARA.l1d[0],CARA.l1d[1]],['dnl',CARA.dnl[0],CARA.dnl[1]+'<span id="alt-auto">. "Penghasilan lainnya" ikut dicentang dan jenisnya ditambahkan</span>']])}</fieldset>
+      <fieldset id="fs-alt"><legend>Bagaimana Anda ingin melanjutkan?</legend>${seg('alt',[['buku','Tanya KPP dulu','panduan tidak ditampilkan'],['l1d',CARA.l1d[0],CARA.l1d[1]],['dnl',CARA.dnl[0],CARA.dnl[1]+'<span id="alt-auto">. "Penghasilan lainnya" ikut dicentang dan jenisnya ditambahkan</span>']])}</fieldset>
     </div>
     <fieldset id="fs-omzetb"><legend>Berapa omzet jasa keahlian <span id="omzb-own">Anda</span> setahun?${REQ}</legend>${seg('omzetb',OMZ)}</fieldset>
     ${normaHTML('norma','cnb','pekerjaan bebas')}</div>`;
@@ -1767,7 +1773,7 @@ function buildSteps(r){
     'Cara mengubahnya: video <a href="https://www.youtube.com/watch?v=xf31J7yafYk" target="_blank" rel="noopener">Perubahan Data Unit Keluarga melalui Coretax</a>.'
   ].filter(Boolean)});
   prep.items.push({t:'Siapkan Kode Otorisasi DJP dan passphrase', w:'Portal Saya → Profil Saya → Nomor Identifikasi Eksternal → Sertifikat Digital', pts:[
-    'Kode Otorisasi DJP adalah tanda tangan elektronik Anda; <b>passphrase</b> adalah kata sandinya. Keduanya diminta di langkah terakhir. Pastikan statusnya <b>VALID</b>.',
+    'Kode Otorisasi DJP adalah tanda tangan elektronik Anda; <b>passphrase</b> adalah kata sandinya. Keduanya diminta saat lapor. Pastikan statusnya '+HI('VALID')+'.',
     'Belum punya atau lupa passphrase? Ikuti '+go('akun','panduan Akun Coretax dan Kode Otorisasi DJP')+'.'
   ]});
   if (r.nihil) prep.items.push({t:'Pastikan memang tidak ada bukti potong', w:'eBupot → Bukti Potong Saya', pts:[
@@ -1778,11 +1784,12 @@ function buildSteps(r){
     'Unduh semua bukti potong setahun. Dari tiap bukti potong, catat <b>kode objek pajak</b>, penghasilan bruto, dan PPh yang dipotong. Cara mencari dan membacanya ada di tab '+go('bupot','Bukti Potong Saya')+'.',
     r.kd.length ? 'Kode yang sudah Anda isi: '+kcs(r.kd)+'. Ada yang lain? Tambahkan di '+TOQ3('pertanyaan bukti potong')+'.' : 'Isi kodenya di '+TOQ3('pertanyaan bukti potong')+' agar pemandu menunjukkan lampiran tiap bukti potong.'
   ]});
-  if (r.nppnNeeded && !r.pembukuan) prep.items.push({t:'Cek status NPPN Anda', w:'Portal Saya → Profil Saya → Fasilitas Aktif', flow:[K('cek-nppn')],
+  if (r.nppnNeeded && !r.pembukuan) prep.items.push({t:'Cek NPPN untuk tahun pajak yang dilaporkan', w:'Portal Saya → Profil Saya → Fasilitas Aktif', flow:[K('cek-nppn')],
     pts:[
-    'Cari baris <b>Pemberitahuan Penggunaan Norma Penghitungan Penghasilan Neto (NPPN)</b> (kode LA.04-01) dan pastikan statusnya aktif. Pemberitahuannya diajukan paling lambat <b>3 bulan pertama</b> tahun pajak yang dilaporkan.',
+    'Cari baris <b>NPPN</b> dengan kode <b>LA.04-01</b>. '+HI('Tahun Pajaknya harus sama')+' dengan SPT yang dilaporkan.',
+    NPPN_EXP, NPPN_DFS,
     (r.bebasI || (r.usahaI && r.usahaNPPN)) ? 'NPWP istri bergabung, jadi NPPN untuk kegiatan istri juga dicek di <b>akun Coretax suami</b>.' : null,
-    'Tanpa NPPN yang aktif, Anda wajib pembukuan dan pilihan norma di pertanyaan '+Q('1.b.3')+' <b>tidak bisa dipilih</b>.'
+    'Tidak ada sama sekali? Norma tidak bisa dipakai untuk tahun pajak itu. '+(r.bebas ? 'Ubah jawaban NPPN di '+TOQ('fs-nppn', r.qB)+' menjadi <b>Belum / terlambat</b>, lalu pilih cara melaporkannya.' : 'Tanyakan cara melaporkannya ke KPP.')
   ].filter(Boolean)});
   if (r.nppnRoute) prep.items.push({t:'Buat rekapitulasi penghasilan bruto '+(r.bebas?'pekerjaan bebas':'usaha')+' per bulan', w:'Catatan Anda sendiri, di luar Coretax',
     kd: kdBox('Yang harus masuk ke rekap ini', [
@@ -1791,8 +1798,8 @@ function buildSteps(r){
       r.bebasI ? 'Penghasilan pekerjaan bebas <b>istri</b>. Buat rekap terpisah dari milik suami.' : null,
       r.bebas ? 'Penghasilan pekerjaan bebas yang <b>belum dipotong pajak</b>, misalnya dari pasien atau klien perorangan.' : 'Penghasilan usaha yang <b>belum dipotong pajak</b>, misalnya penjualan langsung ke pembeli perorangan.']),
     pts:[
-    'Jumlahkan penghasilan bruto <b>per bulan, Januari sampai Desember</b>, per jenis pekerjaan/usaha dan per tempat kegiatan. Simpan dulu; nanti tinggal disalin saat mengisi SPT.',
-    'Bruto = sebelum dikurangi biaya, bagi hasil, atau pajak yang dipotong.'
+    'Jumlahkan penghasilan bruto <b>per bulan, Januari sampai Desember</b>, per jenis pekerjaan/usaha dan per tempat kegiatan.',
+    'Bruto = '+HI('sebelum dikurangi')+' biaya, bagi hasil, atau pajak yang dipotong.'
   ]});
   /* Revisi 30: isi langkah mengikuti cara membayar */
   const gab = r.usahaI ? ' (NPWP gabung: omzet suami dan istri dijumlahkan, batasnya '+MUST('satu kali')+')' : '';
@@ -1804,9 +1811,9 @@ function buildSteps(r){
       (r.umSet ? 'Ada bulan yang belum disetor? ' : 'Ada omzet yang belum dipotong, misalnya penjualan di luar marketplace? Setor sendiri. ')+BIL+' Bunga terlambat dibayar nanti, bila ada Surat Tagihan Pajak dari KPP.',
       r.umSet ? '<a class="jump" href="#error" data-go="error" data-anchor="err-setoran">Salah kode, salah tahun, atau setoran tidak muncul?</a>' : null].filter(Boolean)});
   if (r.umkmOK) prep.items.push({t:'Buat rekapitulasi omzet bruto usaha per bulan', w:'Catatan Anda sendiri, di luar Coretax', pts:[
-    'Jumlahkan omzet <b>per bulan, Januari sampai Desember</b>, per tempat usaha. Simpan dulu; nanti tinggal disalin saat mengisi SPT.',
+    'Jumlahkan omzet <b>per bulan, Januari sampai Desember</b>, per tempat usaha.',
     r.usahaI ? (r.usahaS ? 'Usaha <b>suami</b> dan usaha <b>istri</b> direkap terpisah, karena tempat usahanya berbeda.' : 'Yang direkap adalah omzet usaha <b>istri</b>.') : null,
-    'Omzet = seluruh penjualan sebelum dikurangi biaya apa pun, termasuk penjualan lewat marketplace.',
+    'Omzet = seluruh penjualan '+HI('sebelum dikurangi biaya')+', termasuk lewat marketplace.',
     r.umNol ? 'Totalnya ternyata lebih dari Rp500 juta'+gab+'? Ubah jawaban di '+TOQ('fs-bayar', r.qU)+', karena ada PPh final yang harus disetor.'
       : 'Catat juga PPh final 0,5% tiap bulan yang '+(r.umSet && r.umPot ? 'Anda setor dan yang dipotong pihak lain' : r.umSet ? 'Anda setor' : 'dipotong pihak lain')+'.'
   ].filter(Boolean)});
@@ -1819,7 +1826,7 @@ function buildSteps(r){
       ol:['Login di <a href="https://coretaxdjp.pajak.go.id" target="_blank" rel="noopener">coretaxdjp.pajak.go.id</a> (tab baru), lalu buka menu di atas.',
         'Klik <b>Buat Konsep SPT</b>. Konsep untuk tahun pajak itu sudah ada di daftar? Langsung klik ikon pensilnya.',
         'Pilih <b>PPh Orang Pribadi</b>, lalu Lanjut.',
-        'Pilih <b>SPT Tahunan</b>, periode <b>Januari – Desember 20xx</b> (tahun pajak yang dilaporkan), lalu Lanjut.',
+        'Pilih <b>SPT Tahunan</b>, periode <b>Januari – Desember 20xx</b> ('+HI('tahun pajak yang dilaporkan')+'), lalu Lanjut.',
         'Pilih model <b>Normal</b>, klik <b>Buat Konsep SPT</b>, lalu buka konsepnya dengan ikon pensil.'],
       note:{k:'info', t:'Membetulkan SPT yang sudah dilaporkan?', d:'Pilih model <b>Pembetulan</b>, bukan Normal. Selebihnya sama.'+(r.umkmOK ? ' Pada SPT pembetulan, L-3B Bagian A kosong lagi; ketik ulang omzetnya.' : '')},
       /* Revisi 28 */
@@ -1828,7 +1835,7 @@ function buildSteps(r){
         hl:[[23.6,53.2,12,4.8,'<b>Konsep SPT</b>. SPT tahun itu sudah ada di daftar? Lanjutkan yang itu dengan ikon pensil. Tidak perlu membuat yang baru.'],
           [23.6,58.3,12,7.2,'<b>SPT Menunggu Pembayaran</b>. Ada di sini berarti kode billingnya sudah terbit. Isinya sudah benar: tinggal dibayar. Isinya perlu diubah: batalkan kode billingnya di <b>Pembayaran → Daftar Kode Billing Belum Dibayar</b>, kolom <b>Aksi</b>, klik <b>Batal</b>. SPT kembali ke Konsep SPT dan bisa diubah.']],
         pts:['Tidak ada di keduanya? Lihat <b>SPT Dilaporkan</b>. Bila sudah pernah dilaporkan, pilih model Pembetulan.','Tidak ada di mana pun: pastikan tahun pajaknya sudah berakhir, lalu hubungi Kring Pajak 1500200 atau KPP.']}]}
-  ], after:'how'});
+  ], how:true});
 
   /* Revisi 12: pegawai tetap (BP A1/BP A2): PTKP mengikuti bukti potong; keterangan dibuka dengan klik */
   const ptkpBp = r.bpa1Own && !r.ptkp.code.startsWith('K/I');
@@ -1841,8 +1848,7 @@ function buildSteps(r){
     alert:{k:'bad', t:'Jangan dilewati', d:'Posting menarik data harta, utang, keluarga, bukti potong, dan pembayaran Anda ke dalam SPT. Tanpa itu lampiran bisa kosong.'},
     ol:[MUST('Klik Posting SPT')+' sebelum mengisi apa pun. Tunggu sampai muncul <b>Status COMPLETED</b>.',
       r.pembukuan ? 'Metode pembukuan/pencatatan: Anda wajib pembukuan. Pilihannya tidak dibahas pemandu ini; tanyakan ke KPP.' : 'Metode pembukuan/pencatatan: <b>Pencatatan</b>.',
-      'Sumber penghasilan: centang <b>'+(r.src.join(', ')||'Pekerjaan')+'</b>'+(r.nihil ? ', atau jenis sumber penghasilan terakhir Anda. Coretax tidak punya pilihan untuk yang tanpa penghasilan, jadi ini saran penyusun pemandu, bukan ketentuan DJP.' : '.')+(r.src.length || r.nihil ? '' : ' Tidak ada pilihan yang pas untuk keadaan Anda, jadi ini saran penyusun pemandu, bukan ketentuan DJP.'),
-      'Tab lampiran muncul di atas Header dan bertambah sesuai jawaban Anda.']});
+      'Sumber penghasilan: centang <b>'+(r.src.join(', ')||'Pekerjaan')+'</b>'+(r.nihil ? ', atau jenis sumber penghasilan terakhir Anda. Coretax tidak punya pilihan untuk yang tanpa penghasilan, jadi ini saran penyusun pemandu, bukan ketentuan DJP.' : '.')+(r.src.length || r.nihil ? '' : ' Tidak ada pilihan yang pas untuk keadaan Anda, jadi ini saran penyusun pemandu, bukan ketentuan DJP.')]});
 
   /* Bagian B dipecah per pertanyaan */
   const ub = r.usaha || r.bebas;
@@ -1855,11 +1861,10 @@ function buildSteps(r){
     ub
       ? (r.umkmOK
         ? {q:'1.b', t:'Penghasilan dari usaha dan/atau pekerjaan bebas', a:ANS(true), lamp:[r.umkmOK&&'L-3B Bagian A', r.nppnRoute&&'L-3B Bagian C', r.nppnRoute&&'L-3A-4 Bagian A'].filter(Boolean), img: r.nppnRoute ? 'b-1b-ya' : 'b-1b-umkm',
-            n: r.nppnRoute ? 'Jumlah neto '+Q('1.b')+'terisi otomatis dari L-3A-4 Bagian A.'+' Omzet UMKM final tidak ikut dijumlahkan.' : 'Jumlah neto '+Q('1.b')+'tetap 0, karena omzet UMKM final dihitung di L-3B Bagian A.',
+            n: r.nppnRoute ? 'Omzet UMKM final tidak ikut dijumlahkan di '+Q('1.b')+'.' : 'Jumlah neto '+Q('1.b')+'tetap 0, karena omzet UMKM final dihitung di L-3B Bagian A.',
             hl:[[...hb[0],Q('1.b.1')+'pilih <b>Ya</b>. Dua pertanyaan lanjutan muncul.'],[...hb[1],Q('1.b.2')+'pilih '+ANS(true,T1B2(r))+'.'],[...hb[2],Q('1.b.3')+'pilih '+ANS(r.nppnRoute,T1B3(r))+'.'+'']]}
         : {q:'1.b', t:'Penghasilan dari usaha dan/atau pekerjaan bebas', a:ANS(true), lamp: r.nppnRoute ? ['L-3B Bagian C','L-3A-4 Bagian A'] : [], img:'induk-b-usaha',
             d:'Jawab '+Q('1.b.1')+'dengan <b>Ya</b>. Dua pertanyaan lanjutan muncul seperti gambar.',
-            n: r.nppnRoute ? 'Jumlah neto '+Q('1.b')+'terisi otomatis dari L-3A-4 Bagian A.' : '',
             note: r.pembukuan ? {k:'bad', t:'Wajib pembukuan', d:'Jawaban ini membuka lampiran untuk Wajib Pajak yang menyelenggarakan pembukuan. Pengisiannya tidak dibahas pemandu ini.'} : null,
             hl:[[1,5,92,33,Q('1.b.2')+'pilih '+ANS(false,T1B2(r))+'.'],[1,47,92,48,r.pembukuan ? Q('1.b.3')+'pilihan untuk Wajib Pajak yang menyelenggarakan pembukuan tidak dibahas pemandu ini. Pilihan norma pada gambar hanya contoh, bukan untuk Anda.' : Q('1.b.3')+'pilih '+ANS(r.nppnRoute,T1B3(r))+'.'+'']]})
       : {q:'1.b.1', t:'Penghasilan dari usaha dan/atau pekerjaan bebas', a:ANS(false), img:'b-1b-tidak', hl:[[55.2,22,5,46,'Pilih <b>Tidak</b>. Pertanyaan '+Q('1.b.2')+'dan '+Q('1.b.3')+'tidak muncul.']]},
@@ -1871,7 +1876,7 @@ function buildSteps(r){
       : {q:'1.d', t:'Penghasilan luar negeri', a:ANS(false), img:'b-1d-tidak', hl:[[54,6,5,54,'Pilih <b>Tidak</b>.']]}
   ];
   ind.items.push({t:'Bagian B. Ikhtisar penghasilan neto', w:'Induk → B', parts:partsB,
-    pre:['Keempat pertanyaan wajib dijawab. Jawaban <b>Ya</b> membuka lampiran, yang baru diisi di Tahap 4; angkanya lalu terisi otomatis di sini.']});
+    pre:[HI('Keempat pertanyaan wajib dijawab.')+' Angkanya terisi otomatis setelah lampiran diisi di Tahap 4.']});
 
   ind.items.push({t:'Bagian C. Penghitungan pajak terutang', w:'Induk → C', img:'induk-c2', lamp: r.zakat ? ['L-5 Bagian B'] : [],
     hl:[[0.6,21,84,11,Q('3','Pengurang penghasilan neto')+' (zakat/sumbangan keagamaan wajib yang belum diperhitungkan di BPA1/BPA2): '+ANS(r.zakat)+'.'+(r.zakat?' '+AUTO('L-5 Bagian B'):'')],
@@ -1888,7 +1893,7 @@ function buildSteps(r){
         [1.3,76.5,97.4,18,Q('10d','Pengembalian/pengurangan kredit PPh luar negeri')+': '+ANS(false)+'.']],
         note: r.pph25 ? {k:'bad', t:'Angka 10b tidak sama dengan yang Anda bayar?', d:'Periksa tiap pembayaran di menu <b>Buku Besar</b>. Pembayaran yang salah kode (angsuran PPh Pasal 25 orang pribadi memakai 411125-100), salah masa, atau salah tahun pajak tidak terbaca sebagai angsuran. Kesalahan ini <b>tidak bisa dibetulkan dengan pemindahbukuan</b>; jalurnya permohonan <b>pengembalian pajak yang seharusnya tidak terutang</b>. Bila ragu, bawa bukti setor ke KPP.'} : null},
       {q:'E', t:'PPh kurang atau lebih bayar', img:'induk-e', hl:[
-        [1.5,35,97,18,Q('11a','PPh kurang/lebih bayar')+': hasil akhir SPT. Angkanya masih sementara; dibaca di Tahap 5.'],
+        [1.5,35,97,18,Q('11a','PPh kurang/lebih bayar')+': '+HI('abaikan dulu')+'. Angkanya belum final sampai semua lampiran diisi.'],
         [1.5,53,97,20,Q('11b','Persetujuan pengangsuran atau penundaan pembayaran')+': '+ANS(false)+', kecuali Anda memegang surat keputusannya.'],
         [1.5,73,97,18,Q('11c','PPh yang masih harus dibayar')+': terhitung otomatis.']]}]});
 
@@ -1955,8 +1960,8 @@ function buildSteps(r){
   /* Langkah dikelompokkan per tab lampiran (G), lalu dikeluarkan sesuai r.tabOrder supaya tidak bolak-balik antartab. */
   const lam = {k:'lamp', t:'Isi lampiran', d:'Diisi berurutan per tab, mulai dari '+(r.l3First ? 'L-3B' : 'L-1')+'. Angkanya mengalir ke Induk dengan sendirinya.', items:[]};
   lam.items.push({t:'Temukan tab lampiran', w:'Di atas bagian Header, sebelah tab Induk', img:'tab-lampiran',
-    hl:[[2.6,68,5.4,26,'Tab <b>Induk</b>: halaman yang baru Anda isi.'],[7.6,68,5,26,'Tab lampiran. Di gambar contoh hanya ada L-1; pada SPT Anda muncul semua lampiran yang terbuka.']],
-    pre:['Lampiran yang terbuka untuk Anda, sesuai urutan pengisian: '+r.lamps.join(', ')+'. Klik nama tab untuk berpindah.']});
+    hl:[[2.6,68,5.4,26,'Tab <b>Induk</b>.'],[7.6,68,5,26,'Tab lampiran. Klik untuk berpindah. Di gambar hanya ada L-1; pada SPT Anda muncul semua yang terbuka.']],
+    pre:['Untuk Anda, isi '+HI('berurutan')+': '+r.lamps.join(', ')+'.']});
   const G = {}, add = (tab, st) => (G[tab] = G[tab] || []).push(st);
 
   /* --- L-1: A, B, C, D, E --- */
@@ -1981,7 +1986,7 @@ function buildSteps(r){
         ['Tahun Peminjaman','2025','Tahun akad kredit'],
         ['Saldo','400.000.000','Sisa pokok per 31 Desember, bukan nilai pinjaman awal'],
         ['Keterangan','(kosong)','Opsional. Diisi hanya bila utangnya terkait Program Pengungkapan Sukarela']]}]});
-  add('L-1', {t:'L-1 Bagian C: tanggungan keluarga', w:'Tab L-1 → Bagian C', pts:['Terisi otomatis dari data Unit Pajak Keluarga yang berstatus Tanggungan. Jika tidak ada tanggungan, bagian ini dibiarkan kosong.','Jika ada yang salah, perbaiki di Profil Saya, lalu hapus dan buat ulang konsep SPT.']});
+  add('L-1', {t:'L-1 Bagian C: tanggungan keluarga', w:'Tab L-1 → Bagian C', pts:['Terisi otomatis dari Unit Pajak Keluarga. Tidak ada tanggungan? Biarkan kosong.','Ada yang salah? Perbaiki di Profil Saya, lalu '+HI('hapus dan buat ulang konsep SPT')+'.']});
   /* Revisi 8. (1) Bukti potong selain penghasilan pekerjaan kadang ikut masuk L-1 Bagian D, dan bisa hanya sebagian: barisnya dihapus dan penghasilannya dilaporkan di lampiran yang sesuai.
      (2) Istri dari satu pemberi kerja (NPWP gabung): baris istri di Bagian D dan E dicatat, dihapus, lalu diisi di L-2 Bagian A.
      Langkah Bagian D juga tampil tanpa penghasilan pekerjaan bila ada kemungkinan baris salah tempat (dShow). */
@@ -2013,9 +2018,8 @@ function buildSteps(r){
     [34.5,65.5,64,10,'<b>Penghasilan Neto</b> terhitung sendiri.'],
     [88,84,10.4,13,'Klik <b>Simpan</b>. Ulangi +Tambah untuk pemotong berikutnya.']]};
   const istriD = r.istriSatu ? L(`<div class="note info"><span class="nt">Istri bekerja di satu pemberi kerja: pindahkan penghasilannya</span>
-    <span>Bukti potong istri otomatis masuk ke Bagian D dan Bagian E di SPT suami. Bila dibiarkan, penghasilan istri dihitung ulang bersama penghasilan suami dan SPT bisa kurang bayar.</span>
-    <span>Penghasilan istri yang semata-mata dari <b>satu pemberi kerja</b> dan sudah dipotong PPh Pasal 21 dianggap final (Pasal 8 UU PPh). Karena itu barisnya dihapus dari sini dan dicatat di L-2 Bagian A.</span>
-    <span>Cari baris dengan nama pemberi kerja istri, lalu hapus seperti cara di bawah. Datanya tidak perlu dicatat dari sini; catat nanti dari L-1 Bagian E, yang lebih lengkap.</span>
+    <span>Bukti potong istri otomatis masuk ke SPT suami. Bila dibiarkan, pajaknya dihitung ulang dan SPT ${HI('bisa kurang bayar')}.</span>
+    <span>Penghasilan istri dari <b>satu pemberi kerja</b> yang sudah dipotong PPh Pasal 21 dianggap final (Pasal 8 UU PPh). Cari baris pemberi kerja istri, lalu hapus seperti cara di bawah. Penghasilannya nanti dicatat di L-2 Bagian A.</span>
     <span><b>Syaratnya, semua harus terpenuhi:</b> istri hanya bekerja di satu tempat; tidak punya usaha atau pekerjaan bebas; pajaknya sudah dipotong dan ada bukti potongnya; pekerjaannya tidak berhubungan dengan usaha atau pekerjaan bebas suami maupun anggota keluarga lain. Ada yang tidak terpenuhi? Ubah jawaban di ${TOQ('qc-istri','pertanyaan penghasilan istri')}.</span></div>`) : r.gajiIstri ? L(`<div class="note info"><span class="nt">Gaji istri tetap di sini</span><span>Penghasilan istri digabung dengan penghasilan suami. Baris pemberi kerja istri di Bagian D dan bukti potongnya di Bagian E <b>dibiarkan, jangan dihapus</b>. Belum muncul? Tambahkan dengan <b>+Tambah</b> dari bukti potong istri.</span></div>`) : '';
   /* Revisi 10 (komentar artifact): penjelasan istri hanya bila istri satu pemberi kerja dicentang; selain itu gambar tanpa nama "istri" dan penjelasan kapan menghapus */
   /* Revisi 11: gambar dipotong per bagian (Bagian D saja / Bagian E saja). Kapan menghapus: dua butir di Bagian D;
@@ -2074,16 +2078,16 @@ function buildSteps(r){
       ['Pengurang Penghasilan Bruto/Biaya','0','BP A1/BP A2: sesuai pengurang di bukti potong. Bukti potong lain tidak punya pengurang: isi 0'],
       ['Penghasilan Neto','(otomatis)','Bruto dikurangi pengurang']]}] : null});
   if (r.c10a || r.nppnRoute) add('L-1', {t:'L-1 Bagian E: daftar bukti potong (kredit pajak)', w:'Tab L-1 → Bagian E', img:'l1-e',
-    pre:['Bagian ini memuat bukti potong PPh yang <b>tidak final</b>. Jumlahnya menjadi kredit pajak, yaitu pengurang pajak yang harus Anda bayar. Bukti potong PPh <b>final</b> dicatat di L-2 Bagian A; sifatnya tertulis di kolom <b>Sifat Pemotongan</b>.'+(r.kdBy(...FIN_DEST).length ? ' Untuk Anda: '+kcs(r.kdBy(...FIN_DEST))+'. Bila barisnya muncul di sini, '+MUST('hapus')+'.' : '')],
+    pre:['Isinya '+HI('hanya bukti potong tidak final')+', yang menjadi pengurang pajak Anda. Yang <b>final</b> dicatat di L-2 Bagian A. Cek kolom <b>Sifat Pemotongan</b> di bukti potong.'+(r.kdBy(...FIN_DEST).length ? ' Untuk Anda: '+kcs(r.kdBy(...FIN_DEST))+'. Bila barisnya muncul di sini, '+MUST('hapus')+'.' : '')],
     kd: (r.kd.length || r.bpa1 || r.bpa1I || r.afil || r.impor)
       ? `<div class="kdbox"><span class="nt">Bukti potong yang Anda isi di pertanyaan</span><span>Setiap bukti potong yang dikreditkan, ${MUST('penghasilannya wajib dilaporkan')} di lampiran pada baris <b>Penghasilan</b>. Tanpa itu SPT menjadi lebih bayar yang tidak diakui.</span>${kdTable(r)}</div>${L1X_BOX}`
       : `<div class="kdbox"><span class="nt">Belum ada kode bukti potong</span><span>Setiap bukti potong yang dikreditkan, ${MUST('penghasilannya wajib dilaporkan')} di lampiran penghasilan. Isi kode objek pajaknya di ${TOQ3('pertanyaan bukti potong')} atau langsung di kotak di bawah ini, agar daftar bukti potong Anda dan lampiran penghasilannya tampil di sini.</span></div>${L1X_BOX}`,
     /* Revisi 18: kotak Penting diganti pertanyaan di akhir langkah (cekeHTML) */
     endq: cekeHTML(r),
     /* Revisi 11: penjelasan bukti potong yang tidak dikenali dipindah ke gambar tombol hapus (trashFig 'E') */
-    hl:[[5,50,58,5,'Cocokkan setiap baris dengan bukti potong Anda. Ada baris yang tidak Anda kenali? Lihat petunjuk menghapus di bawah.'
+    hl:[[5,50,58,5,'Cocokkan setiap baris dengan bukti potong Anda. Ada yang tidak dikenali? Lihat cara menghapus di bawah.'
           +(r.istriSatu ? ' Baris bukti potong istri: ikuti kotak biru di bawah.' : '')],
-        [5,27,7,5,'<b>+Tambah</b>: untuk bukti potong tidak final yang ada di eBupot → Bukti Potong Saya tetapi belum muncul di sini. Isi sesuai bukti potongnya. Bukti potongnya belum ada sama sekali? Minta pihak pemotong menerbitkannya.'],
+        [5,27,7,5,'<b>+Tambah</b>: untuk bukti potong tidak final yang belum muncul di sini. Belum punya bukti potongnya? Minta pihak pemotong menerbitkannya.'],
         [77.5,63,16.6,5,'Jumlah Bagian E masuk ke Induk '+Q('10a')+'.']],
     /* Revisi 10 (komentar artifact): catatan bukti potong afiliator/pekerjaan bebas di L-1 D dihapus dari langkah ini */
     note: [r.impor ? {k:'info', t:'PPh Pasal 22 impor', d:IMPOR_HOW} : null, r.istriSatu ? {k:'info', t:'Bukti potong istri: catat, lalu hapus', d:'<ol><li>Cari baris bukti potong istri (BP A1, BP A2, atau BP 21).</li><li>Catat <b>NPWP Pemberi Kerja</b>, <b>Penghasilan Bruto</b>, dan <b>PPh yang dipotong</b>. Data ini selanjutnya dipindahkan ke L-2 Bagian A.</li><li>Lalu hapus barisnya.</li></ol>'} : null],
@@ -2106,12 +2110,12 @@ function buildSteps(r){
         [33.5,47,64,12.5,'<b>Jenis Penghasilan</b>: pilih '+MUST('Penghasilan istri dari satu pemberi kerja')+'. Kode Objek Pajak terisi sendiri (pada contoh: 28-499-99).'],
         [33.5,59,64,19,'<b>Dasar Pengenaan Pajak</b>: jumlah penghasilan bruto pada bukti potong istri. <b>PPh Terutang</b>: PPh yang dipotong atau ditanggung pemerintah pada bukti potong itu.'],
         [81,85,17,14,'Klik <b>Simpan</b>.']]}],
-    post:['Setelah dipindahkan, penghasilan istri tidak lagi menambah pajak suami. Ia hanya tercatat sebagai penghasilan final.','Pindah kerja dan bukti potongnya belum digabung? Tambahkan satu baris untuk tiap pemberi kerja, lalu hitung ulang PPh setahun istri. Bila kurang, tanyakan cara menyetornya ke KPP.']});
+    post:['Setelah dipindahkan, penghasilan istri tidak lagi menambah pajak suami.','Pindah kerja dan bukti potongnya belum digabung? Tambahkan satu baris untuk tiap pemberi kerja, lalu hitung ulang PPh setahun istri. Bila kurang, tanyakan cara menyetornya ke KPP.']});
   if (r.sewa || r.fin || r.finI || r.bpFinal || (r.bpUmkm && !r.umkmOK)) add('L-2', {t:'L-2 Bagian A: penghasilan final lainnya', w:'Tab L-2 → Bagian A', img:'l2a-final', flow:[K('pph-final')],
     pre:['PPh final yang <b>dipotong pihak lain</b> dan ada bukti potong atas nama Anda biasanya <b>sudah terisi otomatis</b> di tabel ini setelah Posting SPT.'],
     kd: kdBox('Cek dulu, tambahkan hanya bila belum ada', [
       r.kdBy('L2A','UMKMX').length ? kcs(r.kdBy('L2A','UMKMX'))+': cari barisnya di tabel, lalu cocokkan DPP dan PPh-nya dengan bukti potong.' : 'Cocokkan tiap baris yang sudah ada dengan bukti potong PPh final Anda (kolom Sifat Pemotongan tertulis FINAL).',
-      'Klik +Tambah <b>hanya</b> untuk penghasilan final yang barisnya belum ada. Menambah baris yang sudah ada membuat penghasilan tercatat dua kali.',
+      'Klik +Tambah '+HI('hanya bila barisnya belum ada')+', supaya tidak tercatat dua kali.',
       'Yang biasanya <b>tidak terisi sendiri</b>: penghasilan final yang pajaknya dipotong tanpa bukti potong atas nama Anda, misalnya bunga tabungan atau deposito dan penjualan saham di bursa; juga PPh final yang Anda setor sendiri tetapi belum terbaca.']),
     hl:[[0,9,6,5,'Tombol <b>+Tambah</b>.'],[0,46,100,5,'Contoh baris yang terisi otomatis dari bukti potong: sewa tanah/bangunan, kode objek <b>28-403-02</b>.']],
     pts:[r.finI ? 'Penghasilan final atas nama <b>istri</b> juga dicatat di sini.' : null, 'Jumlah Bagian A masuk ke Induk '+Q('14c')+'.'].filter(Boolean)});
@@ -2124,7 +2128,7 @@ function buildSteps(r){
     '403':[[27.7,20.5,69.7,9.5],[27.7,41.5,69.7,25],[27.7,67.3,69.7,9.7],[83,85.5,14.4,12.5]],
     '425':[[26.8,19.3,70,9.5],[26.8,42.5,70,25.5],[26.8,68.5,70,9.8],[82.3,87.3,14.5,12]]};
   if (r.nonobj) add('L-2', {t:'L-2 Bagian B: penghasilan bukan objek pajak', w:'Tab L-2 → Bagian B',
-    pre:['Penghasilan ini tidak dikenai pajak dan tidak menambah pajak Anda, tetapi tetap dilaporkan. Gunanya menjelaskan asal tambahan harta Anda.','Bagian ini <b>tidak terisi otomatis</b>. Tiap jenis penghasilan dari tiap pemberi diisi sebagai satu baris.'],
+    pre:['Tidak menambah pajak, tetapi tetap dilaporkan supaya asal tambahan harta Anda jelas.','Bagian ini '+HI('tidak terisi otomatis')+'. Satu jenis penghasilan dari satu pemberi = satu baris.'],
     kd: kdBox('Yang Anda isi di lampiran ini', r.nob.length
       ? r.nob.map(n => 'Jenis Penghasilan '+MUST(esc(n.nm))+(n.c ? ' (kode '+n.c+')' : '')+'.')
       : ['Anda belum memilih jenisnya. Pilih di '+TOQ('fu-inc-nonobj','pertanyaan 2')+' agar pemandu menyebut pilihan yang tepat.']),
@@ -2144,7 +2148,7 @@ function buildSteps(r){
 
   /* --- L-3B: A, C --- */
   if (r.umkmOK) add('L-3B', {t:'L-3B Bagian A: omzet UMKM per bulan', w:'Tab L-3B → Bagian A',
-    pre:['Salin omzet dari rekap bulanan yang Anda buat saat persiapan.'],
+    pre:['Salin omzet dari rekap bulanan Anda.'],
     note:[r.usahaI ? {k:'info', t:'Omzet usaha istri diisi di sini', d:'NPWP istri bergabung, jadi omzet usahanya dilaporkan di L-3B Bagian A SPT suami. Tempat usaha istri tidak muncul di tabel? Tanyakan cara menambahkannya ke Kring Pajak 1500200 atau KPP.'} : null],
     endq: r.umNol ? '' : '<div class="body">'+noteHTML({k:'bad', t: r.umSet ? 'Baris disetor sendiri kosong, atau Selisih masih positif?' : 'Selisih masih positif?', d:'<ol>'+(r.umSet ? '<li>Cek di <b>Pembayaran → Buku Besar</b>: apakah sudah dibayar, dan apakah kode (<b>411128-420</b>), bulan, serta tahunnya benar. <a class="jump" href="#error" data-go="error" data-anchor="err-setoran">Ternyata salah?</a></li><li>Belum dibayar: setor kekurangannya.</li>' : '<li>Ada omzet yang belum dipotong. Setor sendiri kekurangannya dengan kode <b>411128-420</b>.</li>')+'<li><b>Hapus konsep SPT, buat lagi, lalu Posting</b> supaya setorannya terbaca.</li></ol>'})+'</div>',   /* setelah gambar hasil hitung, tempat selisihnya terlihat */
     kd: kdBox('Bukti potong Anda untuk lampiran ini', [
@@ -2155,18 +2159,19 @@ function buildSteps(r){
       {img:'l3b-a', cap:'hasil hitung PPh final', hl:[[6,40,93,8,'Rp500 juta pertama dalam setahun otomatis tidak kena pajak'+(r.usahaI ? ', satu kali untuk omzet suami dan istri yang dijumlahkan.' : '.')],[6,55,93,7,'PPh final 0,5% dihitung otomatis'+(r.umNol ? '. Hasilnya 0 bila omzet setahun tidak melebihi Rp500 juta.' : '.')],
         r.umSet && [6,62.3,93,7,'<b>PPh final yang disetor sendiri</b> terisi otomatis dari setoran Anda.'],
         r.umPot && [6,70.5,93,8,(r.kdBy('UMKM').length ? 'PPh pada bukti potong '+kcs(r.kdBy('UMKM')) : 'PPh yang dipotong marketplace atau pembeli')+' diisi di baris <b>PPh final yang dipotong/dipungut pihak lain</b>, pada bulan yang sesuai.'],
-        [6,79.5,93,4.5,'<b>Selisih</b> harus 0.'+(r.umNol ? '' : ' Negatif berarti kelebihan bayar.')]].filter(Boolean)}]});
+        [6,79.5,93,4.5,HI('Selisih harus 0.')+(r.umNol ? '' : ' Negatif berarti kelebihan bayar.')]].filter(Boolean)}]});
   if (r.nppnRoute) {
     const jb = r.bebas ? 'pekerjaan bebas' : 'usaha';
     add('L-3B', {t:'L-3B Bagian C: rekap peredaran bruto '+jb+' (NPPN)', w:'Tab L-3B → Bagian C', img:'l3b-c',
-      pre:['Salin angka dari rekap yang Anda buat saat persiapan. Bagian ini tidak terisi dari bukti potong; bukti potong hanya mengisi kredit pajak di L-1 Bagian E.'],
-      hl:[[3,3,7,10,'Klik <b>+Tambah</b>. Pilih tempat kegiatan (Nama TKU) dan jenis usaha/pekerjaan bebas, misalnya Dokter. Satu jenis pekerjaan di satu tempat = satu baris.'+(r.bebasI ? ' Pekerjaan bebas <b>istri</b> diisi di baris sendiri. Tempat praktik istri tidak ada di pilihan? Tanyakan ke Kring Pajak 1500200 atau KPP.' : '')],
-          [26,30,68,20,'Isi <b>peredaran bruto tiap bulan</b>, Januari sampai Desember, sebelum dikurangi biaya atau bagi hasil. Bulan tanpa penghasilan diisi 0. Klik <b>Simpan</b>.'],
-          [94.3,30,5.5,20,'<b>JUMLAH</b> setahun terhitung otomatis dan dibawa ke L-3A-4 Bagian A. Lampiran itu wajib dilanjutkan; tanpa persentase norma di sana, penghasilan neto tetap 0.']]});
+      pre:['Salin angka dari rekap Anda. Bagian ini '+HI('tidak terisi otomatis')+' dari bukti potong.'],
+      hl:[[3,3,7,10,'Klik <b>+Tambah</b>. Pilih tempat kegiatan (Nama TKU) dan jenis '+(r.bebas ? 'pekerjaan, misalnya Dokter' : 'usaha')+'. Satu jenis di satu tempat = satu baris.'+(r.bebasI ? ' Pekerjaan bebas <b>istri</b> diisi di baris sendiri. Tempat praktik istri tidak ada di pilihan? Tanyakan ke Kring Pajak 1500200 atau KPP.' : '')],
+          [26,30,68,20,'Isi <b>peredaran bruto tiap bulan</b>, '+HI('sebelum dikurangi biaya')+' atau bagi hasil. Bulan tanpa penghasilan diisi 0. Klik <b>Simpan</b>.'],
+          [94.3,30,5.5,20,'<b>JUMLAH</b> setahun terhitung otomatis.']]});
   }
 
   /* --- L-3A-4: A, B --- */
-  if (r.nppnRoute) add('L-3A-4', {t:'L-3A-4 Bagian A: hitung neto dengan norma', w:'Tab L-3A-4 → Bagian A', img:'l3a4-a', hl:[[6,37,4,8,'Klik <b>ikon pensil</b>.'],[73,37,13,9,(r.norma.length ? 'Isi <b>persentase norma</b>: '+r.normaTx+', sesuai jawaban Anda.'+(r.bebas && r.usahaNPPN && r.norma.length < 2 ? ' Kegiatan lainnya diisi dengan normanya sendiri.' : '')+' Mengubahnya: '+TOQ(r.bebas ? 'fs-norma' : 'fs-normau', r.bebas ? r.qB : r.qU)+'.' : 'Isi <b>persentase norma</b> sesuai jenis usaha/pekerjaan (KLU) dan wilayah (bantuan: tab '+go('ceknppn','Cek NPPN')+').')+' Daftar resminya ada di Lampiran PER-17/PJ/2015: <a href="https://s.kemenkeu.go.id/NPPN428" target="_blank" rel="noopener">s.kemenkeu.go.id/NPPN428</a>.'],[86,37,12,9,'Penghasilan neto terhitung otomatis dan masuk ke Induk '+Q('1.b')+'.']]});
+  if (r.nppnRoute) add('L-3A-4', {t:'L-3A-4 Bagian A: hitung neto dengan norma', w:'Tab L-3A-4 → Bagian A', img:'l3a4-a',
+    alert:{k:'bad', t:'Jangan dilewati', d:'Persentase norma <b>tidak terisi sendiri</b>. Selama kosong, penghasilan neto Anda tetap 0.'}, hl:[[6,37,4,8,'Klik <b>ikon pensil</b>.'],[73,37,13,9,(r.norma.length ? 'Isi <b>persentase norma</b>: '+r.normaTx+', sesuai jawaban Anda.'+(r.bebas && r.usahaNPPN && r.norma.length < 2 ? ' Kegiatan lainnya diisi dengan normanya sendiri.' : '')+' Mengubahnya: '+TOQ(r.bebas ? 'fs-norma' : 'fs-normau', r.bebas ? r.qB : r.qU)+'.' : 'Isi <b>persentase norma</b> sesuai jenis usaha/pekerjaan (KLU) dan wilayah (bantuan: tab '+go('ceknppn','Cek NPPN')+').')+' Daftar resminya ada di Lampiran PER-17/PJ/2015: <a href="https://s.kemenkeu.go.id/NPPN428" target="_blank" rel="noopener">s.kemenkeu.go.id/NPPN428</a>.'],[86,37,12,9,'Penghasilan neto terhitung otomatis dan masuk ke Induk '+Q('1.b')+'.']]});
   if (r.dnl) add('L-3A-4', {t:'L-3A-4 Bagian B: penghasilan dalam negeri lainnya', w:'Tab L-3A-4 → Bagian B',
     kd: kdBox('Yang harus Anda isi di lampiran ini', r.kdBy('EMJ').map(x => KC(x.c)+' penjualan emas: isi <b>keuntungannya</b>, yaitu harga jual dikurangi harga beli emas itu, bukan seluruh harga jual. Pilih jenis keuntungan dari penjualan/pengalihan harta (contoh 307 di gambar).').concat(r.kdBy('DNL').map(x => KC(x.c)+' '+esc(x.nm)+': isi <b>penghasilan bruto</b> pada bukti potong'+(jenisOf(x) ? ', jenis '+fmtJ(jenisOf(x), MUST) : ', pilih jenis yang paling sesuai')+'.').concat([
       r.afilDnl ? 'Bukti potong <b>afiliator</b>: jumlahkan penghasilan bruto semua bukti potongnya, lalu isi dengan jenis '+MUST(J_LAIN)+'.' : null,
@@ -2185,7 +2190,7 @@ function buildSteps(r){
   /* --- L-5: B --- */
   if (r.zakat) add('L-5', {t:'L-5 Bagian B: zakat sebagai pengurang penghasilan neto', w:'Tab L-5 → Bagian B', flow:[K('zakat')],
     ol:['Klik <b>+Tambah</b>.','Jenis pengurang: <b>Zakat</b> atau <b>Sumbangan keagamaan</b> yang sifatnya wajib (PMK 114/2025).','Isi jumlah sesuai bukti setor, lalu Simpan. Totalnya masuk ke Induk '+Q('3')+'.'],
-    pre:['Hanya zakat atau sumbangan keagamaan wajib yang dibayar lewat lembaga yang dibentuk atau disahkan pemerintah, dan belum dikurangkan oleh pemberi kerja di bukti potong. Cek nama lembaganya di tab '+go('cekzakat','Cek Zakat/Sumbangan')+'.']});
+    pre:['Hanya yang dibayar lewat '+HI('lembaga yang disahkan pemerintah')+' dan belum dikurangkan pemberi kerja di bukti potong. Cek nama lembaganya di tab '+go('cekzakat','Cek Zakat/Sumbangan')+'.']});
 
   const GD = {
     'L-1':'Harta, utang, keluarga, penghasilan pekerjaan, dan bukti potong.',
@@ -2202,19 +2207,19 @@ function buildSteps(r){
   P.push(lam);
 
   /* ---- Tahap 5 ---- */
-  /* Langkah 3 dan 4 memakai BY(): isinya berganti mengikuti status SPT yang dipilih di langkah 2. */
+  /* Langkah 2 dan 3 memakai BY(): isinya berganti mengikuti status SPT yang dipilih di langkah 1. */
   P.push({k:'lapor', t:'Cek ulang, lalu lapor', d:'Kembali ke Induk. Sekarang angkanya sudah lengkap dan status SPT bisa dibaca.', items:[
-    {t:'Kembali ke Induk dan cek angka', w:'Tab Induk → B, C, D, E', img:'induk-e', flow:[K('cek-induk','Dua langkah terakhir di tutorial (pernyataan, Bayar dan Lapor) dijelaskan setelah Anda mengecek status SPT.')],
-      hl:[[1.5,35,97,18,Q('11a','PPh kurang/lebih bayar')+' menunjukkan status SPT: angka positif = kurang bayar, negatif = lebih bayar, 0 = nihil. Pilih statusnya di langkah berikut.'],
+    /* Revisi 46: "cek angka" dan "apa status SPT" digabung, urut dari atas ke bawah: cocokkan angka, lihat 11a, pilih status, ceklis status itu.
+       PTKP dan penghasilan atas kredit pajak dicek di ceklis, jadi tidak ditulis lagi di sini. */
+    {t:'Kembali ke Induk, cek angka dan status SPT', w:'Tab Induk → B, C, D, E', status:true, img:'induk-e', flow:[K('cek-induk','Dua langkah terakhir di tutorial (pernyataan, Bayar dan Lapor) dijelaskan di langkah berikutnya.')],
+      hl:[[1.5,35,97,18,Q('11a','PPh kurang/lebih bayar')+': '+HI('status SPT Anda')+'. Pilih yang sesuai di bawah gambar.'],
           [1.5,73,97,18,Q('11c','PPh yang masih harus dibayar')+': jumlah yang disetor bila kurang bayar.']],
-      pts: r.nol ? ['Semua angka penghasilan dan pajak bernilai 0.', Q('5','PTKP')+' sudah '+ANS(true, r.ptkp.code)+'.', Q('14a','Harta akhir tahun')+' sudah terisi dari L-1 Bagian A.'] : [
-      'Jumlah di '+Q('1.a')+Q('1.b')+'dan '+Q('1.c')+'harus sama dengan total lampiran masing-masing.',
-      Q('5','PTKP')+' sudah '+ANS(true, r.ptkp.code)+'.'+(ptkpBp ? '<span class="okchip">✓ sudah sesuai dengan PTKP di bukti potong dari pemberi kerja (BP A1/BP A2)</span>' : ''),
+      pts: r.nol ? ['Semua angka penghasilan dan pajak bernilai 0.', Q('14a','Harta akhir tahun')+' sudah terisi dari L-1 Bagian A.'] : [
+      Q('1.a')+Q('1.b')+'dan '+Q('1.c')+'sama dengan total lampiran masing-masing.',
       Q('10a')+'sama dengan jumlah L-1 Bagian E'+(r.pph25?', dan '+Q('10b')+'sama dengan total angsuran PPh Pasal 25 yang Anda bayar. Bila berbeda, periksa menu Buku Besar.':'.'),
-      'Setiap kredit pajak di L-1 Bagian E sudah ada penghasilannya di lampiran penghasilan.',
+      'Tidak ada kolom bertanda bintang (*) atau pertanyaan Ya/Tidak yang masih kosong.',
       dShow ? 'L-1 Bagian D hanya berisi penghasilan pekerjaan Anda'+(r.gajiIstri ? ' dan istri' : '')+(r.l1dLain ? ' dan penghasilan '+r.lainNm+' yang Anda pilih laporkan di sana' : '')+(r.istriSatu ? '; baris istri sudah dipindahkan ke L-2 Bagian A' : '')+'.' : null].filter(Boolean)},
-    {status:true, t:'Apa status SPT Anda?', w:'Tab Induk → E, nomor 11a'},
-    {t:'Pernyataan, lalu Bayar dan Lapor', w:'Tab Induk → K. Pernyataan', xb:ERRCTA,
+    {t:'Pernyataan, lalu Bayar dan Lapor', w:'Tab Induk → K. Pernyataan', endq:'<div class="body">'+ERRCTA+'</div>',
       pre:['<span class="stchip">'+BY({
         none:'Isi langkah ini menyesuaikan status SPT Anda. <b>Pilih dulu statusnya di langkah sebelumnya.</b>',
         nihil:'Status Anda: '+ANS(true,'Nihil')+'',
@@ -2244,11 +2249,10 @@ function buildSteps(r){
       /* Gambar berganti mengikuti status: hanya satu yang tampil (Revisi 4) */
       figBy:[
         {st:'none nihil ragu', img:'lapor', cap:'K. Pernyataan, status Nihil', hl:[[6.5,32,12,5],[6,38,86,6],[4,75,10,5],[14,75,9,5]]},
-        {st:'kb', img:'lapor-kb', cap:'K. Pernyataan, status Kurang Bayar', hl:[[1.4,20.5,16.5,14],[1.4,37.5,97.5,8]], n:'Tombol <b>Simpan Konsep</b> (butir 3) dan <b>Bayar dan Lapor</b> (butir 4) ada tepat di bawah bagian ini.'},
-        {st:'lb', img:'lapor-lb', cap:'K. Pernyataan, status Lebih Bayar', hl:[[2.8,17.5,16.4,11],[2.8,29.5,97,7.5],[0.5,86.5,9.2,11],[10.2,86.5,9.4,11]]}],
-      /* Revisi 15: info peringatan dilipat (dropdown) */
-      exs:[{cx:true, sum:'Muncul peringatan "Kolom Wajib Kosong"?', img:'err-wajib', cap:'peringatan setelah klik Bayar dan Lapor',
-        d:'Peringatan merah ini muncul setelah klik Bayar dan Lapor bila masih ada bagian yang belum diisi di Induk SPT atau lampirannya. <b>Main Form</b> berarti Induk SPT; <b>L-2 Form</b> (atau nama lampiran lain) berarti lampiran itu. Tutup peringatannya, buka bagian yang disebut, lengkapi kolom bertanda bintang (*) dan pertanyaan yang belum dijawab, klik <b>Simpan Konsep</b>, lalu klik <b>Bayar dan Lapor</b> lagi. Supaya tidak bolak-balik, cek kembali Induk dan setiap lampiran sebelum klik Bayar dan Lapor.'}]},
+        {st:'kb', img:'lapor-kb', cap:'K. Pernyataan, status Kurang Bayar', hl:[[1.4,20.5,16.5,14,,'r'],[1.4,37.5,97.5,8,,'r']], n:'Tombol untuk butir 3 dan 4 ada tepat di bawah bagian ini.'},
+        {st:'lb', img:'lapor-lb', cap:'K. Pernyataan, status Lebih Bayar', hl:[[2.8,17.5,16.4,11,,'r'],[2.8,29.5,97,7.5,,'r'],[0.5,86.5,9.2,11],[10.2,86.5,9.4,11]]}],
+      /* Revisi 45: peringatan "Kolom Wajib Kosong" hanya dijelaskan di tab Error Saat Lapor (ERR 'wajib') */
+      },
     {t:'Tanda tangan elektronik', w:'Jendela Tanda Tangan Dokumen', img:'tte',
       pre:[BY({none:'', nihil:'', lb:'', kb:'', ragu:'<span class="stchip">Lewati langkah ini sampai Anda yakin dan siap melapor.</span>'})],
       hl:[[30,45,62,5,'Penyedia penandatangan: <b>Kode Otorisasi DJP</b>.'],[30,56,40,5,'Isi <b>passphrase</b> Kode Otorisasi DJP Anda.'],
@@ -2274,7 +2278,7 @@ function buildSteps(r){
 }
 
 /* Revisi 28: rekening bank untuk SPT lebih bayar. Dipakai di Tahap 5 dan tab Error Saat Lapor */
-const ERRCTA = '<div class="errcta"><span><b>Gagal lapor atau muncul pesan error?</b> Cari pesannya dan cara mengatasinya.</span><button type="button" class="btn go" data-go="error">Buka daftar error →</button></div>';
+const ERRCTA = '<div class="errcta"><span><b>Gagal lapor atau muncul pesan error?</b> Misalnya <a class="jump" href="#error" data-go="error" data-anchor="err-wajib">Kolom Wajib Kosong</a>. Cari pesannya dan cara mengatasinya.</span><button type="button" class="btn go" data-go="error">Buka daftar error →</button></div>';
 const REK_HTML = `<p>Rekeningnya belum terdaftar di profil Coretax Anda. Cek dulu di <b>Portal Saya → Profil Saya → Detail Bank</b>. Belum ada? Pilih salah satu cara:</p>
   <p><b>Tambah sendiri di Coretax</b></p>
   <ol class="ol"><li>Buka <b>Portal Saya → Perubahan Data → Identitas Wajib Pajak</b>.</li><li>Centang <b>Perbarui Rekening Bank Utama</b>.</li>
@@ -2306,8 +2310,8 @@ function alerts(r){
   if (r.kdBy('X').length) add('warn','Kode bukti potong belum dikenali','Kode '+r.kdBy('X').map(x=>x.c).join(', ')+' tidak ada di daftar pemandu. Periksa lagi penulisannya. Bila sudah benar, lihat kolom Sifat Pemotongan di bukti potong, lalu tanyakan ke KPP lampiran penghasilannya.');
   if (!r.gajiPick && r.gajiOwn) add('info','Pertanyaan 1.a dijawab Ya','Anda memegang bukti potong penghasilan pekerjaan'+(r.kdBy('L1D','L1DM').length?' ('+r.kdBy('L1D','L1DM').map(x=>x.c).join(', ')+')':'')+', jadi L-1 Bagian D dibuka walaupun "Gaji, pensiun, atau upah" tidak dicentang di pertanyaan 2.');
   if ((r.kdBy('DNL').length || r.afilDnl) && !r.dnlPick && !r.dnlI) add('info','Pertanyaan 1.c dijawab Ya','Bukti potong '+r.kdBy('DNL').map(x=>x.c).concat(r.afilDnl ? ['afiliator'] : []).join(', ')+' adalah penghasilan dalam negeri lainnya, jadi L-3A-4 Bagian B dibuka walaupun "Penghasilan lainnya" tidak dicentang di pertanyaan 2.');
-  if (r.bebasDnl) add('warn','Pekerjaan bebas tanpa NPPN dilaporkan sebagai penghasilan dalam negeri lainnya','Sesuai pilihan Anda, penghasilan bruto pekerjaan bebas diisi apa adanya, tanpa pengurang biaya, di L-3A-4 Bagian B. Ini saran penyusun pemandu, bukan ketentuan dan bukan keputusan DJP. Menurut ketentuan, Wajib Pajak yang tidak menyampaikan pemberitahuan NPPN dianggap memilih menyelenggarakan pembukuan. Hubungi KPP bila ragu.');
-  if (r.bebasL1D) add('warn','Pekerjaan bebas tanpa NPPN dilaporkan di L-1 Bagian D','Sesuai pilihan Anda, penghasilan bruto pekerjaan bebas diisi di L-1 Bagian D dengan pengurang 0. Ini saran penyusun pemandu, bukan keputusan DJP atas kasus Anda. Menurut ketentuan, Wajib Pajak yang tidak menyampaikan pemberitahuan NPPN dianggap memilih menyelenggarakan pembukuan. Hubungi KPP bila ragu.');
+  if (r.bebasDnl) add('warn','Pekerjaan bebas tanpa NPPN dilaporkan sebagai penghasilan dalam negeri lainnya','Sesuai pilihan Anda, penghasilan bruto pekerjaan bebas diisi apa adanya, tanpa pengurang biaya, di L-3A-4 Bagian B. Ini saran penyusun pemandu, bukan ketentuan dan bukan keputusan DJP. Ragu? Hubungi KPP.');
+  if (r.bebasL1D) add('warn','Pekerjaan bebas tanpa NPPN dilaporkan di L-1 Bagian D','Sesuai pilihan Anda, penghasilan bruto pekerjaan bebas diisi di L-1 Bagian D dengan pengurang 0. Ini saran penyusun pemandu, bukan ketentuan dan bukan keputusan DJP. Ragu? Hubungi KPP.');
   if (r.bpUmkm && !r.umkmOK) add('bad','Bukti potong PPh final UMKM tanpa usaha UMKM', r.usaha ? 'Anda memegang bukti potong PPh final UMKM, tetapi menurut jawaban Anda usaha ini tidak memakai tarif 0,5% (omzet di atas Rp4,8 miliar atau memilih tarif umum). Periksa lagi jawaban di pertanyaan 2, atau konfirmasikan ke KPP.' : 'Anda memegang bukti potong PPh final UMKM, tetapi tidak mencentang "Usaha / jualan". Centang pilihan itu di pertanyaan 2 agar langkah L-3B Bagian A dan L-2 Bagian A muncul.');
   if (r.afilBebas && !r.bebas) add('bad','Afiliator sebagai pekerjaan utama','Anda menjawab afiliator adalah pekerjaan utama dan NPPN sudah diajukan, tetapi pekerjaan bebas belum dicentang di pertanyaan penghasilan. Centang pilihan itu agar langkah L-3B Bagian C dan L-3A-4 Bagian A muncul. Tanpa itu, kredit pajak dari bukti potong afiliator masuk tanpa penghasilannya.');
   if (r.impor) add('warn','Barang impor: cek daftar harta','PPh Pasal 22 impor yang Anda bayar menjadi kredit pajak di L-1 Bagian E. Barangnya yang masih Anda miliki pada 31 Desember dicatat di L-1 Bagian A. Rinciannya ada di tabel barang impor pada tab '+go('cekbupot','Cek Bukti Potong')+'.', true);
@@ -2363,9 +2367,9 @@ function figure(name, hl, cap, n0 = 0, o = {}){
   const d = IMG[name]; if (!d) return '';
   const note = !o.nn && !(STEP && !STEP.multi && STEP.n++);
   /* Revisi 30: baris yang berdekatan bertumpuk di layar kecil, jadi penandanya digeser ke samping (--sh, hanya di CSS ponsel) */
-  const sh = []; (hl||[]).forEach((h, i) => { const p = hl[i-1], dy = p ? Math.abs(h[1]-p[1])/100*330*d[1]/d[0] : 99, dx = p ? Math.abs(h[0]-p[0])/100*330 : 99; sh.push(dy < 25 && dx < 25 ? (sh[i-1]+1) % 4 : 0); });
+  const sh = []; (hl||[]).forEach((h, i) => { const p = hl[i-1], dy = p ? Math.abs(h[1]-p[1])/100*330*d[1]/d[0] : 99, dx = p ? Math.abs(h[0]-p[0])/100*330 : 99; sh.push(h[5] !== 'r' && dy < 25 && dx < 25 ? (sh[i-1]+1) % 4 : 0); });
   const isStrip = d[0] / d[1] > 6 || STRIP_FORCE.has(name), dH = d[1] + bandH(d[0], isStrip), kH = d[1] / dH;
-  const boxes = (hl||[]).map((h,i) => `<div class="hl${hlAu(h[4])}" style="left:${h[0]}%;top:${pc(h[1]*kH)}%;width:${h[2]}%;height:${pc(h[3]*kH)}%"></div><span class="mk${hlAu(h[4])}" style="left:${h[0]}%;top:${pc(h[1]*kH)}%${sh[i] ? ';--sh:'+sh[i] : ''}">${i+1+n0}</span>`).join('');
+  const boxes = (hl||[]).map((h,i) => `<div class="hl${hlAu(h[4])}" style="left:${h[0]}%;top:${pc(h[1]*kH)}%;width:${h[2]}%;height:${pc(h[3]*kH)}%"></div><span class="mk${hlAu(h[4])}" style="left:clamp(12px,${h[5] === 'r' ? pc(h[0]+h[2]) : h[0]}%,calc(100% - 13px));top:max(14px,${pc(h[1]*kH)}%)${sh[i] ? ';--sh:'+sh[i] : ''}">${i+1+n0}</span>`).join('');
   const strip = isStrip ? ' strip-img' : d[0] < 500 ? ' narrow' : '';
   return `<figure><div class="figbar${cap && !o.nc ? '' : ' nc'}">${cap && !o.nc ? `<span class="figcap">${esc(cap[0].toUpperCase()+cap.slice(1))}</span>` : ''}<button type="button" class="zoombtn" data-zoom>Perbesar</button></div><div class="annbox"><div class="annin${strip}"><img src="img/${name}.webp" alt="Tampilan Coretax: ${esc(cap||name)}" width="${d[0]}" height="${dH}" loading="lazy" decoding="async">${boxes}</div></div>${strip===' strip-img' && !(STEP && STEP.s++)?'<p class="swipe">Geser gambar ke samping untuk melihat seluruhnya.</p>':''}${note ? '<figcaption class="fignote">Angka hanya ilustrasi</figcaption>' : ''}</figure>`;
 }
@@ -2656,10 +2660,14 @@ const cklLb = r => [cklPtkp(r),
   ['dtp','Tidak ada PPh yang ditanggung pemerintah (DTP) di kredit pajak','Kelebihan yang berasal dari PPh DTP, salah mencantumkan PPh Pasal 21, atau penghasilan yang tidak dilaporkan tidak diakui (PER-3/PJ/2026).'],
   r.kdBy('UMKMF').length && ['umkmf','Lebih bayar berasal dari bukti potong '+kcs(r.kdBy('UMKMF')),'Ini wajar: pajaknya dipotong tidak final, padahal usaha Anda dikenai PPh final 0,5%.'],
   ['rek','Rekening bank atas nama saya muncul di Induk bagian G','Tidak muncul? Caranya ada di langkah berikutnya.']];
+const cklNh = r => [cklPtkp(r), r.c10a && ['inc','Setiap bukti potong di L-1 Bagian E sudah ada penghasilannya','Cocokkan dengan lampiran penghasilannya.', cklDaftar(r)]];
+/* Revisi 46: alasan perkiraan dilipat; judulnya saja sudah menjawab */
+const predictLipat = r => predictHTML(r).replace(/^<div class="predict"><b>([\s\S]*?)<\/b>([\s\S]*)<\/div>$/, '<details class="ex cx"><summary><span>$1</span></summary><div class="ex-in">$2</div></details>');
 function statusHTML(r){
-  const opt = [['nihil','Nihil'],['kb','Kurang bayar'],['lb','Lebih bayar'],['ragu','Saya masih ragu']];
+  const opt = [['nihil','Nihil','angkanya 0'],['kb','Kurang bayar','angka positif'],['lb','Lebih bayar','angka negatif'],['ragu','Saya masih ragu']];
   const P = {
-    nihil:`<b>Nihil: tidak ada pajak yang harus dibayar atau dikembalikan.</b><p>Lanjut ke langkah berikutnya.</p>`,
+    nihil:`<b>Nihil: tidak ada pajak yang harus dibayar atau dikembalikan.</b>
+      ${cklHTML('nh', cklNh(r), 'Lanjut ke langkah berikutnya untuk melapor.')}`,
     kb:`<b>Kurang bayar: masih ada pajak yang harus disetor.</b><p>Wajar bila Anda punya lebih dari satu sumber penghasilan. Pastikan dulu angkanya benar:</p>
       ${cklHTML('kb', cklKb(r), 'Angkanya sudah sesuai. Cara membayar dan melapornya ada di langkah berikutnya.')}`,
     lb:`<b>Lebih bayar: berhenti dulu, jangan langsung dilaporkan.</b>${r.onlyBpa1 && r.s.pk === 'satu' ? '<p>Pegawai tetap dengan satu tempat kerja seharusnya <b>Nihil</b>. Penyebab yang paling sering: PTKP berbeda.</p>' : ''}
@@ -2670,10 +2678,10 @@ function statusHTML(r){
       <li>Hubungi Kring Pajak 1500200 atau datang ke KPP terdekat sambil membawa bukti potong dan catatan penghasilan.</li>
       <li>Setelah yakin, buka lagi konsepnya dan lanjutkan ke Bayar dan Lapor.</li></ol>`
   };
-  return `${predictHTML(r)}<fieldset><legend>Setelah semua lampiran terisi, apa yang tertulis di ${Q('11a')}?</legend>
-    <div class="seg">${opt.map(([v,t])=>`<label><input type="radio" name="stspt" id="stspt-${v}" value="${v}"${stSPT===v?' checked':''}><span>${t}</span></label>`).join('')}</div></fieldset>
+  return `<fieldset><legend>Apa status SPT Anda di ${Q('11a')}?</legend>
+    <div class="seg">${opt.map(([v,t,k])=>`<label><input type="radio" name="stspt" id="stspt-${v}" value="${v}"${stSPT===v?' checked':''}><span>${t}${k ? `<small>${k}</small>` : ''}</span></label>`).join('')}</div></fieldset>
     ${opt.map(([v])=>`<div class="stat-panel ${v}" data-st="${v}"${stSPT===v?'':' hidden'}>${P[v]}</div>`).join('')}
-    <p class="note-sm" data-st="none"${stSPT?' hidden':''}>Pilih salah satu. Petunjuk di bawah ini dan di langkah berikutnya akan menyesuaikan.</p>`;
+    <p class="note-sm" data-st="none"${stSPT?' hidden':''}>Pilih salah satu. Ceklis dan langkah berikutnya menyesuaikan.</p>${predictLipat(r)}`;
 }
 
 function stepHTML(st, no, r, key){
@@ -2688,8 +2696,8 @@ function stepIn(st, no, r, key){
   const pre = (st.pre||[]).map(p=>`<p>${L(p)}</p>`).join('');
   const dn = key && DONE.has(key);
   return `<li class="step${dn?' done':''}"${key?` data-key="${esc(key)}" data-no="${no}"`:''}><header><span class="sn">${no}</span><div><h3>${L(esc(st.t))}</h3><p class="where">${esc(st.w||'')}</p></div>${key?`<label class="sdone"><input type="checkbox" data-done${dn?' checked':''}><span>Selesai</span></label>`:''}</header>
-    <div class="body">${noteHTML(st.alert)}${pre}${st.kd||''}${st.d?`<p class="note-sm">${L(st.d)}</p>`:''}${st.status?statusHTML(r):''}${annList(st.hl)}${st.ol?`<ol class="ol">${st.ol.map(p=>`<li>${L(p)}</li>`).join('')}</ol>`:''}${pts?`<ul>${pts}</ul>`:''}${st.xb||''}${st.tbl?exTbl(st.tbl):''}${opensHTML(st.lamp, st.hl)}${noteHTML(st.note)}</div>
-    ${stfigHTML(st.stfig)}${st.img ? figure(st.img, st.hl, st.w, 0, {nc:true}) : ''}${seqHTML(st.seq)}${figByHTML(st.figBy, st.w)}${stfigHTML(st.stafter)}${figsHTML(st.figs)}${flowHTML(st.flow)}${parts}${exsHTML(st)}${post?`<div class="body">${post}</div>`:''}${st.endq||''}</li>`;
+    <div class="body">${noteHTML(st.alert)}${pre}${st.kd||''}${st.d?`<p class="note-sm">${L(st.d)}</p>`:''}${st.status && pts ? `<ul>${pts}</ul>` : ''}${annList(st.hl)}${st.ol?`<ol class="ol">${st.ol.map(p=>`<li>${L(p)}</li>`).join('')}</ol>`:''}${pts && !st.status ? `<ul>${pts}</ul>` : ''}${st.xb||''}${st.tbl?exTbl(st.tbl):''}${opensHTML(st.lamp, st.hl)}${noteHTML(st.note)}</div>
+    ${stfigHTML(st.stfig)}${st.img ? figure(st.img, st.hl, st.w, 0, {nc:true}) : ''}${seqHTML(st.seq)}${figByHTML(st.figBy, st.w)}${stfigHTML(st.stafter)}${figsHTML(st.figs)}${st.status ? `<div class="body">${statusHTML(r)}</div>` : ''}${flowHTML(st.flow)}${parts}${exsHTML(st)}${post?`<div class="body">${post}</div>`:''}${st.endq||''}</li>`;
 }
 /* ============ MODE TAMPILAN PANDUAN (Revisi 8) ============
    VMODE 'all'  = semua langkah dalam satu halaman; tiap tahap bisa dilipat (SHUT = tahap yang sedang ditutup).
@@ -2789,6 +2797,9 @@ function wizGo(i, done){
   const toc = $('#wz-toc'); if (toc) toc.open = false;
   wizApply(true);
 }
+const HOWTX = {prep:'<b>Siapkan</b> data dan dokumen.', konsep:'<b>Buat konsep SPT</b>.',
+  induk:'Klik <b>Posting SPT</b>, lalu jawab pertanyaan di <b>Induk SPT</b>. Jawaban Ya membuka lampiran.',
+  lamp:'Isi <b>lampiran</b> yang terbuka. Angkanya dibawa ke Induk secara otomatis.', lapor:'<b>Kembali ke Induk</b>, cek hasil perhitungan, baru lapor.'};
 function phaseHTML(p, pi, r){
   let n = 0;
   const items = p.items.map(st => {
@@ -2797,15 +2808,14 @@ function phaseHTML(p, pi, r){
     let no; if (st.sub && st.sub !== 'a') no = n + st.sub; else { n++; no = st.sub === 'a' ? n + 'a' : String(n); }
     return stepHTML(st, no, r, p.k+':'+st.t);
   }).join('');
-  const how = p.after === 'how' ? `<aside class="how" aria-label="Cara kerja pengisian SPT" data-key="${p.k}:how" data-no="•"><h2>Cara kerja pengisian SPT di Coretax</h2>
-    <ol><li><b>1</b><span>Klik <b>Posting SPT</b>, lalu jawab pertanyaan di <b>Induk SPT</b>. Jawaban Ya membuka lampiran.</span></li>
-    <li><b>2</b><span>Isi <b>lampiran</b> yang terbuka. Angkanya dibawa ke Induk secara otomatis.</span></li>
-    <li><b>3</b><span><b>Kembali ke Induk</b>, cek hasil perhitungan, baru lapor.</span></li></ol>
+  /* Revisi 44: tampil sebelum langkah membuat konsep; nomornya sama dengan nomor tahap di panduan */
+  const how = p.how ? `<aside class="how" aria-label="Cara kerja pengisian SPT" data-key="${p.k}:how" data-no="•"><h2>Cara kerja pengisian SPT di Coretax</h2>
+    <ol>${r.steps.map((x, i) => `<li><b>${i+1}</b><span>${HOWTX[x.k]}</span></li>`).join('')}</ol>
     <p class="keep"><b>Selalu klik Simpan Konsep</b> setiap selesai beberapa langkah. Sesi Coretax bisa terputus, dan isian yang belum disimpan akan hilang.</p></aside>` : '';
-  return `<section class="phase${SHUT.has(p.k)?' shut':''}" data-ph="${p.k}"><div class="phase-h"><span class="pn">${pi+1}</span><div><h2>${esc(p.t)}</h2><p>${L(esc(p.d||''))}</p><p class="ph-prog"></p></div><button type="button" class="ph-tg" aria-expanded="${!SHUT.has(p.k)}" aria-label="Buka atau tutup tahap ${pi+1}"></button></div><ol class="steps">${items}</ol>${how}</section>`;
+  return `<section class="phase${SHUT.has(p.k)?' shut':''}" data-ph="${p.k}"><div class="phase-h"><span class="pn">${pi+1}</span><div><h2>${esc(p.t)}</h2><p>${L(esc(p.d||''))}</p><p class="ph-prog"></p></div><button type="button" class="ph-tg" aria-expanded="${!SHUT.has(p.k)}" aria-label="Buka atau tutup tahap ${pi+1}"></button></div>${how}<ol class="steps">${items}</ol></section>`;
 }
 const vidHTML = list => `<ul class="vids">${list.map(v=>`<li><a class="vid" href="${v.u}" target="_blank" rel="noopener"><span class="play" aria-hidden="true"></span><span>${esc(v.t)}<small>YouTube · ${v.dur}</small></span></a></li>`).join('')}</ul>`;
-const CAT = r => [r.s.inc.has('nihil')&&[r.nihil ? 'Tidak ada penghasilan' : 'Suami tanpa penghasilan','non'], r.gaji&&['Pekerjaan',''], r.umkmOK&&['UMKM final 0,5%','fin'], r.nppnRoute&&['Usaha/pekerjaan bebas NPPN',''], r.pembukuan&&['Pembukuan (di luar cakupan)','non'], r.l1dLain&&[[r.afilL1D && 'Komisi afiliator', r.bebasL1D && 'Pekerjaan bebas tanpa NPPN'].filter(Boolean).join(', '),''], r.dnl&&['Penghasilan lainnya',''], r.sewa&&['Final sewa tanah/bangunan','fin'], r.fin&&['Final bunga/saham/undian','fin'], r.finI&&['Final milik istri','fin'], r.nonobj&&['Bukan objek','non'], r.ln&&['Luar negeri','non'], r.istriSatu&&['Istri 1 pemberi kerja (final)','fin'], r.istriCat==='gabung'&&['Penghasilan istri digabung','']].filter(Boolean);
+const CAT = r => [r.s.inc.has('nihil')&&[r.nihil ? 'Tidak ada penghasilan' : 'Suami tanpa penghasilan','non'], r.gaji&&['Pekerjaan',''], r.umkmOK&&['UMKM final 0,5%','fin'], r.nppnRoute&&['Usaha/pekerjaan bebas NPPN',''], r.pembukuan&&[r.omzetGt ? 'Pembukuan (di luar cakupan)' : 'Tanpa NPPN (tanya KPP)','non'], r.l1dLain&&[[r.afilL1D && 'Komisi afiliator', r.bebasL1D && 'Pekerjaan bebas tanpa NPPN'].filter(Boolean).join(', '),''], r.dnl&&['Penghasilan lainnya',''], r.sewa&&['Final sewa tanah/bangunan','fin'], r.fin&&['Final bunga/saham/undian','fin'], r.finI&&['Final milik istri','fin'], r.nonobj&&['Bukan objek','non'], r.ln&&['Luar negeri','non'], r.istriSatu&&['Istri 1 pemberi kerja (final)','fin'], r.istriCat==='gabung'&&['Penghasilan istri digabung','']].filter(Boolean);
 
 function render(){ document.body.appendChild($('#fab')); /* supaya tidak ikut terhapus saat panduan disusun ulang */ render0(); printBarIn(); chgUpd(); l1xPaint(); fabUpd(); }
 /* ============ CETAK PANDUAN (Revisi 13) ============
@@ -2844,7 +2854,7 @@ function expClone(){
   c.querySelectorAll('details').forEach(d => d.setAttribute('open',''));
   if (!stSPT) {
     c.querySelectorAll('.stat-panel[hidden]').forEach(x => x.removeAttribute('hidden'));
-    c.querySelectorAll('p[data-st="none"]').forEach(x => { x.textContent = 'Status SPT belum dipilih, jadi keempat petunjuk di bawah ikut dicetak.'; x.removeAttribute('hidden'); });
+    c.querySelectorAll('p[data-st="none"]').forEach(x => { x.textContent = 'Status SPT belum dipilih, jadi petunjuk untuk keempat status ikut dicetak.'; x.removeAttribute('hidden'); });
   }
   c.querySelectorAll('[hidden]').forEach(x => x.remove());
   c.querySelectorAll('.row').forEach(x => { if (!x.children.length) x.remove(); });
@@ -2921,7 +2931,7 @@ function ringHTML(r, d, qr){
   const rows = induk(r).map(([q, t, a]) => { const v = ringCut(a); return `<tr><td class="q">${q}</td><td>${esc(t)}</td><td class="a">${/^Ya/.test(v) ? `<b class="y">${esc(v)}</b>` : v === 'Tidak' ? '<span class="n">Tidak</span>' : `<b>${L(esc(v))}</b>`}</td></tr>`; }).join('');
   const al = alerts(r).filter(a => a.k !== 'info').slice(0, 3);
   return `<div class="top"><div><h1>Ringkasan SPT Tahunan saya</h1><p>${CAT(r).map(x => esc(x[0])).join(' · ')} · dibuat ${tglID(d)}</p></div><div class="pt">${r.ptkp.code}<small>PTKP ${r.ptkp.amt ? rp(r.ptkp.amt) : '-'}</small></div></div>
-<div class="stp">${[['1. Siapkan','dokumen di daftar kanan'],['2. Buat konsep','lalu klik Posting SPT'],['3. Jawab Induk','ikuti tabel di kiri'],['4. Isi lampiran','urut daftar di kanan'],['5. Cek 11a','lalu Bayar dan Lapor']].map(x => `<div><b>${x[0]}</b>${x[1]}</div>`).join('')}</div>
+<div class="stp">${[['1. Siapkan','dokumen di daftar kanan'],['2. Buat konsep','untuk tahun yang dilaporkan'],['3. Jawab Induk','klik Posting SPT, ikuti tabel di kiri'],['4. Isi lampiran','urut daftar di kanan'],['5. Cek 11a','lalu Bayar dan Lapor']].map(x => `<div><b>${x[0]}</b>${x[1]}</div>`).join('')}</div>
 <div class="cols"><div><div><h2>Jawaban di Induk SPT</h2><table>${rows}</table></div></div><div><div><h2>Lampiran, urut pengisian</h2><ul>${r.lamps.map(n => li(L(n), (RINGLAMP[n] || '')+(n === 'L-3A-4 Bagian A' && r.norma.length ? ': '+strip(r.normaTx) : ''))).join('')}</ul></div>
 <div><h2>Dokumen yang disiapkan</h2><ul>${docs(r).map(x => li('<b>'+esc(x[0])+'</b>')).join('')}</ul></div>
 ${al.length ? `<div class="wr"><h2>Perhatikan</h2><ul>${al.map(a => `<li>${esc(strip(a.t))}</li>`).join('')}</ul></div>` : ''}
@@ -3053,7 +3063,7 @@ function render0(){
       </div>
     </div>
     <p class="opens"><b>Lampiran yang akan Anda isi:</b> ${r.lamps.map(x=>L(x)).join(' ')}</p>
-    <div class="legend"><span><span class="lamp">L-1</span> nama tab lampiran</span><span><span class="mk">1</span> Anda isi atau pilih</span><span><span class="mk au">1</span> terisi otomatis, cukup dicek</span><span><span class="ans">Ya</span> jawaban untuk Anda</span><span><span class="qno">8</span><span class="qlb">Pengurang PPh</span>&nbsp;nomor dan nama pertanyaan di Induk</span></div>
+    <div class="legend"><span><span class="lamp">L-1</span> nama tab lampiran</span><span><span class="mk">1</span> Anda isi atau pilih</span><span><span class="mk au">1</span> terisi otomatis, cukup dicek</span><span><span class="ans">Ya</span> jawaban untuk Anda</span><span><span class="qno">8</span><span class="qlb">Pengurang PPh</span>&nbsp;nomor dan nama pertanyaan di Induk</span><span><mark class="hi">disorot</mark> perlu diperhatikan</span></div>
     <div class="modebar"><b>Cara menampilkan panduan</b>
       <div class="seg" role="radiogroup" aria-label="Cara menampilkan panduan">
         <label><input type="radio" name="vmode" id="vm-all" value="all"><span>Tampilkan semua<small>semua langkah dalam satu halaman</small></span></label>
@@ -3114,7 +3124,7 @@ ${NPPN_AJU()}</div>`;
    Omzet di atas Rp4,8 miliar tidak lagi memakai kartu ini: panduan tetap tampil dengan peringatan (Revisi 6). ============ */
 function bukuHTML(r){
   return `<div class="card pop"><p class="kicker">Di luar cakupan pemandu</p><h2>Pekerjaan bebas tanpa pemberitahuan NPPN</h2>
-    <div class="note bad"><span class="nt">Wajib pembukuan, di luar cakupan pemandu</span><span>Pemberitahuan NPPN tidak disampaikan dalam 3 bulan pertama tahun pajak, sehingga penghasilan usaha/pekerjaan bebas dihitung dengan pembukuan. Pembukuan tidak dibahas pemandu ini, jadi langkah panduan tidak ditampilkan. Silakan hubungi KPP terdekat.</span></div>
+    <div class="note bad"><span class="nt">Norma tidak bisa dipakai untuk tahun pajak ini</span><span>Pemberitahuan NPPN tidak disampaikan dalam 3 bulan pertama tahun pajak. ${r.bukuAlt ? 'Pilih cara melaporkannya di bawah, atau tanyakan dulu ke KPP terdekat.' : 'Langkah panduan tidak ditampilkan. Tanyakan cara melaporkannya ke KPP terdekat.'}</span></div>
     ${r.bukuAlt ? `<div class="note info"><span class="nt">Saran penyusun pemandu</span>${L(SARAN_DNL)}</div>
     <div class="row"><button type="button" class="btn go" data-alt="l1d">Laporkan sebagai penghasilan dari pekerjaan →</button><button type="button" class="btn go" data-alt="dnl">Laporkan sebagai penghasilan dalam negeri lainnya →</button><button type="button" class="btn ghost" data-tabgo="pertanyaan">← Ubah jawaban</button></div>
     <p class="note-sm">Kedua tombol kuning mengubah jawaban di ${r.qB}, lalu menampilkan panduan. Bila masih ada pertanyaan yang kosong, pemandu menunjukkannya lebih dulu.${r.bebasS ? ' Tombol kedua juga mencentang "Penghasilan lainnya" dan menambahkan jenisnya.' : ''}</p>`
@@ -3664,11 +3674,11 @@ function renderCek(){
   <div class="card pop"><p class="kicker">Cek cepat</p><h2>Berapa persentase norma (NPPN) saya?</h2>
     <p>NPPN adalah persentase untuk memperkirakan penghasilan neto dari penghasilan bruto. Besarnya bergantung pada kegiatan dan wilayah.</p>
     ${cnHTML('cn')}</div>
-  <div class="card"><h2>Apakah NPPN saya sudah aktif?</h2>
+  <div class="card"><h2>Apakah NPPN saya bisa dipakai di SPT ini?</h2>
     <p>Persentase di atas hanya boleh dipakai bila pemberitahuan NPPN untuk tahun pajak itu sudah disampaikan.</p>
-    <ol class="plain"><li>Masuk Coretax, buka <b>Portal Saya → Profil Saya</b>.</li><li>Klik tab <b>Fasilitas Aktif</b> di bagian atas halaman Ikhtisar Profil Wajib Pajak.</li><li>Cari <b>Pemberitahuan Penggunaan Norma Penghitungan Penghasilan Neto (NPPN)</b> (kode LA.04-01) dan periksa tahun pajaknya.</li></ol>
+    <ol class="plain"><li>Masuk Coretax, buka <b>Portal Saya → Profil Saya</b>.</li><li>Klik tab <b>Fasilitas Aktif</b> di bagian atas halaman Ikhtisar Profil Wajib Pajak.</li><li>Cari <b>Pemberitahuan Penggunaan Norma Penghitungan Penghasilan Neto (NPPN)</b> (kode LA.04-01) dan pastikan <b>Tahun Pajak</b>-nya sama dengan SPT yang dilaporkan.</li><li>${NPPN_EXP}</li><li>${NPPN_DFS}</li></ol>
     ${clipHTML(K('cek-nppn').clip)}
-    <div class="note info"><span class="nt">Belum ada?</span><span>Pemberitahuan disampaikan setiap tahun, paling lambat <b>3 bulan pertama</b> tahun pajak yang bersangkutan (31 Maret untuk tahun kalender). Lewat dari itu, tahun pajak tersebut dianggap memilih pembukuan. Pilihan lain untuk Anda ada di ${TOQ('inc-bebas','pertanyaan 2')}, di bawah "Jasa keahlian atau pekerjaan bebas".</span></div>
+    <div class="note info"><span class="nt">Belum ada?</span><span>Pemberitahuan disampaikan setiap tahun, paling lambat <b>3 bulan pertama</b> tahun pajak yang bersangkutan (31 Maret untuk tahun kalender). Lewat dari itu, norma tidak bisa dipakai untuk tahun pajak tersebut. Cara melaporkannya ada di ${TOQ('inc-bebas','pertanyaan 2')}, di bawah "Jasa keahlian atau pekerjaan bebas".</span></div>
     <h3>Boleh memakai norma bila</h3>
     <ul class="plain"><li>Anda orang pribadi yang menjalankan usaha atau pekerjaan bebas;</li><li>omzet setahun kurang dari Rp4,8 miliar;</li><li>penghasilannya tidak dikenai PPh final. Usaha yang memakai UMKM 0,5% tidak memakai norma.</li></ul></div>`;
   $('#pg-cekzakat').innerHTML = `
@@ -3717,7 +3727,7 @@ const ERR = () => [
   ['Saat klik Bayar dan Lapor','kodjp','Please register a digital certificate for this NIK','Kode Otorisasi DJP belum dibuat, jadi SPT belum bisa ditandatangani.',
     ['Buka <b>Portal Saya → Permintaan Kode Otorisasi/Sertifikat Digital</b>.','Pilih penyedia <b>Kode Otorisasi DJP</b>, buat <b>passphrase</b>, lalu simpan.','Pastikan statusnya <b>VALID</b> di <b>Portal Saya → Profil Saya → Nomor Identifikasi Eksternal</b>.','Kembali ke konsep SPT, lalu klik Bayar dan Lapor lagi. Gambarnya ada di tab '+go('akun','Akun & Kode Otorisasi')+'.']],
   ['Saat klik Bayar dan Lapor','wajib','Kolom Wajib Kosong. Please fill in the required field on Main Form!','Masih ada isian wajib yang kosong. <b>Main Form</b> berarti Induk SPT; <b>L-1 Form</b>, <b>L-2 Form</b>, dan seterusnya berarti lampiran itu.',
-    ['Buka Induk atau lampiran yang disebut dalam pesan.','Lengkapi kolom bertanda bintang (*) dan pertanyaan Ya/Tidak yang belum dijawab.','Klik <b>Simpan Konsep</b>, lalu Bayar dan Lapor lagi.'], figure('err-wajib', [], 'contoh peringatannya', 0, {nn:true})],
+    ['Tutup peringatannya, lalu buka Induk atau lampiran yang disebut.','Lengkapi kolom bertanda bintang (*) dan pertanyaan Ya/Tidak yang belum dijawab.','Klik <b>Simpan Konsep</b>, lalu Bayar dan Lapor lagi.'], figure('err-wajib', [], 'contoh peringatannya', 0, {nn:true})],
   ['Saat klik Bayar dan Lapor','harta','Please input at least one asset on L1 Form!','Daftar harta di L-1 Bagian A masih kosong. Minimal satu harta harus diisi.',
     ['Buka L-1 Bagian A.','Isi minimal satu harta, misalnya uang tunai atau saldo tabungan per 31 Desember. Cara menilainya ada di tab '+go('harta','Nilai Harta')+'.','Simpan Konsep, lalu Bayar dan Lapor lagi.']],
   ['Saat klik Bayar dan Lapor','bupot','Operasi gagal. Data e-Bupot baru ditemukan. Silakan klik Batal dan lakukan posting SPT ulang untuk mendapatkan data terbaru','Ada bukti potong yang terbit setelah konsep SPT Anda dibuat.',
@@ -3976,7 +3986,7 @@ function syncKode(s, r){
     let extra = '';
     if (i.k === 'PB' && x.pb === 'ya') {
       if (key === 'NOQ2' || key === 'NOQ2B') extra = isS(x) && !s.inc.has('bebas') ? fix('bebas','Jasa keahlian atau pekerjaan bebas') : fix('istri:bebas','Punya praktik atau jasa keahlian');
-      else if (E.has('bebas') && s.nppn === 'tidak') extra = `<span class="note-sm">${r.bebasDnl ? 'NPPN belum diajukan, dan Anda memilih melaporkannya sebagai penghasilan dalam negeri lainnya ('+r.qB+').' : r.bebasL1D ? 'NPPN belum diajukan, dan Anda memilih melaporkannya di L-1 Bagian D ('+r.qB+').' : 'NPPN belum diajukan. Tanpa NPPN, penghasilan pekerjaan bebas dihitung dengan pembukuan, yang tidak dibahas di pemandu ini. Lihat peringatan dan pilihannya di '+r.qB+'.'}</span>`;
+      else if (E.has('bebas') && s.nppn === 'tidak') extra = `<span class="note-sm">${r.bebasDnl ? 'NPPN belum diajukan, dan Anda memilih melaporkannya sebagai penghasilan dalam negeri lainnya ('+r.qB+').' : r.bebasL1D ? 'NPPN belum diajukan, dan Anda memilih melaporkannya di L-1 Bagian D ('+r.qB+').' : 'NPPN belum diajukan. Pilih cara melaporkannya di '+r.qB+'.'}</span>`;
       else if (E.has('bebas') && !s.nppn) extra = `<span class="note-sm">Jawab dulu pertanyaan NPPN di ${TOQ('fs-nppn', r.qB)}.</span>`;
     }
     if ((i.k === 'K1' || i.k === 'K2') && isI(x) && !W.has('kerja1') && !W.has('kerjaN')) extra = `<span class="note-sm">Pekerjaan istri belum dicentang di pertanyaan 3. Pilih "Bekerja di satu tempat" atau "Bekerja di lebih dari satu tempat".</span>${fix('istri:kerja1','Bekerja di satu tempat')}`;
