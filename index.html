@@ -230,9 +230,9 @@ details.fold>.fold-in{padding:0 20px 20px}
 .extbl td:nth-child(3){color:var(--muted);font-size:13.5px}
 .stchip{font-size:14.5px;border:1.5px solid var(--rule);background:var(--sheet-2);padding:8px 12px;display:block}
 .how{background:var(--yellow);border:1.5px solid var(--rule);box-shadow:var(--shadow);padding:18px 20px;display:grid;gap:12px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.how ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.how li{background:var(--sheet);border:1.5px solid var(--rule);padding:12px;font-size:14.5px;display:grid;gap:4px;align-content:start}
-.how li>b{font:800 1.5rem/1 var(--f-display)}
+.how ol{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.how li{background:var(--sheet);border:1.5px solid var(--rule);padding:10px 14px;font-size:14.5px;display:grid;grid-template-columns:1.1em minmax(0,1fr);gap:12px;align-items:center}
+.how li>b{font:800 1.5rem/1 var(--f-display);text-align:center}
 .annbox{overflow-x:auto;border:1.5px solid var(--rule);background:#fff}
 .annin{position:relative;width:100%}
 .annin.strip-img{min-width:680px}
@@ -406,8 +406,6 @@ details.wz-toc>summary:hover{background:var(--yellow-soft)}
   .profile{grid-template-columns:minmax(0,1fr)}
   .tile{justify-self:start}
   .follow{margin-left:6px;padding:12px}
-  .how ol{grid-template-columns:minmax(0,1fr)}
-  .how li{grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center}
   .tabs{flex-wrap:nowrap}
   .tab{padding:8px 11px;font-size:13.5px}
   .tab.aux{font-size:13px}
@@ -1302,6 +1300,9 @@ const BY = o => Object.entries(o).map(([k,v]) => `<span data-st="${k}"${(stSPT||
 
 /* Saran untuk pekerjaan bebas tanpa NPPN (Revisi 5). Ini saran penyusun, bukan ketentuan.
    Revisi 9: ada dua tempat melapor, L-1 Bagian D atau L-3A-4 Bagian B. Revisi 10: email imbauan DJP tidak lagi disebut di layar. */
+/* Revisi 44 (arahan eas): setelah tahunnya lewat, NPPN bisa berstatus Expired tetapi tetap berlaku untuk SPT tahun pajak itu */
+const NPPN_EXP = 'Statusnya <b>Expired</b>? Itu wajar, karena tahunnya sudah lewat. NPPN itu <b>tetap bisa dipakai</b> di SPT untuk tahun pajak tersebut.',
+  NPPN_DFS = 'Tidak ada di Fasilitas Aktif? Cari juga di <b>Layanan Wajib Pajak → Layanan Administrasi → Daftar Fasilitas Saya</b>.';
 const SARAN_DNL = `<span>Bila NPPN sudah tidak bisa diajukan dan Anda tidak menyelenggarakan pembukuan, seluruh penghasilan bruto dapat dilaporkan apa adanya, tanpa pengurang biaya. Pajaknya lebih besar daripada bila memakai norma.</span>
   <span>Ada dua tempat untuk melaporkannya: <b>Penghasilan dari Pekerjaan</b> (L-1 Bagian D) atau <b>Penghasilan Dalam Negeri Lainnya</b> (L-3A-4 Bagian B). Pajaknya sama; yang berbeda hanya tempat mengisinya.</span>
   <span><b>Ini saran penyusun pemandu, bukan ketentuan dan bukan keputusan DJP.</b> Hubungi KPP bila ragu.</span>`;
@@ -1353,7 +1354,7 @@ const IQ = {
   'u2':['Peredaran bruto tertentu (UMKM 0,5%)',1,'L-3B Bagian A'],
   'u3':['Norma (NPPN)',0,'','Pilih Ya hanya bila Anda juga punya usaha atau pekerjaan bebas dengan NPPN.'],
   'n2':['Peredaran bruto tertentu (UMKM 0,5%)',0,'','Pilih Ya hanya bila Anda juga punya usaha UMKM 0,5%.'],
-  'n3':['Norma (NPPN)',1,'L-3B Bagian C dan L-3A-4 Bagian A','Pilihan ini hanya tersedia bila NPPN Anda aktif.'],
+  'n3':['Norma (NPPN)',1,'L-3B Bagian C dan L-3A-4 Bagian A','Pilihan ini hanya tersedia bila NPPN untuk tahun pajak itu sudah diberitahukan.'],
   '1.c':['Penghasilan dalam negeri lainnya',1,'L-3A-4 Bagian B'],
   '10a':['PPh yang dipotong/dipungut pihak lain',1,'L-1 Bagian E'],
   '14a':['Harta pada akhir tahun pajak',null,'L-1 Bagian A','Tidak ada pilihan Ya/Tidak. Lampirannya selalu terbuka.'],
@@ -1425,12 +1426,13 @@ function buildForm(){
     ${normaHTML('normau','cnu','usaha')}
     <p class="note-sm">Bagi orang pribadi tidak ada lagi batas jangka waktu memakai tarif 0,5% (PP 20/2026).</p></div>`;
   $('#fu-inc-sewa').innerHTML = '<p class="note-sm">Penyewanya orang pribadi? Ia umumnya tidak memotong pajak, jadi PPh final sewa 10% Anda setor sendiri. Penyewanya perusahaan atau instansi? Pajaknya dipotong dan Anda menerima bukti potong.</p>';
-  $('#fu-inc-bebas').innerHTML = `<div id="kit-bebas" class="kit"><p class="note info" id="nppn-istri" hidden><span class="nt">Pekerjaan bebas istri, NPWP gabung</span><span>Pemberitahuan NPPN dicek dan diajukan di <b>akun Coretax suami</b>, karena NPWP-nya satu.</span></p><fieldset id="fs-nppn"><legend>Sudah menyampaikan pemberitahuan NPPN di Coretax dalam 3 bulan pertama tahun pajak yang dilaporkan?${REQ}</legend>${seg('nppn',[['ya','Sudah','terlihat di Profil Saya → Fasilitas Aktif'],['belum','Belum tahu'],['tidak','Belum / terlambat']])}</fieldset>
+  $('#fu-inc-bebas').innerHTML = `<div id="kit-bebas" class="kit"><p class="note info" id="nppn-istri" hidden><span class="nt">Pekerjaan bebas istri, NPWP gabung</span><span>Pemberitahuan NPPN dicek dan diajukan di <b>akun Coretax suami</b>, karena NPWP-nya satu.</span></p><fieldset id="fs-nppn"><legend>Sudah menyampaikan pemberitahuan NPPN di Coretax dalam 3 bulan pertama tahun pajak yang dilaporkan?${REQ}</legend>${seg('nppn',[['ya','Sudah','tercatat di Coretax untuk tahun pajak itu, walau statusnya Expired'],['belum','Belum tahu'],['tidak','Belum / terlambat']])}</fieldset>
     <div class="note info" id="nppn-cek" hidden><span class="nt">Cara mengecek NPPN di Coretax</span>
       <ol><li>Masuk Coretax, buka <b>Portal Saya → Profil Saya</b>.</li>
       <li>Klik tab <b>Fasilitas Aktif</b> di bagian atas halaman Ikhtisar Profil Wajib Pajak.</li>
       <li>Cari baris <b>Pemberitahuan Penggunaan Norma Penghitungan Penghasilan Neto (NPPN)</b> (kode LA.04-01) untuk tahun pajak yang dilaporkan.</li>
-      <li>Ada dan masih berlaku: ubah jawaban menjadi <b>Sudah</b>. Tidak ada: ubah menjadi <b>Belum / terlambat</b>.</li></ol>${clipHTML(K('cek-nppn').clip)}</div>
+      <li>${NPPN_EXP}</li><li>${NPPN_DFS}</li>
+      <li>Ada untuk tahun pajak itu: ubah jawaban menjadi <b>Sudah</b>. Tidak ada: ubah menjadi <b>Belum / terlambat</b>.</li></ol>${clipHTML(K('cek-nppn').clip)}</div>
     <div id="nppn-no" hidden style="display:grid;gap:12px">
       <p class="note bad"><span class="nt">Belum menyampaikan NPPN</span><span>Tanpa pemberitahuan NPPN, penghasilan neto pekerjaan bebas dihitung dengan pembukuan. Pembukuan tidak dibahas pemandu ini. Silakan hubungi KPP terdekat.</span></p>
       <div class="note info"><span class="nt">Saran penyusun pemandu</span>${L(SARAN_DNL)}</div>
@@ -1778,11 +1780,12 @@ function buildSteps(r){
     'Unduh semua bukti potong setahun. Dari tiap bukti potong, catat <b>kode objek pajak</b>, penghasilan bruto, dan PPh yang dipotong. Cara mencari dan membacanya ada di tab '+go('bupot','Bukti Potong Saya')+'.',
     r.kd.length ? 'Kode yang sudah Anda isi: '+kcs(r.kd)+'. Ada yang lain? Tambahkan di '+TOQ3('pertanyaan bukti potong')+'.' : 'Isi kodenya di '+TOQ3('pertanyaan bukti potong')+' agar pemandu menunjukkan lampiran tiap bukti potong.'
   ]});
-  if (r.nppnNeeded && !r.pembukuan) prep.items.push({t:'Cek status NPPN Anda', w:'Portal Saya → Profil Saya → Fasilitas Aktif', flow:[K('cek-nppn')],
+  if (r.nppnNeeded && !r.pembukuan) prep.items.push({t:'Cek NPPN untuk tahun pajak yang dilaporkan', w:'Portal Saya → Profil Saya → Fasilitas Aktif', flow:[K('cek-nppn')],
     pts:[
-    'Cari baris <b>Pemberitahuan Penggunaan Norma Penghitungan Penghasilan Neto (NPPN)</b> (kode LA.04-01) dan pastikan statusnya aktif. Pemberitahuannya diajukan paling lambat <b>3 bulan pertama</b> tahun pajak yang dilaporkan.',
+    'Cari baris <b>Pemberitahuan Penggunaan Norma Penghitungan Penghasilan Neto (NPPN)</b> (kode LA.04-01) dan pastikan <b>Tahun Pajak</b>-nya sama dengan SPT yang dilaporkan.',
+    NPPN_EXP, NPPN_DFS,
     (r.bebasI || (r.usahaI && r.usahaNPPN)) ? 'NPWP istri bergabung, jadi NPPN untuk kegiatan istri juga dicek di <b>akun Coretax suami</b>.' : null,
-    'Tanpa NPPN yang aktif, Anda wajib pembukuan dan pilihan norma di pertanyaan '+Q('1.b.3')+' <b>tidak bisa dipilih</b>.'
+    'NPPN untuk tahun pajak itu tidak ada sama sekali? Anda wajib pembukuan, dan pilihan norma di pertanyaan '+Q('1.b.3')+' <b>tidak bisa dipilih</b>. Batas pemberitahuannya <b>3 bulan pertama</b> tahun pajak tersebut.'
   ].filter(Boolean)});
   if (r.nppnRoute) prep.items.push({t:'Buat rekapitulasi penghasilan bruto '+(r.bebas?'pekerjaan bebas':'usaha')+' per bulan', w:'Catatan Anda sendiri, di luar Coretax',
     kd: kdBox('Yang harus masuk ke rekap ini', [
@@ -1828,7 +1831,7 @@ function buildSteps(r){
         hl:[[23.6,53.2,12,4.8,'<b>Konsep SPT</b>. SPT tahun itu sudah ada di daftar? Lanjutkan yang itu dengan ikon pensil. Tidak perlu membuat yang baru.'],
           [23.6,58.3,12,7.2,'<b>SPT Menunggu Pembayaran</b>. Ada di sini berarti kode billingnya sudah terbit. Isinya sudah benar: tinggal dibayar. Isinya perlu diubah: batalkan kode billingnya di <b>Pembayaran → Daftar Kode Billing Belum Dibayar</b>, kolom <b>Aksi</b>, klik <b>Batal</b>. SPT kembali ke Konsep SPT dan bisa diubah.']],
         pts:['Tidak ada di keduanya? Lihat <b>SPT Dilaporkan</b>. Bila sudah pernah dilaporkan, pilih model Pembetulan.','Tidak ada di mana pun: pastikan tahun pajaknya sudah berakhir, lalu hubungi Kring Pajak 1500200 atau KPP.']}]}
-  ], after:'how'});
+  ], how:true});
 
   /* Revisi 12: pegawai tetap (BP A1/BP A2): PTKP mengikuti bukti potong; keterangan dibuka dengan klik */
   const ptkpBp = r.bpa1Own && !r.ptkp.code.startsWith('K/I');
@@ -2789,6 +2792,9 @@ function wizGo(i, done){
   const toc = $('#wz-toc'); if (toc) toc.open = false;
   wizApply(true);
 }
+const HOWTX = {prep:'<b>Siapkan</b> data dan dokumen.', konsep:'<b>Buat konsep SPT</b>.',
+  induk:'Klik <b>Posting SPT</b>, lalu jawab pertanyaan di <b>Induk SPT</b>. Jawaban Ya membuka lampiran.',
+  lamp:'Isi <b>lampiran</b> yang terbuka. Angkanya dibawa ke Induk secara otomatis.', lapor:'<b>Kembali ke Induk</b>, cek hasil perhitungan, baru lapor.'};
 function phaseHTML(p, pi, r){
   let n = 0;
   const items = p.items.map(st => {
@@ -2797,12 +2803,11 @@ function phaseHTML(p, pi, r){
     let no; if (st.sub && st.sub !== 'a') no = n + st.sub; else { n++; no = st.sub === 'a' ? n + 'a' : String(n); }
     return stepHTML(st, no, r, p.k+':'+st.t);
   }).join('');
-  const how = p.after === 'how' ? `<aside class="how" aria-label="Cara kerja pengisian SPT" data-key="${p.k}:how" data-no="•"><h2>Cara kerja pengisian SPT di Coretax</h2>
-    <ol><li><b>1</b><span>Klik <b>Posting SPT</b>, lalu jawab pertanyaan di <b>Induk SPT</b>. Jawaban Ya membuka lampiran.</span></li>
-    <li><b>2</b><span>Isi <b>lampiran</b> yang terbuka. Angkanya dibawa ke Induk secara otomatis.</span></li>
-    <li><b>3</b><span><b>Kembali ke Induk</b>, cek hasil perhitungan, baru lapor.</span></li></ol>
+  /* Revisi 44: tampil sebelum langkah membuat konsep; nomornya sama dengan nomor tahap di panduan */
+  const how = p.how ? `<aside class="how" aria-label="Cara kerja pengisian SPT" data-key="${p.k}:how" data-no="•"><h2>Cara kerja pengisian SPT di Coretax</h2>
+    <ol>${r.steps.map((x, i) => `<li><b>${i+1}</b><span>${HOWTX[x.k]}</span></li>`).join('')}</ol>
     <p class="keep"><b>Selalu klik Simpan Konsep</b> setiap selesai beberapa langkah. Sesi Coretax bisa terputus, dan isian yang belum disimpan akan hilang.</p></aside>` : '';
-  return `<section class="phase${SHUT.has(p.k)?' shut':''}" data-ph="${p.k}"><div class="phase-h"><span class="pn">${pi+1}</span><div><h2>${esc(p.t)}</h2><p>${L(esc(p.d||''))}</p><p class="ph-prog"></p></div><button type="button" class="ph-tg" aria-expanded="${!SHUT.has(p.k)}" aria-label="Buka atau tutup tahap ${pi+1}"></button></div><ol class="steps">${items}</ol>${how}</section>`;
+  return `<section class="phase${SHUT.has(p.k)?' shut':''}" data-ph="${p.k}"><div class="phase-h"><span class="pn">${pi+1}</span><div><h2>${esc(p.t)}</h2><p>${L(esc(p.d||''))}</p><p class="ph-prog"></p></div><button type="button" class="ph-tg" aria-expanded="${!SHUT.has(p.k)}" aria-label="Buka atau tutup tahap ${pi+1}"></button></div>${how}<ol class="steps">${items}</ol></section>`;
 }
 const vidHTML = list => `<ul class="vids">${list.map(v=>`<li><a class="vid" href="${v.u}" target="_blank" rel="noopener"><span class="play" aria-hidden="true"></span><span>${esc(v.t)}<small>YouTube · ${v.dur}</small></span></a></li>`).join('')}</ul>`;
 const CAT = r => [r.s.inc.has('nihil')&&[r.nihil ? 'Tidak ada penghasilan' : 'Suami tanpa penghasilan','non'], r.gaji&&['Pekerjaan',''], r.umkmOK&&['UMKM final 0,5%','fin'], r.nppnRoute&&['Usaha/pekerjaan bebas NPPN',''], r.pembukuan&&['Pembukuan (di luar cakupan)','non'], r.l1dLain&&[[r.afilL1D && 'Komisi afiliator', r.bebasL1D && 'Pekerjaan bebas tanpa NPPN'].filter(Boolean).join(', '),''], r.dnl&&['Penghasilan lainnya',''], r.sewa&&['Final sewa tanah/bangunan','fin'], r.fin&&['Final bunga/saham/undian','fin'], r.finI&&['Final milik istri','fin'], r.nonobj&&['Bukan objek','non'], r.ln&&['Luar negeri','non'], r.istriSatu&&['Istri 1 pemberi kerja (final)','fin'], r.istriCat==='gabung'&&['Penghasilan istri digabung','']].filter(Boolean);
@@ -2921,7 +2926,7 @@ function ringHTML(r, d, qr){
   const rows = induk(r).map(([q, t, a]) => { const v = ringCut(a); return `<tr><td class="q">${q}</td><td>${esc(t)}</td><td class="a">${/^Ya/.test(v) ? `<b class="y">${esc(v)}</b>` : v === 'Tidak' ? '<span class="n">Tidak</span>' : `<b>${L(esc(v))}</b>`}</td></tr>`; }).join('');
   const al = alerts(r).filter(a => a.k !== 'info').slice(0, 3);
   return `<div class="top"><div><h1>Ringkasan SPT Tahunan saya</h1><p>${CAT(r).map(x => esc(x[0])).join(' · ')} · dibuat ${tglID(d)}</p></div><div class="pt">${r.ptkp.code}<small>PTKP ${r.ptkp.amt ? rp(r.ptkp.amt) : '-'}</small></div></div>
-<div class="stp">${[['1. Siapkan','dokumen di daftar kanan'],['2. Buat konsep','lalu klik Posting SPT'],['3. Jawab Induk','ikuti tabel di kiri'],['4. Isi lampiran','urut daftar di kanan'],['5. Cek 11a','lalu Bayar dan Lapor']].map(x => `<div><b>${x[0]}</b>${x[1]}</div>`).join('')}</div>
+<div class="stp">${[['1. Siapkan','dokumen di daftar kanan'],['2. Buat konsep','untuk tahun yang dilaporkan'],['3. Jawab Induk','klik Posting SPT, ikuti tabel di kiri'],['4. Isi lampiran','urut daftar di kanan'],['5. Cek 11a','lalu Bayar dan Lapor']].map(x => `<div><b>${x[0]}</b>${x[1]}</div>`).join('')}</div>
 <div class="cols"><div><div><h2>Jawaban di Induk SPT</h2><table>${rows}</table></div></div><div><div><h2>Lampiran, urut pengisian</h2><ul>${r.lamps.map(n => li(L(n), (RINGLAMP[n] || '')+(n === 'L-3A-4 Bagian A' && r.norma.length ? ': '+strip(r.normaTx) : ''))).join('')}</ul></div>
 <div><h2>Dokumen yang disiapkan</h2><ul>${docs(r).map(x => li('<b>'+esc(x[0])+'</b>')).join('')}</ul></div>
 ${al.length ? `<div class="wr"><h2>Perhatikan</h2><ul>${al.map(a => `<li>${esc(strip(a.t))}</li>`).join('')}</ul></div>` : ''}
@@ -3664,9 +3669,9 @@ function renderCek(){
   <div class="card pop"><p class="kicker">Cek cepat</p><h2>Berapa persentase norma (NPPN) saya?</h2>
     <p>NPPN adalah persentase untuk memperkirakan penghasilan neto dari penghasilan bruto. Besarnya bergantung pada kegiatan dan wilayah.</p>
     ${cnHTML('cn')}</div>
-  <div class="card"><h2>Apakah NPPN saya sudah aktif?</h2>
+  <div class="card"><h2>Apakah NPPN saya bisa dipakai di SPT ini?</h2>
     <p>Persentase di atas hanya boleh dipakai bila pemberitahuan NPPN untuk tahun pajak itu sudah disampaikan.</p>
-    <ol class="plain"><li>Masuk Coretax, buka <b>Portal Saya → Profil Saya</b>.</li><li>Klik tab <b>Fasilitas Aktif</b> di bagian atas halaman Ikhtisar Profil Wajib Pajak.</li><li>Cari <b>Pemberitahuan Penggunaan Norma Penghitungan Penghasilan Neto (NPPN)</b> (kode LA.04-01) dan periksa tahun pajaknya.</li></ol>
+    <ol class="plain"><li>Masuk Coretax, buka <b>Portal Saya → Profil Saya</b>.</li><li>Klik tab <b>Fasilitas Aktif</b> di bagian atas halaman Ikhtisar Profil Wajib Pajak.</li><li>Cari <b>Pemberitahuan Penggunaan Norma Penghitungan Penghasilan Neto (NPPN)</b> (kode LA.04-01) dan pastikan <b>Tahun Pajak</b>-nya sama dengan SPT yang dilaporkan.</li><li>${NPPN_EXP}</li><li>${NPPN_DFS}</li></ol>
     ${clipHTML(K('cek-nppn').clip)}
     <div class="note info"><span class="nt">Belum ada?</span><span>Pemberitahuan disampaikan setiap tahun, paling lambat <b>3 bulan pertama</b> tahun pajak yang bersangkutan (31 Maret untuk tahun kalender). Lewat dari itu, tahun pajak tersebut dianggap memilih pembukuan. Pilihan lain untuk Anda ada di ${TOQ('inc-bebas','pertanyaan 2')}, di bawah "Jasa keahlian atau pekerjaan bebas".</span></div>
     <h3>Boleh memakai norma bila</h3>
