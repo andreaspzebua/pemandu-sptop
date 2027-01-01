@@ -635,6 +635,78 @@ details.ex.cx>summary::after{content:"Buka ▾"}details.ex.cx[open]>summary::aft
 @media (max-width:560px){.pmc{padding:12px 10px}.pmc-t,.pmc-t thead,.pmc-t tbody{display:block}.pmc-t tr{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--rule)}
   .pmc-t th,.pmc-t td{border:0;padding:5px 3px}.pmc-t th:first-child{display:none}.pmc-t th,.pmc-t tbody td:not(:first-child){text-align:right}.pmc-t td:first-child,.pmc-t td[colspan]{width:auto;grid-column:1/-1}.pmc-t td:first-child{padding-bottom:0}
   .pmc-t input,.pmc-t select{padding:9px 6px}}
+/* Revisi 47: daftar langkah di samping hanya ada di tampilan laptop (lihat gaya #laptop) */
+.rail{display:none}
+</style>
+<!-- Revisi 47: susunan khusus layar lebar. Tidak berlaku di HP, jendela sempit, cetakan, dan tidak ikut ke unduhan HTML (buildHTML) maupun PDF (semua aturan berawalan #). -->
+<style id="laptop" media="screen and (min-width:1100px)">
+.wrap{max-width:1400px}
+.strip p{max-width:1432px}
+.wrap>header.top,html:not([data-tab="panduan"]) main,.wrap>.foot{width:100%;max-width:820px;margin-inline:auto}
+.wrap>.foot{margin-top:34px}
+/* tab cukup satu baris */
+#tabbar{margin:18px 0 18px}
+#tabbar .tabs{flex-wrap:nowrap;justify-content:safe center;gap:6px}
+#tabbar .tab{font-size:13.5px;padding:8px 10px}
+#tabbar .tab.aux{font-size:13px;padding:8px 9px}
+@media(max-width:1279px){#tabbar .tabs{gap:4px}#tabbar .tab{font-size:12.5px;padding:8px 7px;gap:6px}#tabbar .tab.aux{font-size:12.5px;padding:8px 6px}#tabbar .tabsep{margin-inline:0}}
+/* kepala halaman: hitung mundur di kanan judul */
+.wrap>header.top{max-width:1080px;grid-template-columns:minmax(0,1fr) auto;column-gap:36px;align-items:center;padding-top:22px;gap:8px 36px}
+.wrap>header.top>*{grid-column:1}
+#dl{grid-column:2;grid-row:1/span 4;display:grid;gap:10px;justify-items:start}
+#dl .dl-t{flex:none}
+/* kepala ringkas di Panduan saya */
+html[data-tab="panduan"] .wrap>header.top{max-width:none;padding-top:12px}
+html[data-tab="panduan"] .wrap>header.top>:is(.kicker,.lede,.note-sm){display:none}
+html[data-tab="panduan"] .wrap>header.top h1{font-size:1.5rem;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
+html[data-tab="panduan"] h1 .h1b{font-size:1em;margin:0;letter-spacing:-.02em}
+html[data-tab="panduan"] h1 .by{margin:0 0 0 6px;font-size:.8rem}
+html[data-tab="panduan"] #dl{grid-row:1;display:flex;flex-wrap:nowrap;gap:14px;padding:5px 10px;box-shadow:none;border-color:var(--line);margin:0}
+html[data-tab="panduan"] #dl .dl-t b{font-size:.92rem}
+html[data-tab="panduan"] #dl .dl-t span{display:none}
+html[data-tab="panduan"] #dl .dl-n span{min-width:0;padding:3px 8px;font-size:11.5px}
+html[data-tab="panduan"] #dl .dl-n b{display:inline;font-size:.95rem;margin-right:4px}
+html[data-tab="panduan"] #tabbar{margin-top:12px}
+@media(max-width:1279px){html[data-tab="panduan"] .wrap>header.top h1{font-size:1.25rem}}
+/* daftar langkah di kiri */
+#v-panduan.has-rail{display:grid;grid-template-columns:272px minmax(0,1fr);gap:24px;align-items:start}
+#v-panduan.has-rail>#rail{display:grid;grid-template-rows:auto minmax(0,1fr);position:sticky;top:58px;max-height:calc(100vh - 74px);background:var(--sheet);border:1.5px solid var(--rule);box-shadow:var(--shadow)}
+#rail .rl-h{padding:11px 14px;border-bottom:1.5px solid var(--rule);display:grid;gap:7px}
+#rail .rl-h b{font:800 1.05rem/1.2 var(--f-display)}
+#rail .rl-h span{font-size:13px;color:var(--muted)}
+#rail .rl-bar{height:8px;border:1.5px solid var(--rule);background:var(--sheet-2)}
+#rail .rl-bar i{display:block;height:100%;width:0;background:var(--green)}
+#rail ol{list-style:none;margin:0;padding:4px 6px 10px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;position:relative;min-height:0}
+#rail .wz-g{font:700 13px/1.35 var(--f-body);color:var(--green);padding:12px 6px 4px}
+#rail li button{appearance:none;width:100%;text-align:left;background:none;border:0;padding:6px;display:grid;grid-template-columns:16px 30px minmax(0,1fr);gap:6px;align-items:start;font-size:13.5px;line-height:1.4;cursor:pointer}
+#rail li button:hover{background:var(--yellow-soft)}
+#rail li button[aria-current="step"]{background:var(--yellow);font-weight:700}
+#rail .wz-ck{width:15px;height:15px;margin-top:2px;align-self:start}
+#rail .wz-no{font-size:11.5px;line-height:1.65}
+#rail button.dn .wz-ck{background:var(--green);border-color:var(--green);color:#fff}
+#rail button.dn .wz-ck::after{content:"✓"}
+#rail button:focus-visible{outline-offset:-3px}
+#rail .lamp{font-size:.8em;padding:1px 4px}
+#wz-toc{display:none}
+html[data-tab="panduan"] .wrap>.foot{width:auto;max-width:none;margin-left:296px}
+/* isi panduan: bacaan tidak melebar, gambar lebar memakai seluruh kolom */
+#res .step>.body>:is(p,ul,ol),#res .part>:is(p,ul,ol,.fd),#res .stfig>:is(p,ul,ol){max-width:80ch}
+#res figure.clip{max-width:820px}
+#res figure.mid{max-width:820px}
+</style>
+<!-- teks dan gambar Coretax berdampingan; di bawah 1280px kolomnya terlalu sempit untuk gambar -->
+<style id="laptop2" media="screen and (min-width:1280px)">
+#res .sbs{grid-template-columns:minmax(0,35fr) minmax(0,65fr);column-gap:22px;grid-template-rows:var(--sbr)}
+#res .sbs>*{grid-column:1/-1}
+#res .sbs>.sl{grid-column:1;align-self:start}
+#res .sbs>.sr{grid-column:2;grid-row:var(--sbf);align-self:start;max-width:none}
+#res .sbs>.part.sr{border-top:0;padding-top:0}
+#res .sbs:has(>.sr .annbox.zoom){grid-template-rows:none}
+#res .sbs:has(>.sr .annbox.zoom)>.sl{grid-column:1/-1}
+#res .sbs>.sr:has(.annbox.zoom){grid-column:1/-1;grid-row:auto}
+#res .sbs>.sr .annbox.zoom .annin{width:100%;max-width:none}
+#res .grp[data-scr="pre"]:has(>.card:nth-of-type(2)){grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+#res .grp[data-scr="pre"]>#kartu-induk{grid-column:1/-1}
 </style>
 </head>
 <body>
@@ -780,7 +852,7 @@ details.ex.cx>summary::after{content:"Buka ▾"}details.ex.cx[open]>summary::aft
       </form>
     </section>
 
-    <section id="v-panduan" role="tabpanel" aria-labelledby="tab-panduan" hidden><div class="res" id="res"></div></section>
+    <section id="v-panduan" role="tabpanel" aria-labelledby="tab-panduan" hidden><nav class="rail" id="rail" aria-label="Daftar langkah"></nav><div class="res" id="res"></div></section>
     <!-- Revisi 19: tiga tab cek mandiri; tidak memerlukan jawaban di tab Pertanyaan -->
     <section id="v-cekbupot" role="tabpanel" aria-labelledby="tab-cekbupot" hidden><div class="ref" id="pg-cekbupot"></div></section>
     <section id="v-ceknppn" role="tabpanel" aria-labelledby="tab-ceknppn" hidden><div class="ref" id="pg-ceknppn"></div></section>
@@ -2728,8 +2800,8 @@ function progUpd(){
   const steps = wizSteps(); chgPaint();
   steps.forEach(li => { const on = DONE.has(li.dataset.key); li.classList.toggle('done', on); const c = li.querySelector('[data-done]'); if (c) c.checked = on; });
   document.querySelectorAll('#res .phase[data-ph]').forEach(ph => { const a = [...ph.querySelectorAll('li.step[data-key]')], d = a.filter(x => DONE.has(x.dataset.key)).length; ph.querySelector('.ph-prog').textContent = a.length+' langkah'+(d ? ' · '+d+' selesai' : ''); });
-  document.querySelectorAll('#wz-list button[data-k]').forEach(b => b.classList.toggle('dn', DONE.has(b.dataset.k)));
-  const cnt = $('#wz-cnt'); if (cnt) { const a = steps.filter(x => !x.matches('.how')), d = a.filter(x => DONE.has(x.dataset.key)).length; cnt.textContent = d+' dari '+a.length+' selesai'; }
+  document.querySelectorAll('#wz-list button[data-k],#rail button[data-k]').forEach(b => b.classList.toggle('dn', DONE.has(b.dataset.k)));
+  const cnt = $('#wz-cnt'); if (cnt) { const a = steps.filter(x => !x.matches('.how')), d = a.filter(x => DONE.has(x.dataset.key)).length; cnt.textContent = d+' dari '+a.length+' selesai'; const rc = $('#rl-cnt'); if (rc) { rc.textContent = cnt.textContent; $('#rl-bar').style.width = (a.length ? d / a.length * 100 : 0)+'%'; } }
   try { localStorage.setItem('spt8-done', JSON.stringify([...DONE].slice(-400))); } catch(e) {}
 }
 function wizInit(){
@@ -2788,6 +2860,7 @@ function wizApply(scroll){
   nx.hidden = WZ.i === N + 1;
   nx.textContent = WZ.i === 0 ? 'Mulai langkah 1 →' : WZ.i === N ? 'Selesai, ke penutup →' : 'Selesai, lanjut →';
   $('#wz-mid').textContent = no ? no+' / '+real.length : '';
+  railPos();
   if (scroll) $('#wiz').scrollIntoView({block:'start'});
 }
 function wizGo(i, done){
@@ -2817,7 +2890,45 @@ function phaseHTML(p, pi, r){
 const vidHTML = list => `<ul class="vids">${list.map(v=>`<li><a class="vid" href="${v.u}" target="_blank" rel="noopener"><span class="play" aria-hidden="true"></span><span>${esc(v.t)}<small>YouTube · ${v.dur}</small></span></a></li>`).join('')}</ul>`;
 const CAT = r => [r.s.inc.has('nihil')&&[r.nihil ? 'Tidak ada penghasilan' : 'Suami tanpa penghasilan','non'], r.gaji&&['Pekerjaan',''], r.umkmOK&&['UMKM final 0,5%','fin'], r.nppnRoute&&['Usaha/pekerjaan bebas NPPN',''], r.pembukuan&&[r.omzetGt ? 'Pembukuan (di luar cakupan)' : 'Tanpa NPPN (tanya KPP)','non'], r.l1dLain&&[[r.afilL1D && 'Komisi afiliator', r.bebasL1D && 'Pekerjaan bebas tanpa NPPN'].filter(Boolean).join(', '),''], r.dnl&&['Penghasilan lainnya',''], r.sewa&&['Final sewa tanah/bangunan','fin'], r.fin&&['Final bunga/saham/undian','fin'], r.finI&&['Final milik istri','fin'], r.nonobj&&['Bukan objek','non'], r.ln&&['Luar negeri','non'], r.istriSatu&&['Istri 1 pemberi kerja (final)','fin'], r.istriCat==='gabung'&&['Penghasilan istri digabung','']].filter(Boolean);
 
-function render(){ document.body.appendChild($('#fab')); /* supaya tidak ikut terhapus saat panduan disusun ulang */ render0(); printBarIn(); chgUpd(); l1xPaint(); fabUpd(); }
+function render(){ document.body.appendChild($('#fab')); /* supaya tidak ikut terhapus saat panduan disusun ulang */ render0(); printBarIn(); chgUpd(); l1xPaint(); fabUpd(); lapIn(); }
+/* ============ TAMPILAN LAPTOP (Revisi 47) ============
+   Isi panduan tidak diubah: daftar langkah (#rail) ada di luar #res, dan pasangan teks-gambar hanya diberi kelas (sbs, sl, sr).
+   Yang menata adalah gaya #laptop dan #laptop2, jadi di HP dan jendela sempit kelas itu tidak berpengaruh. */
+const LAP = matchMedia('(min-width:1100px)');
+function lapIn(){
+  const rail = $('#rail'), list = $('#wz-list'), el = $('#res'); $('#v-panduan').classList.toggle('has-rail', !!list);
+  rail.innerHTML = list ? `<div class="rl-h"><b>Daftar langkah</b><span class="rl-bar" aria-hidden="true"><i id="rl-bar"></i></span><span id="rl-cnt"></span></div><ol>${list.innerHTML.replace(/data-wz=/g, 'data-rl=').replace(/ aria-current="step"/g, '')}</ol>` : '';
+  if (!list) return;
+  const rasio = f => { const i = f.querySelector('.annin img'); return i ? i.getAttribute('width') / i.getAttribute('height') : 0; };
+  el.querySelectorAll('figure:not(.clip),li.step>.part:has(>.clip)').forEach(f => {
+    const p = f.parentElement, klip = f.matches('.part'), q = klip ? 0 : rasio(f); if (!klip && (!q || q > 3.4)) return;   /* gambar lebar tetap di bawah teks */
+    if (!klip) f.classList.add('mid');
+    if (!p.matches('li.step,.part,.stfig') || p.classList.contains('sbs')) return;
+    const a = [...p.children], i = a.indexOf(f), h = a[0].matches('header,.part-h') ? 1 : 0, kiri = a.slice(h, i);
+    if (!kiri.length || kiri.some(x => x.matches('figure,.part,.stfig,.tblwrap,details') || x.querySelector('.tblwrap,figure,.hz,input,select')) || kiri.reduce((n, x) => n + x.textContent.trim().length, 0) < 40) return;
+    p.classList.add('sbs'); kiri.forEach(x => x.classList.add('sl')); f.classList.add('sr');
+    p.style.setProperty('--sbr', `repeat(${h + kiri.length - 1},auto) 1fr`.replace('repeat(0,auto) ', '')); p.style.setProperty('--sbf', `${h + 1}/span ${kiri.length}`);
+  });
+  progUpd(); railPos();
+}
+/* tandai langkah yang sedang dibaca */
+function railPos(){
+  const rail = $('#rail'), ol = rail.querySelector('ol'); if (!LAP.matches || !ol || CURTAB !== 'panduan') return;
+  const st = wizSteps(); let i = WZ.i;
+  if (VMODE === 'all') { i = 0; st.forEach((x, k) => { const b = x.getBoundingClientRect(); if (b.height && b.top <= 150) i = k + 1; });
+    const z = $('#res [data-scr="post"]'); if (z && z.getBoundingClientRect().top <= 150) i = st.length + 1;
+    if (RLC > i && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) i = RLC; }   /* ujung halaman: langkah yang diklik tidak bisa sampai ke atas */
+  const b = ol.querySelector(`[data-rl="${i}"]`); if (!b || b.hasAttribute('aria-current')) return;
+  ol.querySelectorAll('[aria-current]').forEach(x => x.removeAttribute('aria-current')); b.setAttribute('aria-current', 'step');
+  const t = b.parentElement.offsetTop; if (t < ol.scrollTop + 40 || t + b.offsetHeight > ol.scrollTop + ol.clientHeight - 40) ol.scrollTop = t - ol.clientHeight / 3;
+}
+let RLT = 0, RLC = 0;
+window.addEventListener('scroll', () => { if (!RLT) RLT = requestAnimationFrame(() => { RLT = 0; railPos(); }); }, {passive:true});
+LAP.addEventListener('change', railPos);
+$('#rail').addEventListener('click', e => { const b = e.target.closest('[data-rl]'); if (!b) return; const i = RLC = +b.dataset.rl;
+  if (VMODE === 'step') wizGo(i, false);
+  else if (b.dataset.k) goStep(b.dataset.k);
+  else { const t = i ? $('#res [data-scr="post"]') : $('#res'); window.scrollTo({top: t.getBoundingClientRect().top + window.scrollY - 72}); } });
 /* ============ CETAK PANDUAN (Revisi 13) ============
    Panduan yang sedang tampil disalin, dibersihkan dari tombol dan isian, lalu
    - "Unduh HTML": satu berkas HTML mandiri (CSS, font judul, dan gambar ditanam sebagai data URI) dengan tombol Cetak/Simpan PDF;
@@ -2891,7 +3002,7 @@ async function buildHTML(d, say){
   let n = 0;
   const map = {}; await Promise.all(urls.map(async u => { map[u] = await toURI(u); say('Menyiapkan gambar '+(++n)+' dari '+urls.length+'…'); }));
   imgs.forEach(i => { const u = map[i.getAttribute('src')]; if (u) i.setAttribute('src', u); });
-  let css = [...document.querySelectorAll('style')].map(s => s.textContent).join('\n');
+  let css = [...document.querySelectorAll('style:not([media])')].map(s => s.textContent).join('\n');
   for (const f of ['fonts/Satoshi-Bold.woff2','fonts/Satoshi-Black.woff2']) { const u = await toURI(f); if (u) css = css.split(f).join(u.replace(/^data:[^;,]*/, 'data:font/woff2')); }
   css += `\n.xbar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--ink);color:#fff;padding:10px max(16px,env(safe-area-inset-left,0px));margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)))}
 .xbar{padding-block:12px}@media(max-width:700px){.xbar{position:static}}
@@ -3881,7 +3992,7 @@ function show(tab, anchor){
   tab = OLDTAB[tab] || tab;
   if (!TABS.includes(tab)) tab = 'pertanyaan';
   if (CURTAB === 'panduan' && tab !== 'panduan') PANKEY = VMODE === 'all' ? panKey() : '';
-  CURTAB = tab;
+  CURTAB = tab; document.documentElement.dataset.tab = tab;
   document.querySelectorAll('.tab[data-tab]').forEach(b=>b.setAttribute('aria-selected', String(b.dataset.tab===tab)));
   auxUpd(tab);
   TABS.forEach(k => $('#v-'+k).hidden = k !== tab);
