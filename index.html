@@ -2207,19 +2207,18 @@ function buildSteps(r){
   P.push(lam);
 
   /* ---- Tahap 5 ---- */
-  /* Langkah 3 dan 4 memakai BY(): isinya berganti mengikuti status SPT yang dipilih di langkah 2. */
+  /* Langkah 2 dan 3 memakai BY(): isinya berganti mengikuti status SPT yang dipilih di langkah 1. */
   P.push({k:'lapor', t:'Cek ulang, lalu lapor', d:'Kembali ke Induk. Sekarang angkanya sudah lengkap dan status SPT bisa dibaca.', items:[
-    {t:'Kembali ke Induk dan cek angka', w:'Tab Induk → B, C, D, E', img:'induk-e', flow:[K('cek-induk','Dua langkah terakhir di tutorial (pernyataan, Bayar dan Lapor) dijelaskan setelah Anda mengecek status SPT.')],
-      hl:[[1.5,35,97,18,Q('11a','PPh kurang/lebih bayar')+' menunjukkan status SPT: angka positif = kurang bayar, negatif = lebih bayar, 0 = nihil. Pilih statusnya di langkah berikut.'],
+    /* Revisi 46: "cek angka" dan "apa status SPT" digabung, urut dari atas ke bawah: cocokkan angka, lihat 11a, pilih status, ceklis status itu.
+       PTKP dan penghasilan atas kredit pajak dicek di ceklis, jadi tidak ditulis lagi di sini. */
+    {t:'Kembali ke Induk, cek angka dan status SPT', w:'Tab Induk → B, C, D, E', status:true, img:'induk-e', flow:[K('cek-induk','Dua langkah terakhir di tutorial (pernyataan, Bayar dan Lapor) dijelaskan di langkah berikutnya.')],
+      hl:[[1.5,35,97,18,Q('11a','PPh kurang/lebih bayar')+': '+HI('status SPT Anda')+'. Pilih yang sesuai di bawah gambar.'],
           [1.5,73,97,18,Q('11c','PPh yang masih harus dibayar')+': jumlah yang disetor bila kurang bayar.']],
-      pts: r.nol ? ['Semua angka penghasilan dan pajak bernilai 0.', Q('5','PTKP')+' sudah '+ANS(true, r.ptkp.code)+'.', Q('14a','Harta akhir tahun')+' sudah terisi dari L-1 Bagian A.'] : [
-      'Jumlah di '+Q('1.a')+Q('1.b')+'dan '+Q('1.c')+'harus sama dengan total lampiran masing-masing.',
-      Q('5','PTKP')+' sudah '+ANS(true, r.ptkp.code)+'.'+(ptkpBp ? '<span class="okchip">✓ sudah sesuai dengan PTKP di bukti potong dari pemberi kerja (BP A1/BP A2)</span>' : ''),
+      pts: r.nol ? ['Semua angka penghasilan dan pajak bernilai 0.', Q('14a','Harta akhir tahun')+' sudah terisi dari L-1 Bagian A.'] : [
+      Q('1.a')+Q('1.b')+'dan '+Q('1.c')+'sama dengan total lampiran masing-masing.',
       Q('10a')+'sama dengan jumlah L-1 Bagian E'+(r.pph25?', dan '+Q('10b')+'sama dengan total angsuran PPh Pasal 25 yang Anda bayar. Bila berbeda, periksa menu Buku Besar.':'.'),
-      'Setiap kredit pajak di L-1 Bagian E '+HI('sudah ada penghasilannya')+' di lampiran penghasilan.',
       'Tidak ada kolom bertanda bintang (*) atau pertanyaan Ya/Tidak yang masih kosong.',
       dShow ? 'L-1 Bagian D hanya berisi penghasilan pekerjaan Anda'+(r.gajiIstri ? ' dan istri' : '')+(r.l1dLain ? ' dan penghasilan '+r.lainNm+' yang Anda pilih laporkan di sana' : '')+(r.istriSatu ? '; baris istri sudah dipindahkan ke L-2 Bagian A' : '')+'.' : null].filter(Boolean)},
-    {status:true, t:'Apa status SPT Anda?', w:'Tab Induk → E, nomor 11a'},
     {t:'Pernyataan, lalu Bayar dan Lapor', w:'Tab Induk → K. Pernyataan', endq:'<div class="body">'+ERRCTA+'</div>',
       pre:['<span class="stchip">'+BY({
         none:'Isi langkah ini menyesuaikan status SPT Anda. <b>Pilih dulu statusnya di langkah sebelumnya.</b>',
@@ -2661,10 +2660,14 @@ const cklLb = r => [cklPtkp(r),
   ['dtp','Tidak ada PPh yang ditanggung pemerintah (DTP) di kredit pajak','Kelebihan yang berasal dari PPh DTP, salah mencantumkan PPh Pasal 21, atau penghasilan yang tidak dilaporkan tidak diakui (PER-3/PJ/2026).'],
   r.kdBy('UMKMF').length && ['umkmf','Lebih bayar berasal dari bukti potong '+kcs(r.kdBy('UMKMF')),'Ini wajar: pajaknya dipotong tidak final, padahal usaha Anda dikenai PPh final 0,5%.'],
   ['rek','Rekening bank atas nama saya muncul di Induk bagian G','Tidak muncul? Caranya ada di langkah berikutnya.']];
+const cklNh = r => [cklPtkp(r), r.c10a && ['inc','Setiap bukti potong di L-1 Bagian E sudah ada penghasilannya','Cocokkan dengan lampiran penghasilannya.', cklDaftar(r)]];
+/* Revisi 46: alasan perkiraan dilipat; judulnya saja sudah menjawab */
+const predictLipat = r => predictHTML(r).replace(/^<div class="predict"><b>([\s\S]*?)<\/b>([\s\S]*)<\/div>$/, '<details class="ex cx"><summary><span>$1</span></summary><div class="ex-in">$2</div></details>');
 function statusHTML(r){
-  const opt = [['nihil','Nihil'],['kb','Kurang bayar'],['lb','Lebih bayar'],['ragu','Saya masih ragu']];
+  const opt = [['nihil','Nihil','angkanya 0'],['kb','Kurang bayar','angka positif'],['lb','Lebih bayar','angka negatif'],['ragu','Saya masih ragu']];
   const P = {
-    nihil:`<b>Nihil: tidak ada pajak yang harus dibayar atau dikembalikan.</b><p>Lanjut ke langkah berikutnya.</p>`,
+    nihil:`<b>Nihil: tidak ada pajak yang harus dibayar atau dikembalikan.</b>
+      ${cklHTML('nh', cklNh(r), 'Lanjut ke langkah berikutnya untuk melapor.')}`,
     kb:`<b>Kurang bayar: masih ada pajak yang harus disetor.</b><p>Wajar bila Anda punya lebih dari satu sumber penghasilan. Pastikan dulu angkanya benar:</p>
       ${cklHTML('kb', cklKb(r), 'Angkanya sudah sesuai. Cara membayar dan melapornya ada di langkah berikutnya.')}`,
     lb:`<b>Lebih bayar: berhenti dulu, jangan langsung dilaporkan.</b>${r.onlyBpa1 && r.s.pk === 'satu' ? '<p>Pegawai tetap dengan satu tempat kerja seharusnya <b>Nihil</b>. Penyebab yang paling sering: PTKP berbeda.</p>' : ''}
@@ -2675,10 +2678,10 @@ function statusHTML(r){
       <li>Hubungi Kring Pajak 1500200 atau datang ke KPP terdekat sambil membawa bukti potong dan catatan penghasilan.</li>
       <li>Setelah yakin, buka lagi konsepnya dan lanjutkan ke Bayar dan Lapor.</li></ol>`
   };
-  return `${predictHTML(r)}<fieldset><legend>Setelah semua lampiran terisi, apa yang tertulis di ${Q('11a')}?</legend>
-    <div class="seg">${opt.map(([v,t])=>`<label><input type="radio" name="stspt" id="stspt-${v}" value="${v}"${stSPT===v?' checked':''}><span>${t}</span></label>`).join('')}</div></fieldset>
+  return `<fieldset><legend>Apa status SPT Anda di ${Q('11a')}?</legend>
+    <div class="seg">${opt.map(([v,t,k])=>`<label><input type="radio" name="stspt" id="stspt-${v}" value="${v}"${stSPT===v?' checked':''}><span>${t}${k ? `<small>${k}</small>` : ''}</span></label>`).join('')}</div></fieldset>
     ${opt.map(([v])=>`<div class="stat-panel ${v}" data-st="${v}"${stSPT===v?'':' hidden'}>${P[v]}</div>`).join('')}
-    <p class="note-sm" data-st="none"${stSPT?' hidden':''}>Pilih salah satu. Petunjuk di bawah ini dan di langkah berikutnya akan menyesuaikan.</p>`;
+    <p class="note-sm" data-st="none"${stSPT?' hidden':''}>Pilih salah satu. Ceklis dan langkah berikutnya menyesuaikan.</p>${predictLipat(r)}`;
 }
 
 function stepHTML(st, no, r, key){
@@ -2693,8 +2696,8 @@ function stepIn(st, no, r, key){
   const pre = (st.pre||[]).map(p=>`<p>${L(p)}</p>`).join('');
   const dn = key && DONE.has(key);
   return `<li class="step${dn?' done':''}"${key?` data-key="${esc(key)}" data-no="${no}"`:''}><header><span class="sn">${no}</span><div><h3>${L(esc(st.t))}</h3><p class="where">${esc(st.w||'')}</p></div>${key?`<label class="sdone"><input type="checkbox" data-done${dn?' checked':''}><span>Selesai</span></label>`:''}</header>
-    <div class="body">${noteHTML(st.alert)}${pre}${st.kd||''}${st.d?`<p class="note-sm">${L(st.d)}</p>`:''}${st.status?statusHTML(r):''}${annList(st.hl)}${st.ol?`<ol class="ol">${st.ol.map(p=>`<li>${L(p)}</li>`).join('')}</ol>`:''}${pts?`<ul>${pts}</ul>`:''}${st.xb||''}${st.tbl?exTbl(st.tbl):''}${opensHTML(st.lamp, st.hl)}${noteHTML(st.note)}</div>
-    ${stfigHTML(st.stfig)}${st.img ? figure(st.img, st.hl, st.w, 0, {nc:true}) : ''}${seqHTML(st.seq)}${figByHTML(st.figBy, st.w)}${stfigHTML(st.stafter)}${figsHTML(st.figs)}${flowHTML(st.flow)}${parts}${exsHTML(st)}${post?`<div class="body">${post}</div>`:''}${st.endq||''}</li>`;
+    <div class="body">${noteHTML(st.alert)}${pre}${st.kd||''}${st.d?`<p class="note-sm">${L(st.d)}</p>`:''}${st.status && pts ? `<ul>${pts}</ul>` : ''}${annList(st.hl)}${st.ol?`<ol class="ol">${st.ol.map(p=>`<li>${L(p)}</li>`).join('')}</ol>`:''}${pts && !st.status ? `<ul>${pts}</ul>` : ''}${st.xb||''}${st.tbl?exTbl(st.tbl):''}${opensHTML(st.lamp, st.hl)}${noteHTML(st.note)}</div>
+    ${stfigHTML(st.stfig)}${st.img ? figure(st.img, st.hl, st.w, 0, {nc:true}) : ''}${seqHTML(st.seq)}${figByHTML(st.figBy, st.w)}${stfigHTML(st.stafter)}${figsHTML(st.figs)}${st.status ? `<div class="body">${statusHTML(r)}</div>` : ''}${flowHTML(st.flow)}${parts}${exsHTML(st)}${post?`<div class="body">${post}</div>`:''}${st.endq||''}</li>`;
 }
 /* ============ MODE TAMPILAN PANDUAN (Revisi 8) ============
    VMODE 'all'  = semua langkah dalam satu halaman; tiap tahap bisa dilipat (SHUT = tahap yang sedang ditutup).
@@ -2851,7 +2854,7 @@ function expClone(){
   c.querySelectorAll('details').forEach(d => d.setAttribute('open',''));
   if (!stSPT) {
     c.querySelectorAll('.stat-panel[hidden]').forEach(x => x.removeAttribute('hidden'));
-    c.querySelectorAll('p[data-st="none"]').forEach(x => { x.textContent = 'Status SPT belum dipilih, jadi keempat petunjuk di bawah ikut dicetak.'; x.removeAttribute('hidden'); });
+    c.querySelectorAll('p[data-st="none"]').forEach(x => { x.textContent = 'Status SPT belum dipilih, jadi petunjuk untuk keempat status ikut dicetak.'; x.removeAttribute('hidden'); });
   }
   c.querySelectorAll('[hidden]').forEach(x => x.remove());
   c.querySelectorAll('.row').forEach(x => { if (!x.children.length) x.remove(); });
