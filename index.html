@@ -4254,15 +4254,16 @@ $('#nob-add').addEventListener('click', () => { addNobRow().querySelector('.nsel
 $('#lc-go').addEventListener('click', () => { const m = $('#lc-msg'); let ok = false; try { ok = ansLoad($('#lc-in').value); } catch(e) {}
   m.textContent = ok ? 'Jawaban dari kode sudah dimuat. Periksa lagi pertanyaannya, lalu buka tab Panduan saya.' : 'Kode tidak dikenali. Pastikan seluruh kode tersalin, diawali j1-, j2-, j3-, atau j4-.';
   if (ok) $('#loadcode').open = true; });
-/* Revisi 49: siapa yang menyetor PPh final kripto. PMK 50/2025 Pasal 12, 13, 20 sampai 22; tanggal setor dan lapor dari contoh di lampirannya. */
+/* Revisi 49: siapa yang menyetor PPh final kripto. PMK 50/2025 Pasal 1 angka 19, 12, 13, 20 sampai 22 (teks utuh sudah dicocokkan); tanggal 15 dan 20 ada di contoh Lampiran untuk platform. */
 const KRIPTO_H = () => `<div class="tblwrap"><table><thead><tr><th>Tempat menjual</th><th>PPh final</th><th>Yang menyetor</th></tr></thead><tbody>
-  <tr><td>Platform dalam negeri yang memfasilitasi jual beli</td><td>0,21%</td><td>Platform</td></tr>
+  <tr><td>Platform dalam negeri berizin OJK yang memfasilitasi jual beli</td><td>0,21%</td><td>Platform</td></tr>
   <tr><td>Platform luar negeri yang ditunjuk DJP dan memungut pajaknya</td><td>1%</td><td>Platform</td></tr>
   <tr><td>Platform luar negeri yang belum ditunjuk, atau tidak memungut</td><td>1%</td><td><b>Anda sendiri</b></td></tr>
   <tr><td>Layanan yang hanya mempertemukan penjual dan pembeli, atau hanya dompet kripto</td><td>0,21%</td><td><b>Anda sendiri</b></td></tr></tbody></table></div>
   <ul><li>Dihitung dari <b>nilai jual</b>, bukan dari keuntungan. Menukar kripto dengan kripto lain juga kena.</li>
   <li><b>Setor sendiri</b>: bayar paling lambat tanggal 15 bulan berikutnya, lalu lapor lewat <b>SPT Masa PPh Unifikasi</b> paling lambat tanggal 20.</li>
-  <li>Cek riwayat transaksi di platform untuk memastikan pajaknya sudah dipungut.</li>
+  <li>Pastikan pajaknya sudah dipungut: cek <b>bukti pemungutan</b> dari platform.</li>
+  <li>Pajak yang sudah dipotong di luar negeri tidak bisa mengurangi PPh final ini.</li>
   <li>Kripto yang masih dimiliki pada 31 Desember dicatat di L-1 Bagian A.</li></ul>
   <p class="note-sm">Tarif ini berlaku sejak 1 Agustus 2025 (PMK 50/2025).</p>`;
 /* ============ CARI SUMBER PENGHASILAN (Revisi 48) ============
@@ -4305,7 +4306,7 @@ const KATA = [
   ['Dividen dari perusahaan luar negeri','ln','','','saham deviden asing'],
   ['Untung reksa dana','nonobj','laba','Bukan objek pajak, tetapi tetap dilaporkan.','reksadana bibit bareksa unit penyertaan investasi'],
   ['Kupon atau bunga obligasi, SBN, dan sukuk ritel','final','','','ori sbr sukri sukuk sr st surat utang negara investasi bunga'],
-  ['Jual kripto','final','','Platform dalam negeri umumnya sudah memungut pajaknya. Platform luar negeri yang belum memungut: Anda setor sendiri. Rinciannya ada di langkah L-2 Bagian A.','crypto cripto bitcoin btc ethereum usdt aset digital koin coin token trading indodax tokocrypto pintu binance investasi'],
+  ['Jual kripto','final','','Platform dalam negeri berizin OJK memungut pajaknya. Platform luar negeri yang belum memungut: Anda setor sendiri. Rinciannya ada di langkah L-2 Bagian A.','crypto cripto bitcoin btc ethereum usdt aset digital koin coin token trading indodax tokocrypto pintu binance investasi'],
   ['Untung jual emas','dnl','jual','Yang dilaporkan keuntungannya: harga jual dikurangi harga beli. Emas yang hanya disimpan dicatat sebagai harta.','logam mulia antam perhiasan emas digital batangan investasi'],
   ['Untung jual mobil, motor, atau barang pribadi','dnl','jual','Hanya bila untung. Dijual rugi berarti tidak ada keuntungan yang dilaporkan di sini.','bekas second preloved hp laptop jam tas kendaraan'],
   ['Jual rumah atau tanah','final','','PPh finalnya dibayar saat penjualan.','properti bangunan ruko apartemen kavling'],
