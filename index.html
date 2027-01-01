@@ -578,6 +578,17 @@ h1 .ver{display:inline-block;margin-left:8px;font:700 11px/1 var(--f-mono);lette
 .share .qr{width:220px;max-width:70vw;height:auto;image-rendering:pixelated;border:1.5px solid var(--rule);background:#fff}
 .share textarea,.loadcode textarea{width:100%;font:13px/1.4 var(--f-mono);padding:8px;border:1.5px solid var(--rule);min-height:64px;resize:vertical}
 .loadcode{margin-top:10px}
+.intro{scroll-margin-top:76px;background:var(--sheet);border:1.5px solid var(--rule);box-shadow:var(--shadow);margin-bottom:20px}
+.intro button{display:flex;align-items:center;gap:14px;width:100%;padding:10px;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.intro b{display:block;line-height:1.35}
+.intro small{display:block;color:var(--muted);font-size:13.5px;line-height:1.45;margin-top:2px}
+.intro-t{position:relative;flex:0 0 clamp(104px,28%,150px);border:1.5px solid var(--rule)}
+.intro-t img{display:block;width:100%;height:auto}
+.intro-t i{position:absolute;inset:0;margin:auto;width:36px;height:36px;border-radius:50%;background:var(--yellow);border:1.5px solid var(--rule)}
+.intro-t i::after{content:"";position:absolute;left:12px;top:8.5px;border-left:12px solid var(--ink);border-block:8px solid transparent}
+.intro button[aria-expanded="true"] :is(.intro-t,small){display:none}
+.intro video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#14201B}
+@media print{.intro{display:none}}
 .loadcode summary{cursor:pointer;font-weight:700;font-size:14px}
 .loadcode>div{display:grid;gap:8px;margin-top:8px}
 @media print{.expick{display:none}.exnote{display:block}.share,.loadcode,.ceke .row{display:none}}
@@ -635,6 +646,93 @@ details.ex.cx>summary::after{content:"Buka ▾"}details.ex.cx[open]>summary::aft
 @media (max-width:560px){.pmc{padding:12px 10px}.pmc-t,.pmc-t thead,.pmc-t tbody{display:block}.pmc-t tr{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--rule)}
   .pmc-t th,.pmc-t td{border:0;padding:5px 3px}.pmc-t th:first-child{display:none}.pmc-t th,.pmc-t tbody td:not(:first-child){text-align:right}.pmc-t td:first-child,.pmc-t td[colspan]{width:auto;grid-column:1/-1}.pmc-t td:first-child{padding-bottom:0}
   .pmc-t input,.pmc-t select{padding:9px 6px}}
+/* Revisi 48: cari sumber penghasilan dengan kata sehari-hari (pertanyaan 2) */
+.iq-s{display:grid;gap:8px;border:1.5px dashed var(--rule);background:var(--sheet-2);padding:12px 14px}
+.iq-s>label{font-size:14.5px}
+.iq-c{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13.5px;color:var(--muted)}
+.iq-c button{appearance:none;background:var(--sheet);border:1.5px solid var(--line);color:var(--ink);padding:6px 11px;min-height:36px;font-size:13.5px;font-weight:600;cursor:pointer}
+.iq-c button:hover{background:var(--yellow-soft);border-color:var(--rule)}
+#iq-out:empty{display:none}#iq-out{display:grid;gap:8px}
+.iq-r{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.iq-r li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;background:var(--sheet);border:1.5px solid var(--rule);padding:10px 12px;font-size:14.5px;line-height:1.5}
+.iq-r li.on{background:var(--green-soft)}
+.iq-r b{display:block}.iq-r small{display:block;font-size:13.5px;color:var(--muted)}
+.iq-r .to{display:block}.iq-r .to i{font-style:normal;font-weight:800;color:var(--green)}
+.iq-r button{appearance:none;background:var(--yellow);border:1.5px solid var(--rule);padding:8px 13px;min-height:44px;font-weight:700;font-size:14px;cursor:pointer}
+.iq-r .on button,.iq-r button.gh{background:var(--sheet)}
+@media(max-width:560px){.iq-r li{grid-template-columns:minmax(0,1fr)}.iq-r button{justify-self:start}}
+/* Revisi 47: daftar langkah di samping hanya ada di tampilan laptop (lihat gaya #laptop) */
+.rail{display:none}
+</style>
+<!-- Revisi 47: susunan khusus layar lebar. Tidak berlaku di HP, jendela sempit, cetakan, dan tidak ikut ke unduhan HTML (buildHTML) maupun PDF (semua aturan berawalan #). -->
+<style id="laptop" media="screen and (min-width:1100px)">
+.wrap{max-width:1400px}
+.strip p{max-width:1432px}
+.wrap>header.top,html:not([data-tab="panduan"]) main,.wrap>.foot{width:100%;max-width:820px;margin-inline:auto}
+.wrap>.foot{margin-top:34px}
+/* tab cukup satu baris */
+#tabbar{margin:18px 0 18px}
+#tabbar .tabs{flex-wrap:nowrap;justify-content:safe center;gap:6px}
+#tabbar .tab{font-size:13.5px;padding:8px 10px}
+#tabbar .tab.aux{font-size:13px;padding:8px 9px}
+@media(max-width:1279px){#tabbar .tabs{gap:4px}#tabbar .tab{font-size:12.5px;padding:8px 7px;gap:6px}#tabbar .tab.aux{font-size:12.5px;padding:8px 6px}#tabbar .tabsep{margin-inline:0}}
+/* kepala halaman: hitung mundur di kanan judul */
+.wrap>header.top{max-width:1080px;grid-template-columns:minmax(0,1fr) auto;column-gap:36px;align-items:center;padding-top:22px;gap:8px 36px}
+.wrap>header.top>*{grid-column:1}
+#dl{grid-column:2;grid-row:1/span 4;display:grid;gap:10px;justify-items:start}
+#dl .dl-t{flex:none}
+/* kepala ringkas di Panduan saya */
+html[data-tab="panduan"] .wrap>header.top{max-width:none;padding-top:12px}
+html[data-tab="panduan"] .wrap>header.top>:is(.kicker,.lede,.note-sm){display:none}
+html[data-tab="panduan"] .wrap>header.top h1{font-size:1.5rem;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
+html[data-tab="panduan"] h1 .h1b{font-size:1em;margin:0;letter-spacing:-.02em}
+html[data-tab="panduan"] h1 .by{margin:0 0 0 6px;font-size:.8rem}
+html[data-tab="panduan"] #dl{grid-row:1;display:flex;flex-wrap:nowrap;gap:14px;padding:5px 10px;box-shadow:none;border-color:var(--line);margin:0}
+html[data-tab="panduan"] #dl .dl-t b{font-size:.92rem}
+html[data-tab="panduan"] #dl .dl-t span{display:none}
+html[data-tab="panduan"] #dl .dl-n span{min-width:0;padding:3px 8px;font-size:11.5px}
+html[data-tab="panduan"] #dl .dl-n b{display:inline;font-size:.95rem;margin-right:4px}
+html[data-tab="panduan"] #tabbar{margin-top:12px}
+@media(max-width:1279px){html[data-tab="panduan"] .wrap>header.top h1{font-size:1.25rem}}
+/* daftar langkah di kiri */
+#v-panduan.has-rail{display:grid;grid-template-columns:272px minmax(0,1fr);gap:24px;align-items:start}
+#v-panduan.has-rail>#rail{display:grid;grid-template-rows:auto minmax(0,1fr);position:sticky;top:58px;max-height:calc(100vh - 74px);background:var(--sheet);border:1.5px solid var(--rule);box-shadow:var(--shadow)}
+#rail .rl-h{padding:11px 14px;border-bottom:1.5px solid var(--rule);display:grid;gap:7px}
+#rail .rl-h b{font:800 1.05rem/1.2 var(--f-display)}
+#rail .rl-h span{font-size:13px;color:var(--muted)}
+#rail .rl-bar{height:8px;border:1.5px solid var(--rule);background:var(--sheet-2)}
+#rail .rl-bar i{display:block;height:100%;width:0;background:var(--green)}
+#rail ol{list-style:none;margin:0;padding:4px 6px 10px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;position:relative;min-height:0}
+#rail .wz-g{font:700 13px/1.35 var(--f-body);color:var(--green);padding:12px 6px 4px}
+#rail li button{appearance:none;width:100%;text-align:left;background:none;border:0;padding:6px;display:grid;grid-template-columns:16px 30px minmax(0,1fr);gap:6px;align-items:start;font-size:13.5px;line-height:1.4;cursor:pointer}
+#rail li button:hover{background:var(--yellow-soft)}
+#rail li button[aria-current="step"]{background:var(--yellow);font-weight:700}
+#rail .wz-ck{width:15px;height:15px;margin-top:2px;align-self:start}
+#rail .wz-no{font-size:11.5px;line-height:1.65}
+#rail button.dn .wz-ck{background:var(--green);border-color:var(--green);color:#fff}
+#rail button.dn .wz-ck::after{content:"✓"}
+#rail button:focus-visible{outline-offset:-3px}
+#rail .lamp{font-size:.8em;padding:1px 4px}
+#wz-toc{display:none}
+html[data-tab="panduan"] .wrap>.foot{width:auto;max-width:none;margin-left:296px}
+/* isi panduan: bacaan tidak melebar, gambar lebar memakai seluruh kolom */
+#res .step>.body>:is(p,ul,ol),#res .part>:is(p,ul,ol,.fd),#res .stfig>:is(p,ul,ol){max-width:80ch}
+#res figure.clip{max-width:820px}
+#res figure.mid{max-width:820px}
+</style>
+<!-- teks dan gambar Coretax berdampingan; di bawah 1280px kolomnya terlalu sempit untuk gambar -->
+<style id="laptop2" media="screen and (min-width:1280px)">
+#res .sbs{grid-template-columns:minmax(0,35fr) minmax(0,65fr);column-gap:22px;grid-template-rows:var(--sbr)}
+#res .sbs>*{grid-column:1/-1}
+#res .sbs>.sl{grid-column:1;align-self:start}
+#res .sbs>.sr{grid-column:2;grid-row:var(--sbf);align-self:start;max-width:none}
+#res .sbs>.part.sr{border-top:0;padding-top:0}
+#res .sbs:has(>.sr .annbox.zoom){grid-template-rows:none}
+#res .sbs:has(>.sr .annbox.zoom)>.sl{grid-column:1/-1}
+#res .sbs>.sr:has(.annbox.zoom){grid-column:1/-1;grid-row:auto}
+#res .sbs>.sr .annbox.zoom .annin{width:100%;max-width:none}
+#res .grp[data-scr="pre"]:has(>.card:nth-of-type(2)){grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+#res .grp[data-scr="pre"]>#kartu-induk{grid-column:1/-1}
 </style>
 </head>
 <body>
@@ -645,7 +743,7 @@ details.ex.cx>summary::after{content:"Buka ▾"}details.ex.cx[open]>summary::aft
     <h1><span class="h1a">Pemandu <mark>SPT Tahunan</mark></span><span class="h1b">bagi Orang Pribadi</span> <small class="by">by <a href="https://taxyapper.my.id" target="_blank" rel="noopener">taxyapper</a><span class="ver" title="Versi pemandu">v1.0</span></small></h1>
     <p class="lede">Jawab beberapa pertanyaan, lalu ikuti langkah bergambar Coretax sesuai kondisi Anda. Untuk Wajib Pajak yang tidak menyelenggarakan pembukuan.</p>
     <div class="dl" id="dl" role="note" aria-label="Batas lapor SPT Tahunan" hidden></div>
-    <p class="note-sm">SPT 2024 ke belakang: lapor lewat DJP Online. <span class="upd">Terakhir diperbarui: <time datetime="2027-01-01">1 Januari 2027</time>.</span></p>
+    <p class="note-sm">SPT 2024 ke belakang: lapor lewat DJP Online. <span class="upd">Terakhir diperbarui: <time datetime="2027-01-02">2 Januari 2027</time>.</span></p>
   </header>
 
   <div class="tabbar" id="tabbar">
@@ -671,6 +769,11 @@ details.ex.cx>summary::after{content:"Buka ▾"}details.ex.cx[open]>summary::aft
   <div class="fab" id="fab" hidden></div>
   <main>
     <section id="v-pertanyaan" role="tabpanel" aria-labelledby="tab-pertanyaan">
+      <!-- Revisi 50: video pengantar. Berkas video baru diunduh setelah diklik. -->
+      <div class="intro" id="intro">
+        <button type="button" id="intro-b" aria-expanded="false" aria-controls="intro-v"><span class="intro-t"><img src="img/pengantar-poster.webp" alt="" width="1280" height="720"><i aria-hidden="true"></i></span><span><b id="intro-s">Baru pertama kali? Tonton dulu, 1 menit</b><small>Cara kerja SPT di Coretax dan cara memakai pemandu ini.</small></span></button>
+        <div id="intro-v" hidden></div>
+      </div>
       <div class="exbar">
         <p class="note-sm">Pertanyaan bertanda <span class="req" style="margin-left:0">wajib</span> harus dijawab.</p>
       </div>
@@ -712,6 +815,10 @@ details.ex.cx>summary::after{content:"Buka ▾"}details.ex.cx[open]>summary::aft
 
         <div class="qcard" id="q2-card">
           <div class="qhead"><span class="qn">2</span><div><h3>Dari mana saja penghasilan <span id="q2-own">Anda</span> selama tahun pajak yang dilaporkan?<span class="req" id="q2-req">wajib</span></h3><p>Boleh pilih lebih dari satu. Pertanyaan lanjutan muncul tepat di bawah pilihan yang dicentang.</p><p id="q2-istri" hidden><b>Isi penghasilan suami saja.</b> Penghasilan istri dijawab di pertanyaan 3. Suami tidak berpenghasilan? Pilih yang paling bawah, lalu isi pertanyaan 3.</p></div></div>
+          <div class="iq-s"><label for="iq-in"><b>Bingung masuk yang mana?</b> Cari dengan kata sehari-hari.</label>
+            <input class="cin" id="iq-in" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Misalnya kripto, saham, ojol">
+            <div class="iq-c" id="iq-c"><span>Contoh:</span><button type="button" data-iqx="kripto">kripto</button><button type="button" data-iqx="saham">saham</button><button type="button" data-iqx="emas">emas</button><button type="button" data-iqx="kos">kos</button><button type="button" data-iqx="ojol">ojol</button><button type="button" data-iqx="affiliate">affiliate</button></div>
+            <div id="iq-out" aria-live="polite"></div></div>
           <div class="checks" id="incs"></div>
         </div>
 
@@ -780,7 +887,7 @@ details.ex.cx>summary::after{content:"Buka ▾"}details.ex.cx[open]>summary::aft
       </form>
     </section>
 
-    <section id="v-panduan" role="tabpanel" aria-labelledby="tab-panduan" hidden><div class="res" id="res"></div></section>
+    <section id="v-panduan" role="tabpanel" aria-labelledby="tab-panduan" hidden><nav class="rail" id="rail" aria-label="Daftar langkah"></nav><div class="res" id="res"></div></section>
     <!-- Revisi 19: tiga tab cek mandiri; tidak memerlukan jawaban di tab Pertanyaan -->
     <section id="v-cekbupot" role="tabpanel" aria-labelledby="tab-cekbupot" hidden><div class="ref" id="pg-cekbupot"></div></section>
     <section id="v-ceknppn" role="tabpanel" aria-labelledby="tab-ceknppn" hidden><div class="ref" id="pg-ceknppn"></div></section>
@@ -864,7 +971,7 @@ const INC = [
   {id:'usaha', t:'Usaha / jualan (UMKM 0,5%)', d:'Toko, warung, online shop, katering, bengkel, salon, rental kendaraan, kos-kosan, produksi. Termasuk kegiatan usaha UMKM yang dikenai PPh final 0,5%.'},
   {id:'bebas', t:'Jasa keahlian atau pekerjaan bebas (NPPN)', d:'Dokter, notaris, konsultan, guru les privat, content creator, influencer, agen asuransi, MLM, affiliate rutin. NPPN = norma: penghasilan bersih dihitung dengan persentase dari omzet, tanpa pembukuan.'},
   {id:'sewa', t:'Sewa tanah atau bangunan', d:'Sewa rumah, ruko, gudang, tanah. Kos-kosan bukan di sini: kos-kosan adalah usaha, pilih "Usaha / jualan" (PPh final UMKM 0,5%).', tag:'final'},
-  {id:'final', t:'Bunga deposito/tabungan, saham bursa, undian, pesangon', d:'Termasuk honor APBN/APBD yang dipotong final.', tag:'final'},
+  {id:'final', t:'Bunga deposito/tabungan, saham bursa, undian, pesangon', d:'Termasuk jual kripto, jual rumah atau tanah, dan honor APBN/APBD yang dipotong final.', tag:'final'},
   {id:'dnl', t:'Penghasilan lainnya (penghasilan sesekali)', d:'Untung jual emas/barang pribadi, sewa mobil pribadi sesekali, hadiah lomba, royalti, bunga pinjaman ke teman.'},
   {id:'nonobj', t:'Warisan, hibah, dividen yang direinvestasikan, penghasilan bukan objek pajak', d:'Hibah dari orang tua/anak kandung, klaim asuransi kesehatan/jiwa, beasiswa, SHU koperasi, dan penghasilan lain yang tidak termasuk objek pajak.', tag:'bukan objek'},
   {id:'ln', t:'Penghasilan dari luar negeri', d:'Gaji kerja remote, dividen atau bunga dari luar negeri.'},
@@ -2112,6 +2219,7 @@ function buildSteps(r){
         [81,85,17,14,'Klik <b>Simpan</b>.']]}],
     post:['Setelah dipindahkan, penghasilan istri tidak lagi menambah pajak suami.','Pindah kerja dan bukti potongnya belum digabung? Tambahkan satu baris untuk tiap pemberi kerja, lalu hitung ulang PPh setahun istri. Bila kurang, tanyakan cara menyetornya ke KPP.']});
   if (r.sewa || r.fin || r.finI || r.bpFinal || (r.bpUmkm && !r.umkmOK)) add('L-2', {t:'L-2 Bagian A: penghasilan final lainnya', w:'Tab L-2 → Bagian A', img:'l2a-final', flow:[K('pph-final')],
+    exs: r.fin || r.finI ? [{cx:1, sum:'Jual kripto? Cek apakah pajaknya perlu Anda setor sendiri', h:KRIPTO_H()}] : null,
     pre:['PPh final yang <b>dipotong pihak lain</b> dan ada bukti potong atas nama Anda biasanya <b>sudah terisi otomatis</b> di tabel ini setelah Posting SPT.'],
     kd: kdBox('Cek dulu, tambahkan hanya bila belum ada', [
       r.kdBy('L2A','UMKMX').length ? kcs(r.kdBy('L2A','UMKMX'))+': cari barisnya di tabel, lalu cocokkan DPP dan PPh-nya dengan bukti potong.' : 'Cocokkan tiap baris yang sudah ada dengan bukti potong PPh final Anda (kolom Sifat Pemotongan tertulis FINAL).',
@@ -2728,8 +2836,8 @@ function progUpd(){
   const steps = wizSteps(); chgPaint();
   steps.forEach(li => { const on = DONE.has(li.dataset.key); li.classList.toggle('done', on); const c = li.querySelector('[data-done]'); if (c) c.checked = on; });
   document.querySelectorAll('#res .phase[data-ph]').forEach(ph => { const a = [...ph.querySelectorAll('li.step[data-key]')], d = a.filter(x => DONE.has(x.dataset.key)).length; ph.querySelector('.ph-prog').textContent = a.length+' langkah'+(d ? ' · '+d+' selesai' : ''); });
-  document.querySelectorAll('#wz-list button[data-k]').forEach(b => b.classList.toggle('dn', DONE.has(b.dataset.k)));
-  const cnt = $('#wz-cnt'); if (cnt) { const a = steps.filter(x => !x.matches('.how')), d = a.filter(x => DONE.has(x.dataset.key)).length; cnt.textContent = d+' dari '+a.length+' selesai'; }
+  document.querySelectorAll('#wz-list button[data-k],#rail button[data-k]').forEach(b => b.classList.toggle('dn', DONE.has(b.dataset.k)));
+  const cnt = $('#wz-cnt'); if (cnt) { const a = steps.filter(x => !x.matches('.how')), d = a.filter(x => DONE.has(x.dataset.key)).length; cnt.textContent = d+' dari '+a.length+' selesai'; const rc = $('#rl-cnt'); if (rc) { rc.textContent = cnt.textContent; $('#rl-bar').style.width = (a.length ? d / a.length * 100 : 0)+'%'; } }
   try { localStorage.setItem('spt8-done', JSON.stringify([...DONE].slice(-400))); } catch(e) {}
 }
 function wizInit(){
@@ -2788,6 +2896,7 @@ function wizApply(scroll){
   nx.hidden = WZ.i === N + 1;
   nx.textContent = WZ.i === 0 ? 'Mulai langkah 1 →' : WZ.i === N ? 'Selesai, ke penutup →' : 'Selesai, lanjut →';
   $('#wz-mid').textContent = no ? no+' / '+real.length : '';
+  railPos();
   if (scroll) $('#wiz').scrollIntoView({block:'start'});
 }
 function wizGo(i, done){
@@ -2817,7 +2926,45 @@ function phaseHTML(p, pi, r){
 const vidHTML = list => `<ul class="vids">${list.map(v=>`<li><a class="vid" href="${v.u}" target="_blank" rel="noopener"><span class="play" aria-hidden="true"></span><span>${esc(v.t)}<small>YouTube · ${v.dur}</small></span></a></li>`).join('')}</ul>`;
 const CAT = r => [r.s.inc.has('nihil')&&[r.nihil ? 'Tidak ada penghasilan' : 'Suami tanpa penghasilan','non'], r.gaji&&['Pekerjaan',''], r.umkmOK&&['UMKM final 0,5%','fin'], r.nppnRoute&&['Usaha/pekerjaan bebas NPPN',''], r.pembukuan&&[r.omzetGt ? 'Pembukuan (di luar cakupan)' : 'Tanpa NPPN (tanya KPP)','non'], r.l1dLain&&[[r.afilL1D && 'Komisi afiliator', r.bebasL1D && 'Pekerjaan bebas tanpa NPPN'].filter(Boolean).join(', '),''], r.dnl&&['Penghasilan lainnya',''], r.sewa&&['Final sewa tanah/bangunan','fin'], r.fin&&['Final bunga/saham/undian','fin'], r.finI&&['Final milik istri','fin'], r.nonobj&&['Bukan objek','non'], r.ln&&['Luar negeri','non'], r.istriSatu&&['Istri 1 pemberi kerja (final)','fin'], r.istriCat==='gabung'&&['Penghasilan istri digabung','']].filter(Boolean);
 
-function render(){ document.body.appendChild($('#fab')); /* supaya tidak ikut terhapus saat panduan disusun ulang */ render0(); printBarIn(); chgUpd(); l1xPaint(); fabUpd(); }
+function render(){ document.body.appendChild($('#fab')); /* supaya tidak ikut terhapus saat panduan disusun ulang */ render0(); printBarIn(); chgUpd(); l1xPaint(); fabUpd(); lapIn(); }
+/* ============ TAMPILAN LAPTOP (Revisi 47) ============
+   Isi panduan tidak diubah: daftar langkah (#rail) ada di luar #res, dan pasangan teks-gambar hanya diberi kelas (sbs, sl, sr).
+   Yang menata adalah gaya #laptop dan #laptop2, jadi di HP dan jendela sempit kelas itu tidak berpengaruh. */
+const LAP = matchMedia('(min-width:1100px)');
+function lapIn(){
+  const rail = $('#rail'), list = $('#wz-list'), el = $('#res'); $('#v-panduan').classList.toggle('has-rail', !!list);
+  rail.innerHTML = list ? `<div class="rl-h"><b>Daftar langkah</b><span class="rl-bar" aria-hidden="true"><i id="rl-bar"></i></span><span id="rl-cnt"></span></div><ol>${list.innerHTML.replace(/data-wz=/g, 'data-rl=').replace(/ aria-current="step"/g, '')}</ol>` : '';
+  if (!list) return;
+  const rasio = f => { const i = f.querySelector('.annin img'); return i ? i.getAttribute('width') / i.getAttribute('height') : 0; };
+  el.querySelectorAll('figure:not(.clip),li.step>.part:has(>.clip)').forEach(f => {
+    const p = f.parentElement, klip = f.matches('.part'), q = klip ? 0 : rasio(f); if (!klip && (!q || q > 3.4)) return;   /* gambar lebar tetap di bawah teks */
+    if (!klip) f.classList.add('mid');
+    if (!p.matches('li.step,.part,.stfig') || p.classList.contains('sbs')) return;
+    const a = [...p.children], i = a.indexOf(f), h = a[0].matches('header,.part-h') ? 1 : 0, kiri = a.slice(h, i);
+    if (!kiri.length || kiri.some(x => x.matches('figure,.part,.stfig,.tblwrap,details') || x.querySelector('.tblwrap,figure,.hz,input,select')) || kiri.reduce((n, x) => n + x.textContent.trim().length, 0) < 40) return;
+    p.classList.add('sbs'); kiri.forEach(x => x.classList.add('sl')); f.classList.add('sr');
+    p.style.setProperty('--sbr', `repeat(${h + kiri.length - 1},auto) 1fr`.replace('repeat(0,auto) ', '')); p.style.setProperty('--sbf', `${h + 1}/span ${kiri.length}`);
+  });
+  progUpd(); railPos();
+}
+/* tandai langkah yang sedang dibaca */
+function railPos(){
+  const rail = $('#rail'), ol = rail.querySelector('ol'); if (!LAP.matches || !ol || CURTAB !== 'panduan') return;
+  const st = wizSteps(); let i = WZ.i;
+  if (VMODE === 'all') { i = 0; st.forEach((x, k) => { const b = x.getBoundingClientRect(); if (b.height && b.top <= 150) i = k + 1; });
+    const z = $('#res [data-scr="post"]'); if (z && z.getBoundingClientRect().top <= 150) i = st.length + 1;
+    if (RLC > i && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) i = RLC; }   /* ujung halaman: langkah yang diklik tidak bisa sampai ke atas */
+  const b = ol.querySelector(`[data-rl="${i}"]`); if (!b || b.hasAttribute('aria-current')) return;
+  ol.querySelectorAll('[aria-current]').forEach(x => x.removeAttribute('aria-current')); b.setAttribute('aria-current', 'step');
+  const t = b.parentElement.offsetTop; if (t < ol.scrollTop + 40 || t + b.offsetHeight > ol.scrollTop + ol.clientHeight - 40) ol.scrollTop = t - ol.clientHeight / 3;
+}
+let RLT = 0, RLC = 0;
+window.addEventListener('scroll', () => { if (!RLT) RLT = requestAnimationFrame(() => { RLT = 0; railPos(); }); }, {passive:true});
+LAP.addEventListener('change', railPos);
+$('#rail').addEventListener('click', e => { const b = e.target.closest('[data-rl]'); if (!b) return; const i = RLC = +b.dataset.rl;
+  if (VMODE === 'step') wizGo(i, false);
+  else if (b.dataset.k) goStep(b.dataset.k);
+  else { const t = i ? $('#res [data-scr="post"]') : $('#res'); window.scrollTo({top: t.getBoundingClientRect().top + window.scrollY - 72}); } });
 /* ============ CETAK PANDUAN (Revisi 13) ============
    Panduan yang sedang tampil disalin, dibersihkan dari tombol dan isian, lalu
    - "Unduh HTML": satu berkas HTML mandiri (CSS, font judul, dan gambar ditanam sebagai data URI) dengan tombol Cetak/Simpan PDF;
@@ -2891,7 +3038,7 @@ async function buildHTML(d, say){
   let n = 0;
   const map = {}; await Promise.all(urls.map(async u => { map[u] = await toURI(u); say('Menyiapkan gambar '+(++n)+' dari '+urls.length+'…'); }));
   imgs.forEach(i => { const u = map[i.getAttribute('src')]; if (u) i.setAttribute('src', u); });
-  let css = [...document.querySelectorAll('style')].map(s => s.textContent).join('\n');
+  let css = [...document.querySelectorAll('style:not([media])')].map(s => s.textContent).join('\n');
   for (const f of ['fonts/Satoshi-Bold.woff2','fonts/Satoshi-Black.woff2']) { const u = await toURI(f); if (u) css = css.split(f).join(u.replace(/^data:[^;,]*/, 'data:font/woff2')); }
   css += `\n.xbar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--ink);color:#fff;padding:10px max(16px,env(safe-area-inset-left,0px));margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)))}
 .xbar{padding-block:12px}@media(max-width:700px){.xbar{position:static}}
@@ -3877,11 +4024,21 @@ function auxUpd(tab){
   if (w.scrollWidth > w.clientWidth) w.scrollLeft = t.offsetLeft - (w.clientWidth - t.offsetWidth) / 2;
 }
 const OLDTAB = {bekal:'akun'};   /* tautan lama dari Revisi 1 */
+/* Revisi 50: video pengantar. Ditutup atau pindah tab = berhenti. */
+const introOff = () => { const v = $('#intro-v video'); if (v) v.pause(); };
+$('#intro-b').addEventListener('click', () => {
+  const w = $('#intro-v'), on = w.hidden;
+  if (on && !w.firstChild) { w.innerHTML = '<video controls playsinline preload="none" poster="img/pengantar-poster.webp" src="img/pengantar.mp4" aria-label="Video pengantar Pemandu SPT Tahunan, dengan takarir"></video>'; }
+  w.hidden = !on; $('#intro-b').setAttribute('aria-expanded', String(on));
+  $('#intro-s').textContent = on ? '✕ Tutup video' : 'Baru pertama kali? Tonton dulu, 1 menit';
+  if (on) { const t = w.firstChild.play(); if (t) t.catch(()=>{}); $('#intro').scrollIntoView({block:'start'}); } else introOff();
+});
 function show(tab, anchor){
   tab = OLDTAB[tab] || tab;
   if (!TABS.includes(tab)) tab = 'pertanyaan';
   if (CURTAB === 'panduan' && tab !== 'panduan') PANKEY = VMODE === 'all' ? panKey() : '';
-  CURTAB = tab;
+  CURTAB = tab; document.documentElement.dataset.tab = tab;
+  if (tab !== 'pertanyaan') introOff();
   document.querySelectorAll('.tab[data-tab]').forEach(b=>b.setAttribute('aria-selected', String(b.dataset.tab===tab)));
   auxUpd(tab);
   TABS.forEach(k => $('#v-'+k).hidden = k !== tab);
@@ -3954,6 +4111,7 @@ function sync(){
   document.querySelectorAll('.miss').forEach(e=>e.classList.remove('miss'));
   const ok = r.ready && !r.phmt && !r.wifeBlock && !r.blok;
   $('#stepcnt').hidden = !ok; $('#stepcnt').textContent = ok ? r.nSteps : '';
+  if (typeof IQ_SIAP !== 'undefined') iqPaint();
   const sum = $('#sum'); sum.classList.remove('err');
   sum.textContent = r.ready ? (r.phmt ? 'Panduan PH/MT siap.' : r.wifeBlock ? 'Dilaporkan di SPT suami.' : r.blok ? 'NPPN belum diajukan: di luar cakupan pemandu.' : `${r.nSteps} langkah · PTKP ${r.ptkp.code}`) : `Belum dijawab: ${r.miss.map(m=>m[1]).join(', ')}.`;
   return r;
@@ -4122,6 +4280,126 @@ $('#nob-add').addEventListener('click', () => { addNobRow().querySelector('.nsel
 $('#lc-go').addEventListener('click', () => { const m = $('#lc-msg'); let ok = false; try { ok = ansLoad($('#lc-in').value); } catch(e) {}
   m.textContent = ok ? 'Jawaban dari kode sudah dimuat. Periksa lagi pertanyaannya, lalu buka tab Panduan saya.' : 'Kode tidak dikenali. Pastikan seluruh kode tersalin, diawali j1-, j2-, j3-, atau j4-.';
   if (ok) $('#loadcode').open = true; });
+/* Revisi 49: siapa yang menyetor PPh final kripto. PMK 50/2025 Pasal 1 angka 19, 12, 13, 20 sampai 22 (teks utuh sudah dicocokkan); tanggal 15 dan 20 ada di contoh Lampiran untuk platform. */
+const KRIPTO_H = () => `<div class="tblwrap"><table><thead><tr><th>Tempat menjual</th><th>PPh final</th><th>Yang menyetor</th></tr></thead><tbody>
+  <tr><td>Platform dalam negeri berizin OJK yang memfasilitasi jual beli</td><td>0,21%</td><td>Platform</td></tr>
+  <tr><td>Platform luar negeri yang ditunjuk DJP dan memungut pajaknya</td><td>1%</td><td>Platform</td></tr>
+  <tr><td>Platform luar negeri yang belum ditunjuk, atau tidak memungut</td><td>1%</td><td><b>Anda sendiri</b></td></tr>
+  <tr><td>Layanan yang hanya mempertemukan penjual dan pembeli, atau hanya dompet kripto</td><td>0,21%</td><td><b>Anda sendiri</b></td></tr></tbody></table></div>
+  <ul><li>Dihitung dari <b>nilai jual</b>, bukan dari keuntungan. Menukar kripto dengan kripto lain juga kena.</li>
+  <li><b>Setor sendiri</b>: bayar paling lambat tanggal 15 bulan berikutnya, lalu lapor lewat <b>SPT Masa PPh Unifikasi</b> paling lambat tanggal 20.</li>
+  <li>Pastikan pajaknya sudah dipungut: cek <b>bukti pemungutan</b> dari platform.</li>
+  <li>Pajak yang sudah dipotong di luar negeri tidak bisa mengurangi PPh final ini.</li>
+  <li>Kripto yang masih dimiliki pada 31 Desember dicatat di L-1 Bagian A.</li></ul>
+  <p class="note-sm">Tarif ini berlaku sejak 1 Agustus 2025 (PMK 50/2025).</p>`;
+/* ============ CARI SUMBER PENGHASILAN (Revisi 48) ============
+   Kata sehari-hari -> pilihan di pertanyaan 2. Satu kata boleh punya beberapa arti; pengguna yang memilih.
+   [arti, pilihan INC, jenis di DNLJ/NOB (boleh kosong), catatan, kata kunci tambahan].
+   Pilihan '' = tidak dicentang: '#id' di kolom jenis berarti tombolnya menuju pertanyaan itu.
+   Yang golongannya belum pasti (mining, staking, airdrop, forex) sengaja tidak dimuat, atas permintaan pemilik.
+   Golongan mengikuti INC, DNLJ, NOB, dan KODE di berkas ini. Kripto: PMK 50/2025 (PPh Pasal 22 final). Ojol: penegasan DJP Agustus 2026 (PP 20/2026). */
+const KATA = [
+  ['Gaji sebagai karyawan','gaji','','Termasuk THR, bonus, dan lembur dari kantor.','kerja pegawai swasta buruh pabrik kantor upah thr bonus lembur tunjangan kontrak satpam kasir admin'],
+  ['Gaji PNS, PPPK, TNI, atau Polri','gaji','','','asn p3k tentara polisi guru negeri dosen negeri tukin'],
+  ['Guru atau dosen yang digaji sekolah atau kampus','gaji','','','mengajar honorer pengajar'],
+  ['Dokter atau perawat yang digaji rumah sakit atau klinik','gaji','','Punya praktik sendiri juga? Centang juga "Jasa keahlian atau pekerjaan bebas".','bidan tenaga kesehatan nakes apoteker'],
+  ['Pensiun bulanan','gaji','','','pensiunan taspen asabri'],
+  ['Upah harian, mingguan, atau borongan','gaji','','Tukang atau pekerja proyek yang dibayar per hari.','pekerja lepas tukang bangunan kuli serabutan paruh waktu part time harian'],
+  ['JHT yang dicairkan saat masih bekerja','gaji','','Tidak final dan dihitung dengan tarif umum.','bpjs ketenagakerjaan jamsostek jaminan hari tua'],
+  ['Jualan online atau offline','usaha','','','toko warung online shop olshop shopee tokopedia tiktok shop lazada dagang pedagang reseller dropship jual baju makanan kue frozen food kelontong pulsa konter seller marketplace umkm usaha bisnis'],
+  ['Katering, kafe, atau warung makan','usaha','','','restoran rumah makan kopi kedai kuliner catering minuman jajanan'],
+  ['Bengkel, salon, laundry, atau usaha jasa lain','usaha','','','barbershop cukur cuci motor mobil jahit penjahit fotokopi percetakan service elektronik'],
+  ['Ojek atau taksi online, kurir','usaha','','Omzet setahun sampai Rp500 juta tidak kena PPh, tetapi tetap dilaporkan.','ojol driver gojek gocar goride grab maxim shopeefood gofood pengemudi sopir supir online mitra kurir pengantar'],
+  ['Kos-kosan','usaha','','Kos termasuk usaha, bukan sewa bangunan.','kost indekos kosan penginapan homestay'],
+  ['Rental mobil, motor, atau alat sebagai usaha','usaha','','Disewakan rutin.','sewa kendaraan persewaan sewakan'],
+  ['Hasil tani, ternak, kebun, atau ikan','usaha','','','petani pertanian peternak perkebunan sawit karet padi sawah tambak nelayan panen ayam sapi'],
+  ['Praktik dokter, notaris, pengacara, atau konsultan','bebas','','Praktik atas nama sendiri.','bidan psikolog akuntan arsitek advokat ppat penilai apoteker jasa profesi klinik sendiri'],
+  ['Les privat, pelatih, atau pengajar lepas','bebas','','Mengajar atas nama sendiri. Lembaga kursus dengan guru lain termasuk usaha.','guru bimbel mengajar tutor trainer coach instruktur kursus'],
+  ['Content creator, YouTuber, atau selebgram','bebas','','Termasuk endorse dan hasil iklan.','konten kreator influencer tiktoker tiktok adsense youtube instagram blogger vlogger streamer live gift podcast'],
+  ['Artis, musisi, MC, atau atlet','bebas','','','penyanyi pemain musik band model penari pelawak olahragawan pembawa acara seniman pelukis penceramah ustaz dai pendeta'],
+  ['Freelance dengan keahlian sendiri','bebas','','Misalnya desainer, programmer, penulis, penerjemah, atau fotografer yang rutin menerima pesanan.','freelancer desain grafis developer website editor videografer fotografer penulis pekerja lepas'],
+  ['Agen asuransi, MLM, makelar, atau perantara','bebas','','','broker properti calo insurance prudential direct selling penjaja komisi penjualan agen'],
+  ['Affiliate yang rutin dikerjakan','bebas','','Rutin membuat konten dan menyebar tautan.','afiliator afiliasi affiliator shopee tiktok komisi'],
+  ['Affiliate sesekali atau sampingan','','#afil','Dijawab di pertanyaan bukti potong, bagian "Kasus khusus: afiliator".','afiliator afiliasi affiliator shopee tiktok komisi'],
+  ['Menyewakan rumah, ruko, tanah, atau gudang','sewa','','','kontrakan sewa bangunan apartemen kios lahan sawah disewakan sewakan properti mengontrakkan'],
+  ['Menyewakan mobil atau barang pribadi, sesekali','dnl','sewa','','sewa kendaraan motor kamera alat rental sewakan'],
+  ['Bunga deposito, tabungan, atau giro','final','','Pajaknya sudah dipotong bank.','bank rekening simpanan jasa giro bagi hasil syariah'],
+  ['Jual saham di bursa (BEI)','final','','Pajaknya dipotong lewat sekuritas.','trading saham investasi ipo scalping capital gain bursa efek stockbit ajaib'],
+  ['Jual saham yang tidak tercatat di bursa','dnl','jual','Yang dilaporkan keuntungannya.','saham pt perusahaan non bursa kepemilikan'],
+  ['Jual saham di bursa luar negeri','ln','','','saham amerika as us stock investasi trading apple tesla nasdaq etf'],
+  ['Dividen yang diinvestasikan lagi di Indonesia','nonobj','div','Tidak dikenai pajak bila memenuhi syarat investasi.','saham bagi laba reinvestasi deviden investasi'],
+  ['Dividen yang dipakai, tidak diinvestasikan lagi','final','','PPh final 10% disetor sendiri.','saham bagi laba deviden'],
+  ['Dividen dari perusahaan luar negeri','ln','','','saham deviden asing'],
+  ['Untung reksa dana','nonobj','laba','Bukan objek pajak, tetapi tetap dilaporkan.','reksadana bibit bareksa unit penyertaan investasi'],
+  ['Kupon atau bunga obligasi, SBN, dan sukuk ritel','final','','','ori sbr sukri sukuk sr st surat utang negara investasi bunga'],
+  ['Jual kripto','final','','Platform dalam negeri berizin OJK memungut pajaknya. Platform luar negeri yang belum memungut: Anda setor sendiri. Rinciannya ada di langkah L-2 Bagian A.','crypto cripto bitcoin btc ethereum usdt aset digital koin coin token trading indodax tokocrypto pintu binance investasi'],
+  ['Untung jual emas','dnl','jual','Yang dilaporkan keuntungannya: harga jual dikurangi harga beli. Emas yang hanya disimpan dicatat sebagai harta.','logam mulia antam perhiasan emas digital batangan investasi'],
+  ['Untung jual mobil, motor, atau barang pribadi','dnl','jual','Hanya bila untung. Dijual rugi berarti tidak ada keuntungan yang dilaporkan di sini.','bekas second preloved hp laptop jam tas kendaraan'],
+  ['Jual rumah atau tanah','final','','PPh finalnya dibayar saat penjualan.','properti bangunan ruko apartemen kavling'],
+  ['Bunga pinjaman ke teman atau keluarga','dnl','bunga','','meminjamkan uang piutang'],
+  ['Bunga P2P lending','dnl','bunga','Punya bukti potongnya? Cukup isi kodenya di pertanyaan bukti potong, tidak perlu dicentang di sini.','pinjaman online pendanaan lender fintech investasi'],
+  ['Hadiah undian atau doorprize','final','','Ditentukan dengan undian.','giveaway lotre kuis menang'],
+  ['Hadiah lomba atau penghargaan','dnl','hadiah','','juara kompetisi kejuaraan menang turnamen'],
+  ['Hadiah langsung saat belanja','nonobj','hadiah','Semua pembeli mendapatkannya, tanpa diundi.','bonus belanja gratis'],
+  ['Pesangon','final','','','phk berhenti kerja dipecat'],
+  ['JHT yang dicairkan karena pensiun atau berhenti kerja','final','','Dicairkan sekaligus.','bpjs ketenagakerjaan jamsostek jaminan hari tua phk resign'],
+  ['Honor dari APBN/APBD untuk PNS, TNI, Polri, atau pejabat','final','','','honorarium kegiatan panitia instansi pemerintah'],
+  ['Honor atau komisi sesekali','dnl','lain','Punya bukti potongnya? Cukup isi kodenya di pertanyaan bukti potong, tidak perlu dicentang di sini.','narasumber pembicara juri fee moderator sampingan jasa honorarium'],
+  ['Royalti buku, lagu, atau paten','dnl','royalti','Penulis yang sudah menyampaikan pemberitahuan NPPN: pilih "Jasa keahlian atau pekerjaan bebas".','penulis pengarang hak cipta lisensi'],
+  ['Untung selisih kurs','dnl','kurs','','valas dolar mata uang asing tukar'],
+  ['Warisan','nonobj','waris','','waris peninggalan orang tua meninggal'],
+  ['Hibah atau pemberian dari orang tua atau anak kandung','nonobj','hibah','','uang dikasih kiriman transfer ayah ibu bapak rumah tanah'],
+  ['Hibah dari saudara, paman, atau mertua','dnl','hibah','Termasuk objek pajak.','uang dikasih pemberian kakak adik tante om kiriman'],
+  ['Bantuan atau sumbangan yang diterima','nonobj','bantuan','Dari pemberi yang tidak punya hubungan usaha atau pekerjaan dengan Anda.','bansos blt pkh donasi bantuan sosial'],
+  ['Zakat yang diterima','nonobj','zakat','Zakat yang Anda bayar dijawab di pertanyaan zakat.','sedekah infak'],
+  ['Beasiswa','nonobj','beasiswa','','kuliah lpdp kip sekolah'],
+  ['Klaim asuransi jiwa, kesehatan, atau kecelakaan','nonobj','asuransi','','santunan uang pertanggungan unit link'],
+  ['SHU koperasi','nonobj','shu','Untuk anggota koperasi.','sisa hasil usaha'],
+  ['Bunga simpanan koperasi','final','','','tabungan koperasi'],
+  ['Bagian laba CV atau firma','nonobj','laba','','persekutuan komanditer sekutu kongsi usaha bersama'],
+  ['Gaji dari perusahaan luar negeri (kerja remote)','ln','','','wfh remote working asing dollar upwork luar'],
+  ['Tidak bekerja dan tidak punya penghasilan','nihil','','Hanya bila benar-benar tidak ada penghasilan sepanjang tahun.','menganggur pengangguran ibu rumah tangga irt mahasiswa pelajar belum kerja nganggur kosong'],
+  ['Uang pinjaman, KPR, atau pinjol','','#fs-utang','Uang pinjaman bukan penghasilan. Utangnya dijawab di pertanyaan utang.','utang hutang kredit paylater cicilan pinjaman online']
+].map(x => ({t:x[0], k:x[1], j:x[2], n:x[3], w:cbNorm(x[0]).split(' '), e:cbNorm(x[4]).split(' ')}));
+const IQ_ABAI = new Set('saya aku dari yang di ke dan atau untuk dapat punya hasil penghasilan pendapatan uang untung keuntungan jadi sebagai karena dengan pajak dikasih'.split(' '));
+/* beda satu huruf masih dianggap sama, untuk salah ketik */
+function iqMirip(a, b){
+  if (a[0] !== b[0] || Math.abs(a.length - b.length) > 1) return false; let i = 0; while (i < a.length && a[i] === b[i]) i++;
+  return a.slice(i + 1) === b.slice(i + 1) || a.slice(i) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i) || (a[i] === b[i+1] && a[i+1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
+}
+function iqFind(q){
+  const all = cbNorm(q).split(' ').filter(x => x.length > 1), w = all.filter(x => !IQ_ABAI.has(x)), W = w.length ? w : all; if (!W.length) return [];
+  const nilai = (x, o) => o.w.includes(x) ? 5 : o.e.includes(x) ? 4 : o.w.some(y => y.startsWith(x)) ? 3 : x.length > 2 && o.e.some(y => y.startsWith(x)) ? 2 : 0;
+  const cari = f => KATA.map((o, i) => { const a = W.map(x => f(x, o)); return {o, i, c:a.filter(Boolean).length, s:a.reduce((p, n) => p + n, 0)}; }).filter(x => x.c);
+  let a = cari(nilai); if (!a.length) a = cari((x, o) => x.length > 3 && [...o.w, ...o.e].some(y => y.length > 3 && iqMirip(x, y)) ? 1 : 0);
+  const m = Math.max(0, ...a.map(x => x.c)); a = a.filter(x => x.c === m);
+  if (a.some(x => x.s >= 4 * m)) a = a.filter(x => x.s >= 4 * m);   /* ada kata yang persis: yang hanya mirip awalannya tidak ikut */
+  const h = a.sort((x, y) => y.s - x.s || x.i - y.i).map(x => x.o); h.kurang = m < W.length; return h;
+}
+const iqSel = o => o.k === 'dnl' ? '#dnljs .dsel' : o.k === 'nonobj' ? '#nobs .nsel' : '';
+const iqOn = o => { const b = document.getElementById('inc-'+o.k); return !!b && b.checked && (!o.j || [...document.querySelectorAll(iqSel(o))].some(e => e.value === o.j)); };
+function iqPaint(){
+  const q = $('#iq-in').value.trim(), out = $('#iq-out'); $('#iq-c').hidden = !!q;
+  if (!q) { setH(out, ''); return; }
+  const a0 = iqFind(q), a = a0.slice(0, 10);
+  if (!a.length) { setH(out, cbNorm(q).length < 2 ? '' : '<p class="note-sm">Belum ada di daftar. Coba kata lain. Masih ragu? Tanyakan ke Kring Pajak 1500200.</p>'); return; }
+  setH(out, `${a0.kurang ? '<p class="note-sm">Tidak ada yang persis. Ini yang paling mirip; pilih hanya bila sesuai.</p>' : a.length > 1 ? '<p class="note-sm">Pilih yang sesuai dengan keadaan Anda.</p>' : ''}<ul class="iq-r">${a.map(o => { const i = KATA.indexOf(o), c = INC.find(x => x.id === o.k), on = c && iqOn(o), j = !o.j || !c ? null : (o.k === 'dnl' ? DNLJ : NOB).find(x => x[0] === o.j);
+    return `<li${on ? ' class="on"' : ''}><div><b>${esc(o.t)}</b>${c ? `<span class="to"><i>→</i> ${esc(c.t)}${j ? `, jenis: ${esc(j[1])}` : ''}</span>` : ''}${o.n ? `<small>${esc(o.n)}</small>` : ''}</div>${c ? `<button type="button" data-iq="${i}">${on ? '✓ Dicentang, lihat' : 'Centang ini'}</button>` : o.j ? `<button type="button" class="gh" data-iq="${i}">Ke pertanyaannya</button>` : ''}</li>`; }).join('')}</ul>`);
+}
+function iqPick(i){
+  const o = KATA[i], ke = e => e && e.scrollIntoView({block:'center'});
+  if (!o.k) { ke(document.querySelector(o.j === '#afil' ? 'label[for="afil"]' : o.j)); return; }
+  const box = document.getElementById('inc-'+o.k); if (!box) return;
+  if (iqOn(o)) { ke(box.closest('.chk')); return; }
+  if (!box.checked) box.click();   /* lewat klik supaya aturan "Tidak ada penghasilan" dan simpan otomatis ikut jalan */
+  if (o.j && !iqOn(o)) { const e = [...document.querySelectorAll(iqSel(o))].find(x => !x.value) || (o.k === 'dnl' ? addDnljRow() : addNobRow()).querySelector('select'); e.value = o.j; e.dispatchEvent(new Event('change', {bubbles:true})); }
+  sync(); save(); const b = document.querySelector(`[data-iq="${i}"]`); if (b) b.focus({preventScroll:true});
+}
+$('#iq-in').addEventListener('input', iqPaint);
+$('#f').addEventListener('reset', () => setTimeout(iqPaint));
+$('.iq-s').addEventListener('click', e => { const x = e.target.closest('[data-iqx]'), b = e.target.closest('[data-iq]');
+  if (x) { $('#iq-in').value = x.dataset.iqx; iqPaint(); $('#iq-in').focus({preventScroll:true}); } else if (b) iqPick(+b.dataset.iq); });
+var IQ_SIAP = true;
 let JLOAD = false;
 try { const h = location.hash.match(/^#(j[1-4]-[0-9a-z]+)$/i); if (h) JLOAD = ansLoad(h[1]); else { const j = new URLSearchParams(location.search).get('j'); if (j) JLOAD = ansLoad(/^j[1-4]-/i.test(j) ? j : 'SPT1.' + j.replace(/^SPT1\./,'')); } } catch(e) {}
 $('#dnlj-add').addEventListener('click', () => { addDnljRow().querySelector('.dsel').focus(); });
