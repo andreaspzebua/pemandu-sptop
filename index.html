@@ -578,6 +578,17 @@ h1 .ver{display:inline-block;margin-left:8px;font:700 11px/1 var(--f-mono);lette
 .share .qr{width:220px;max-width:70vw;height:auto;image-rendering:pixelated;border:1.5px solid var(--rule);background:#fff}
 .share textarea,.loadcode textarea{width:100%;font:13px/1.4 var(--f-mono);padding:8px;border:1.5px solid var(--rule);min-height:64px;resize:vertical}
 .loadcode{margin-top:10px}
+.intro{scroll-margin-top:76px;background:var(--sheet);border:1.5px solid var(--rule);box-shadow:var(--shadow);margin-bottom:20px}
+.intro button{display:flex;align-items:center;gap:14px;width:100%;padding:10px;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.intro b{display:block;line-height:1.35}
+.intro small{display:block;color:var(--muted);font-size:13.5px;line-height:1.45;margin-top:2px}
+.intro-t{position:relative;flex:0 0 clamp(104px,28%,150px);border:1.5px solid var(--rule)}
+.intro-t img{display:block;width:100%;height:auto}
+.intro-t i{position:absolute;inset:0;margin:auto;width:36px;height:36px;border-radius:50%;background:var(--yellow);border:1.5px solid var(--rule)}
+.intro-t i::after{content:"";position:absolute;left:12px;top:8.5px;border-left:12px solid var(--ink);border-block:8px solid transparent}
+.intro button[aria-expanded="true"] :is(.intro-t,small){display:none}
+.intro video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#14201B}
+@media print{.intro{display:none}}
 .loadcode summary{cursor:pointer;font-weight:700;font-size:14px}
 .loadcode>div{display:grid;gap:8px;margin-top:8px}
 @media print{.expick{display:none}.exnote{display:block}.share,.loadcode,.ceke .row{display:none}}
@@ -758,6 +769,11 @@ html[data-tab="panduan"] .wrap>.foot{width:auto;max-width:none;margin-left:296px
   <div class="fab" id="fab" hidden></div>
   <main>
     <section id="v-pertanyaan" role="tabpanel" aria-labelledby="tab-pertanyaan">
+      <!-- Revisi 50: video pengantar. Berkas video baru diunduh setelah diklik. -->
+      <div class="intro" id="intro">
+        <button type="button" id="intro-b" aria-expanded="false" aria-controls="intro-v"><span class="intro-t"><img src="img/pengantar-poster.webp" alt="" width="1280" height="720"><i aria-hidden="true"></i></span><span><b id="intro-s">Baru pertama kali? Tonton dulu, 1 menit</b><small>Cara kerja SPT di Coretax dan cara memakai pemandu ini.</small></span></button>
+        <div id="intro-v" hidden></div>
+      </div>
       <div class="exbar">
         <p class="note-sm">Pertanyaan bertanda <span class="req" style="margin-left:0">wajib</span> harus dijawab.</p>
       </div>
@@ -4008,11 +4024,21 @@ function auxUpd(tab){
   if (w.scrollWidth > w.clientWidth) w.scrollLeft = t.offsetLeft - (w.clientWidth - t.offsetWidth) / 2;
 }
 const OLDTAB = {bekal:'akun'};   /* tautan lama dari Revisi 1 */
+/* Revisi 50: video pengantar. Ditutup atau pindah tab = berhenti. */
+const introOff = () => { const v = $('#intro-v video'); if (v) v.pause(); };
+$('#intro-b').addEventListener('click', () => {
+  const w = $('#intro-v'), on = w.hidden;
+  if (on && !w.firstChild) { w.innerHTML = '<video controls playsinline preload="none" poster="img/pengantar-poster.webp" src="img/pengantar.mp4" aria-label="Video pengantar Pemandu SPT Tahunan, dengan takarir"></video>'; }
+  w.hidden = !on; $('#intro-b').setAttribute('aria-expanded', String(on));
+  $('#intro-s').textContent = on ? '✕ Tutup video' : 'Baru pertama kali? Tonton dulu, 1 menit';
+  if (on) { const t = w.firstChild.play(); if (t) t.catch(()=>{}); $('#intro').scrollIntoView({block:'start'}); } else introOff();
+});
 function show(tab, anchor){
   tab = OLDTAB[tab] || tab;
   if (!TABS.includes(tab)) tab = 'pertanyaan';
   if (CURTAB === 'panduan' && tab !== 'panduan') PANKEY = VMODE === 'all' ? panKey() : '';
   CURTAB = tab; document.documentElement.dataset.tab = tab;
+  if (tab !== 'pertanyaan') introOff();
   document.querySelectorAll('.tab[data-tab]').forEach(b=>b.setAttribute('aria-selected', String(b.dataset.tab===tab)));
   auxUpd(tab);
   TABS.forEach(k => $('#v-'+k).hidden = k !== tab);
