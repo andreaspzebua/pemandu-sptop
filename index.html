@@ -635,6 +635,21 @@ details.ex.cx>summary::after{content:"Buka ▾"}details.ex.cx[open]>summary::aft
 @media (max-width:560px){.pmc{padding:12px 10px}.pmc-t,.pmc-t thead,.pmc-t tbody{display:block}.pmc-t tr{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--rule)}
   .pmc-t th,.pmc-t td{border:0;padding:5px 3px}.pmc-t th:first-child{display:none}.pmc-t th,.pmc-t tbody td:not(:first-child){text-align:right}.pmc-t td:first-child,.pmc-t td[colspan]{width:auto;grid-column:1/-1}.pmc-t td:first-child{padding-bottom:0}
   .pmc-t input,.pmc-t select{padding:9px 6px}}
+/* Revisi 48: cari sumber penghasilan dengan kata sehari-hari (pertanyaan 2) */
+.iq-s{display:grid;gap:8px;border:1.5px dashed var(--rule);background:var(--sheet-2);padding:12px 14px}
+.iq-s>label{font-size:14.5px}
+.iq-c{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13.5px;color:var(--muted)}
+.iq-c button{appearance:none;background:var(--sheet);border:1.5px solid var(--line);color:var(--ink);padding:6px 11px;min-height:36px;font-size:13.5px;font-weight:600;cursor:pointer}
+.iq-c button:hover{background:var(--yellow-soft);border-color:var(--rule)}
+#iq-out:empty{display:none}#iq-out{display:grid;gap:8px}
+.iq-r{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.iq-r li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;background:var(--sheet);border:1.5px solid var(--rule);padding:10px 12px;font-size:14.5px;line-height:1.5}
+.iq-r li.on{background:var(--green-soft)}
+.iq-r b{display:block}.iq-r small{display:block;font-size:13.5px;color:var(--muted)}
+.iq-r .to{display:block}.iq-r .to i{font-style:normal;font-weight:800;color:var(--green)}
+.iq-r button{appearance:none;background:var(--yellow);border:1.5px solid var(--rule);padding:8px 13px;min-height:44px;font-weight:700;font-size:14px;cursor:pointer}
+.iq-r .on button,.iq-r button.gh{background:var(--sheet)}
+@media(max-width:560px){.iq-r li{grid-template-columns:minmax(0,1fr)}.iq-r button{justify-self:start}}
 /* Revisi 47: daftar langkah di samping hanya ada di tampilan laptop (lihat gaya #laptop) */
 .rail{display:none}
 </style>
@@ -784,6 +799,10 @@ html[data-tab="panduan"] .wrap>.foot{width:auto;max-width:none;margin-left:296px
 
         <div class="qcard" id="q2-card">
           <div class="qhead"><span class="qn">2</span><div><h3>Dari mana saja penghasilan <span id="q2-own">Anda</span> selama tahun pajak yang dilaporkan?<span class="req" id="q2-req">wajib</span></h3><p>Boleh pilih lebih dari satu. Pertanyaan lanjutan muncul tepat di bawah pilihan yang dicentang.</p><p id="q2-istri" hidden><b>Isi penghasilan suami saja.</b> Penghasilan istri dijawab di pertanyaan 3. Suami tidak berpenghasilan? Pilih yang paling bawah, lalu isi pertanyaan 3.</p></div></div>
+          <div class="iq-s"><label for="iq-in"><b>Bingung masuk yang mana?</b> Cari dengan kata sehari-hari.</label>
+            <input class="cin" id="iq-in" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Misalnya kripto, saham, ojol">
+            <div class="iq-c" id="iq-c"><span>Contoh:</span><button type="button" data-iqx="kripto">kripto</button><button type="button" data-iqx="saham">saham</button><button type="button" data-iqx="emas">emas</button><button type="button" data-iqx="kos">kos</button><button type="button" data-iqx="ojol">ojol</button><button type="button" data-iqx="affiliate">affiliate</button></div>
+            <div id="iq-out" aria-live="polite"></div></div>
           <div class="checks" id="incs"></div>
         </div>
 
@@ -936,7 +955,7 @@ const INC = [
   {id:'usaha', t:'Usaha / jualan (UMKM 0,5%)', d:'Toko, warung, online shop, katering, bengkel, salon, rental kendaraan, kos-kosan, produksi. Termasuk kegiatan usaha UMKM yang dikenai PPh final 0,5%.'},
   {id:'bebas', t:'Jasa keahlian atau pekerjaan bebas (NPPN)', d:'Dokter, notaris, konsultan, guru les privat, content creator, influencer, agen asuransi, MLM, affiliate rutin. NPPN = norma: penghasilan bersih dihitung dengan persentase dari omzet, tanpa pembukuan.'},
   {id:'sewa', t:'Sewa tanah atau bangunan', d:'Sewa rumah, ruko, gudang, tanah. Kos-kosan bukan di sini: kos-kosan adalah usaha, pilih "Usaha / jualan" (PPh final UMKM 0,5%).', tag:'final'},
-  {id:'final', t:'Bunga deposito/tabungan, saham bursa, undian, pesangon', d:'Termasuk honor APBN/APBD yang dipotong final.', tag:'final'},
+  {id:'final', t:'Bunga deposito/tabungan, saham bursa, undian, pesangon', d:'Termasuk jual kripto, jual rumah atau tanah, dan honor APBN/APBD yang dipotong final.', tag:'final'},
   {id:'dnl', t:'Penghasilan lainnya (penghasilan sesekali)', d:'Untung jual emas/barang pribadi, sewa mobil pribadi sesekali, hadiah lomba, royalti, bunga pinjaman ke teman.'},
   {id:'nonobj', t:'Warisan, hibah, dividen yang direinvestasikan, penghasilan bukan objek pajak', d:'Hibah dari orang tua/anak kandung, klaim asuransi kesehatan/jiwa, beasiswa, SHU koperasi, dan penghasilan lain yang tidak termasuk objek pajak.', tag:'bukan objek'},
   {id:'ln', t:'Penghasilan dari luar negeri', d:'Gaji kerja remote, dividen atau bunga dari luar negeri.'},
@@ -4065,6 +4084,7 @@ function sync(){
   document.querySelectorAll('.miss').forEach(e=>e.classList.remove('miss'));
   const ok = r.ready && !r.phmt && !r.wifeBlock && !r.blok;
   $('#stepcnt').hidden = !ok; $('#stepcnt').textContent = ok ? r.nSteps : '';
+  if (typeof IQ_SIAP !== 'undefined') iqPaint();
   const sum = $('#sum'); sum.classList.remove('err');
   sum.textContent = r.ready ? (r.phmt ? 'Panduan PH/MT siap.' : r.wifeBlock ? 'Dilaporkan di SPT suami.' : r.blok ? 'NPPN belum diajukan: di luar cakupan pemandu.' : `${r.nSteps} langkah · PTKP ${r.ptkp.code}`) : `Belum dijawab: ${r.miss.map(m=>m[1]).join(', ')}.`;
   return r;
@@ -4233,6 +4253,115 @@ $('#nob-add').addEventListener('click', () => { addNobRow().querySelector('.nsel
 $('#lc-go').addEventListener('click', () => { const m = $('#lc-msg'); let ok = false; try { ok = ansLoad($('#lc-in').value); } catch(e) {}
   m.textContent = ok ? 'Jawaban dari kode sudah dimuat. Periksa lagi pertanyaannya, lalu buka tab Panduan saya.' : 'Kode tidak dikenali. Pastikan seluruh kode tersalin, diawali j1-, j2-, j3-, atau j4-.';
   if (ok) $('#loadcode').open = true; });
+/* ============ CARI SUMBER PENGHASILAN (Revisi 48) ============
+   Kata sehari-hari -> pilihan di pertanyaan 2. Satu kata boleh punya beberapa arti; pengguna yang memilih.
+   [arti, pilihan INC, jenis di DNLJ/NOB (boleh kosong), catatan, kata kunci tambahan].
+   Pilihan '' = tidak dicentang: '#id' di kolom jenis berarti tombolnya menuju pertanyaan itu.
+   Golongan mengikuti INC, DNLJ, NOB, dan KODE di berkas ini. Kripto: PMK 50/2025 (PPh Pasal 22 final). Ojol: penegasan DJP Agustus 2026 (PP 20/2026). */
+const KATA = [
+  ['Gaji sebagai karyawan','gaji','','Termasuk THR, bonus, dan lembur dari kantor.','kerja pegawai swasta buruh pabrik kantor upah thr bonus lembur tunjangan kontrak satpam kasir admin'],
+  ['Gaji PNS, PPPK, TNI, atau Polri','gaji','','','asn p3k tentara polisi guru negeri dosen negeri tukin'],
+  ['Guru atau dosen yang digaji sekolah atau kampus','gaji','','','mengajar honorer pengajar'],
+  ['Dokter atau perawat yang digaji rumah sakit atau klinik','gaji','','Punya praktik sendiri juga? Centang juga "Jasa keahlian atau pekerjaan bebas".','bidan tenaga kesehatan nakes apoteker'],
+  ['Pensiun bulanan','gaji','','','pensiunan taspen asabri'],
+  ['Upah harian, mingguan, atau borongan','gaji','','Tukang atau pekerja proyek yang dibayar per hari.','pekerja lepas tukang bangunan kuli serabutan paruh waktu part time harian'],
+  ['JHT yang dicairkan saat masih bekerja','gaji','','Tidak final dan dihitung dengan tarif umum.','bpjs ketenagakerjaan jamsostek jaminan hari tua'],
+  ['Jualan online atau offline','usaha','','','toko warung online shop olshop shopee tokopedia tiktok shop lazada dagang pedagang reseller dropship jual baju makanan kue frozen food kelontong pulsa konter seller marketplace umkm usaha bisnis'],
+  ['Katering, kafe, atau warung makan','usaha','','','restoran rumah makan kopi kedai kuliner catering minuman jajanan'],
+  ['Bengkel, salon, laundry, atau usaha jasa lain','usaha','','','barbershop cukur cuci motor mobil jahit penjahit fotokopi percetakan service elektronik'],
+  ['Ojek atau taksi online, kurir','usaha','','Omzet setahun sampai Rp500 juta tidak kena PPh, tetapi tetap dilaporkan.','ojol driver gojek gocar goride grab maxim shopeefood gofood pengemudi sopir supir online mitra kurir pengantar'],
+  ['Kos-kosan','usaha','','Kos termasuk usaha, bukan sewa bangunan.','kost indekos kosan penginapan homestay'],
+  ['Rental mobil, motor, atau alat sebagai usaha','usaha','','Disewakan rutin.','sewa kendaraan persewaan sewakan'],
+  ['Hasil tani, ternak, kebun, atau ikan','usaha','','','petani pertanian peternak perkebunan sawit karet padi sawah tambak nelayan panen ayam sapi'],
+  ['Praktik dokter, notaris, pengacara, atau konsultan','bebas','','Praktik atas nama sendiri.','bidan psikolog akuntan arsitek advokat ppat penilai apoteker jasa profesi klinik sendiri'],
+  ['Les privat, pelatih, atau pengajar lepas','bebas','','Mengajar atas nama sendiri. Lembaga kursus dengan guru lain termasuk usaha.','guru bimbel mengajar tutor trainer coach instruktur kursus'],
+  ['Content creator, YouTuber, atau selebgram','bebas','','Termasuk endorse dan hasil iklan.','konten kreator influencer tiktoker tiktok adsense youtube instagram blogger vlogger streamer live gift podcast'],
+  ['Artis, musisi, MC, atau atlet','bebas','','','penyanyi pemain musik band model penari pelawak olahragawan pembawa acara seniman pelukis penceramah ustaz dai pendeta'],
+  ['Freelance dengan keahlian sendiri','bebas','','Misalnya desainer, programmer, penulis, penerjemah, atau fotografer yang rutin menerima pesanan.','freelancer desain grafis developer website editor videografer fotografer penulis pekerja lepas'],
+  ['Agen asuransi, MLM, makelar, atau perantara','bebas','','','broker properti calo insurance prudential direct selling penjaja komisi penjualan agen'],
+  ['Affiliate yang rutin dikerjakan','bebas','','Rutin membuat konten dan menyebar tautan.','afiliator afiliasi affiliator shopee tiktok komisi'],
+  ['Affiliate sesekali atau sampingan','','#afil','Dijawab di pertanyaan bukti potong, bagian "Kasus khusus: afiliator".','afiliator afiliasi affiliator shopee tiktok komisi'],
+  ['Menyewakan rumah, ruko, tanah, atau gudang','sewa','','','kontrakan sewa bangunan apartemen kios lahan sawah disewakan sewakan properti mengontrakkan'],
+  ['Menyewakan mobil atau barang pribadi, sesekali','dnl','sewa','','sewa kendaraan motor kamera alat rental sewakan'],
+  ['Bunga deposito, tabungan, atau giro','final','','Pajaknya sudah dipotong bank.','bank rekening simpanan jasa giro bagi hasil syariah'],
+  ['Jual saham di bursa (BEI)','final','','Pajaknya dipotong lewat sekuritas.','trading saham investasi ipo scalping capital gain bursa efek stockbit ajaib'],
+  ['Jual saham yang tidak tercatat di bursa','dnl','jual','Yang dilaporkan keuntungannya.','saham pt perusahaan non bursa kepemilikan'],
+  ['Jual saham di bursa luar negeri','ln','','','saham amerika as us stock investasi trading apple tesla nasdaq etf'],
+  ['Dividen yang diinvestasikan lagi di Indonesia','nonobj','div','Tidak dikenai pajak bila memenuhi syarat investasi.','saham bagi laba reinvestasi deviden investasi'],
+  ['Dividen yang dipakai, tidak diinvestasikan lagi','final','','PPh final 10% disetor sendiri.','saham bagi laba deviden'],
+  ['Dividen dari perusahaan luar negeri','ln','','','saham deviden asing'],
+  ['Untung reksa dana','nonobj','laba','Bukan objek pajak, tetapi tetap dilaporkan.','reksadana bibit bareksa unit penyertaan investasi'],
+  ['Kupon atau bunga obligasi, SBN, dan sukuk ritel','final','','','ori sbr sukri sukuk sr st surat utang negara investasi bunga'],
+  ['Jual kripto','final','','Lewat platform dalam negeri, pajaknya dipungut platform. Lewat platform luar negeri, bisa jadi Anda harus menyetor sendiri.','crypto cripto bitcoin btc ethereum usdt aset digital koin coin token trading indodax tokocrypto pintu binance investasi'],
+  ['Untung jual emas','dnl','jual','Yang dilaporkan keuntungannya: harga jual dikurangi harga beli. Emas yang hanya disimpan dicatat sebagai harta.','logam mulia antam perhiasan emas digital batangan investasi'],
+  ['Untung jual mobil, motor, atau barang pribadi','dnl','jual','Hanya bila untung. Dijual rugi berarti tidak ada keuntungan yang dilaporkan di sini.','bekas second preloved hp laptop jam tas kendaraan'],
+  ['Jual rumah atau tanah','final','','PPh finalnya dibayar saat penjualan.','properti bangunan ruko apartemen kavling'],
+  ['Bunga pinjaman ke teman atau keluarga','dnl','bunga','','meminjamkan uang piutang'],
+  ['Bunga P2P lending','dnl','bunga','Punya bukti potongnya? Cukup isi kodenya di pertanyaan bukti potong, tidak perlu dicentang di sini.','pinjaman online pendanaan lender fintech investasi'],
+  ['Hadiah undian atau doorprize','final','','Ditentukan dengan undian.','giveaway lotre kuis menang'],
+  ['Hadiah lomba atau penghargaan','dnl','hadiah','','juara kompetisi kejuaraan menang turnamen'],
+  ['Hadiah langsung saat belanja','nonobj','hadiah','Semua pembeli mendapatkannya, tanpa diundi.','bonus belanja gratis'],
+  ['Pesangon','final','','','phk berhenti kerja dipecat'],
+  ['JHT yang dicairkan karena pensiun atau berhenti kerja','final','','Dicairkan sekaligus.','bpjs ketenagakerjaan jamsostek jaminan hari tua phk resign'],
+  ['Honor dari APBN/APBD untuk PNS, TNI, Polri, atau pejabat','final','','','honorarium kegiatan panitia instansi pemerintah'],
+  ['Honor atau komisi sesekali','dnl','lain','Punya bukti potongnya? Cukup isi kodenya di pertanyaan bukti potong, tidak perlu dicentang di sini.','narasumber pembicara juri fee moderator sampingan jasa honorarium'],
+  ['Royalti buku, lagu, atau paten','dnl','royalti','Penulis yang sudah menyampaikan pemberitahuan NPPN: pilih "Jasa keahlian atau pekerjaan bebas".','penulis pengarang hak cipta lisensi'],
+  ['Untung selisih kurs','dnl','kurs','','valas dolar mata uang asing tukar'],
+  ['Warisan','nonobj','waris','','waris peninggalan orang tua meninggal'],
+  ['Hibah atau pemberian dari orang tua atau anak kandung','nonobj','hibah','','uang dikasih kiriman transfer ayah ibu bapak rumah tanah'],
+  ['Hibah dari saudara, paman, atau mertua','dnl','hibah','Termasuk objek pajak.','uang dikasih pemberian kakak adik tante om kiriman'],
+  ['Bantuan atau sumbangan yang diterima','nonobj','bantuan','Dari pemberi yang tidak punya hubungan usaha atau pekerjaan dengan Anda.','bansos blt pkh donasi bantuan sosial'],
+  ['Zakat yang diterima','nonobj','zakat','Zakat yang Anda bayar dijawab di pertanyaan zakat.','sedekah infak'],
+  ['Beasiswa','nonobj','beasiswa','','kuliah lpdp kip sekolah'],
+  ['Klaim asuransi jiwa, kesehatan, atau kecelakaan','nonobj','asuransi','','santunan uang pertanggungan unit link'],
+  ['SHU koperasi','nonobj','shu','Untuk anggota koperasi.','sisa hasil usaha'],
+  ['Bunga simpanan koperasi','final','','','tabungan koperasi'],
+  ['Bagian laba CV atau firma','nonobj','laba','','persekutuan komanditer sekutu kongsi usaha bersama'],
+  ['Gaji dari perusahaan luar negeri (kerja remote)','ln','','','wfh remote working asing dollar upwork luar'],
+  ['Tidak bekerja dan tidak punya penghasilan','nihil','','Hanya bila benar-benar tidak ada penghasilan sepanjang tahun.','menganggur pengangguran ibu rumah tangga irt mahasiswa pelajar belum kerja nganggur kosong'],
+  ['Uang pinjaman, KPR, atau pinjol','','#fs-utang','Uang pinjaman bukan penghasilan. Utangnya dijawab di pertanyaan utang.','utang hutang kredit paylater cicilan pinjaman online'],
+  ['Mining, staking, atau airdrop kripto','','','Pemandu belum memastikan tempat melaporkannya. Tanyakan ke Kring Pajak 1500200 atau KPP.','crypto cripto bitcoin tambang penambang koin'],
+  ['Trading forex atau futures','','','Pemandu belum memastikan tempat melaporkannya. Tanyakan ke Kring Pajak 1500200 atau KPP.','valas berjangka trader binary komoditas']
+].map(x => ({t:x[0], k:x[1], j:x[2], n:x[3], w:cbNorm(x[0]).split(' '), e:cbNorm(x[4]).split(' ')}));
+const IQ_ABAI = new Set('saya aku dari yang di ke dan atau untuk dapat punya hasil penghasilan pendapatan uang untung keuntungan jadi sebagai karena dengan pajak dikasih'.split(' '));
+/* beda satu huruf masih dianggap sama, untuk salah ketik */
+function iqMirip(a, b){
+  if (a[0] !== b[0] || Math.abs(a.length - b.length) > 1) return false; let i = 0; while (i < a.length && a[i] === b[i]) i++;
+  return a.slice(i + 1) === b.slice(i + 1) || a.slice(i) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i) || (a[i] === b[i+1] && a[i+1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
+}
+function iqFind(q){
+  const all = cbNorm(q).split(' ').filter(x => x.length > 1), w = all.filter(x => !IQ_ABAI.has(x)), W = w.length ? w : all; if (!W.length) return [];
+  const nilai = (x, o) => o.w.includes(x) ? 5 : o.e.includes(x) ? 4 : o.w.some(y => y.startsWith(x)) ? 3 : x.length > 2 && o.e.some(y => y.startsWith(x)) ? 2 : 0;
+  const cari = f => KATA.map((o, i) => { const a = W.map(x => f(x, o)); return {o, i, c:a.filter(Boolean).length, s:a.reduce((p, n) => p + n, 0)}; }).filter(x => x.c);
+  let a = cari(nilai); if (!a.length) a = cari((x, o) => x.length > 3 && [...o.w, ...o.e].some(y => y.length > 3 && iqMirip(x, y)) ? 1 : 0);
+  const m = Math.max(0, ...a.map(x => x.c)); a = a.filter(x => x.c === m);
+  if (a.some(x => x.s >= 4 * m)) a = a.filter(x => x.s >= 4 * m);   /* ada kata yang persis: yang hanya mirip awalannya tidak ikut */
+  return a.sort((x, y) => y.s - x.s || x.i - y.i).map(x => x.o);
+}
+const iqSel = o => o.k === 'dnl' ? '#dnljs .dsel' : o.k === 'nonobj' ? '#nobs .nsel' : '';
+const iqOn = o => { const b = document.getElementById('inc-'+o.k); return !!b && b.checked && (!o.j || [...document.querySelectorAll(iqSel(o))].some(e => e.value === o.j)); };
+function iqPaint(){
+  const q = $('#iq-in').value.trim(), out = $('#iq-out'); $('#iq-c').hidden = !!q;
+  if (!q) { setH(out, ''); return; }
+  const a = iqFind(q).slice(0, 10);
+  if (!a.length) { setH(out, cbNorm(q).length < 2 ? '' : '<p class="note-sm">Belum ada di daftar. Coba kata lain, atau pilih yang paling mirip di bawah.</p>'); return; }
+  setH(out, `${a.length > 1 ? '<p class="note-sm">Pilih yang sesuai dengan keadaan Anda.</p>' : ''}<ul class="iq-r">${a.map(o => { const i = KATA.indexOf(o), c = INC.find(x => x.id === o.k), on = c && iqOn(o), j = !o.j || !c ? null : (o.k === 'dnl' ? DNLJ : NOB).find(x => x[0] === o.j);
+    return `<li${on ? ' class="on"' : ''}><div><b>${esc(o.t)}</b>${c ? `<span class="to"><i>→</i> ${esc(c.t)}${j ? `, jenis: ${esc(j[1])}` : ''}</span>` : ''}${o.n ? `<small>${esc(o.n)}</small>` : ''}</div>${c ? `<button type="button" data-iq="${i}">${on ? '✓ Dicentang, lihat' : 'Centang ini'}</button>` : o.j ? `<button type="button" class="gh" data-iq="${i}">Ke pertanyaannya</button>` : ''}</li>`; }).join('')}</ul>`);
+}
+function iqPick(i){
+  const o = KATA[i], ke = e => e && e.scrollIntoView({block:'center'});
+  if (!o.k) { ke(document.querySelector(o.j === '#afil' ? 'label[for="afil"]' : o.j)); return; }
+  const box = document.getElementById('inc-'+o.k); if (!box) return;
+  if (iqOn(o)) { ke(box.closest('.chk')); return; }
+  if (!box.checked) box.click();   /* lewat klik supaya aturan "Tidak ada penghasilan" dan simpan otomatis ikut jalan */
+  if (o.j && !iqOn(o)) { const e = [...document.querySelectorAll(iqSel(o))].find(x => !x.value) || (o.k === 'dnl' ? addDnljRow() : addNobRow()).querySelector('select'); e.value = o.j; e.dispatchEvent(new Event('change', {bubbles:true})); }
+  sync(); save(); const b = document.querySelector(`[data-iq="${i}"]`); if (b) b.focus({preventScroll:true});
+}
+$('#iq-in').addEventListener('input', iqPaint);
+$('#f').addEventListener('reset', () => setTimeout(iqPaint));
+$('.iq-s').addEventListener('click', e => { const x = e.target.closest('[data-iqx]'), b = e.target.closest('[data-iq]');
+  if (x) { $('#iq-in').value = x.dataset.iqx; iqPaint(); $('#iq-in').focus({preventScroll:true}); } else if (b) iqPick(+b.dataset.iq); });
+var IQ_SIAP = true;
 let JLOAD = false;
 try { const h = location.hash.match(/^#(j[1-4]-[0-9a-z]+)$/i); if (h) JLOAD = ansLoad(h[1]); else { const j = new URLSearchParams(location.search).get('j'); if (j) JLOAD = ansLoad(/^j[1-4]-/i.test(j) ? j : 'SPT1.' + j.replace(/^SPT1\./,'')); } } catch(e) {}
 $('#dnlj-add').addEventListener('click', () => { addDnljRow().querySelector('.dsel').focus(); });
