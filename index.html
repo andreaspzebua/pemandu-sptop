@@ -2203,6 +2203,7 @@ function buildSteps(r){
         [81,85,17,14,'Klik <b>Simpan</b>.']]}],
     post:['Setelah dipindahkan, penghasilan istri tidak lagi menambah pajak suami.','Pindah kerja dan bukti potongnya belum digabung? Tambahkan satu baris untuk tiap pemberi kerja, lalu hitung ulang PPh setahun istri. Bila kurang, tanyakan cara menyetornya ke KPP.']});
   if (r.sewa || r.fin || r.finI || r.bpFinal || (r.bpUmkm && !r.umkmOK)) add('L-2', {t:'L-2 Bagian A: penghasilan final lainnya', w:'Tab L-2 → Bagian A', img:'l2a-final', flow:[K('pph-final')],
+    exs: r.fin || r.finI ? [{cx:1, sum:'Jual kripto? Cek apakah pajaknya perlu Anda setor sendiri', h:KRIPTO_H()}] : null,
     pre:['PPh final yang <b>dipotong pihak lain</b> dan ada bukti potong atas nama Anda biasanya <b>sudah terisi otomatis</b> di tabel ini setelah Posting SPT.'],
     kd: kdBox('Cek dulu, tambahkan hanya bila belum ada', [
       r.kdBy('L2A','UMKMX').length ? kcs(r.kdBy('L2A','UMKMX'))+': cari barisnya di tabel, lalu cocokkan DPP dan PPh-nya dengan bukti potong.' : 'Cocokkan tiap baris yang sudah ada dengan bukti potong PPh final Anda (kolom Sifat Pemotongan tertulis FINAL).',
@@ -4253,10 +4254,22 @@ $('#nob-add').addEventListener('click', () => { addNobRow().querySelector('.nsel
 $('#lc-go').addEventListener('click', () => { const m = $('#lc-msg'); let ok = false; try { ok = ansLoad($('#lc-in').value); } catch(e) {}
   m.textContent = ok ? 'Jawaban dari kode sudah dimuat. Periksa lagi pertanyaannya, lalu buka tab Panduan saya.' : 'Kode tidak dikenali. Pastikan seluruh kode tersalin, diawali j1-, j2-, j3-, atau j4-.';
   if (ok) $('#loadcode').open = true; });
+/* Revisi 49: siapa yang menyetor PPh final kripto. PMK 50/2025 Pasal 12, 13, 20 sampai 22; tanggal setor dan lapor dari contoh di lampirannya. */
+const KRIPTO_H = () => `<div class="tblwrap"><table><thead><tr><th>Tempat menjual</th><th>PPh final</th><th>Yang menyetor</th></tr></thead><tbody>
+  <tr><td>Platform dalam negeri yang memfasilitasi jual beli</td><td>0,21%</td><td>Platform</td></tr>
+  <tr><td>Platform luar negeri yang ditunjuk DJP dan memungut pajaknya</td><td>1%</td><td>Platform</td></tr>
+  <tr><td>Platform luar negeri yang belum ditunjuk, atau tidak memungut</td><td>1%</td><td><b>Anda sendiri</b></td></tr>
+  <tr><td>Layanan yang hanya mempertemukan penjual dan pembeli, atau hanya dompet kripto</td><td>0,21%</td><td><b>Anda sendiri</b></td></tr></tbody></table></div>
+  <ul><li>Dihitung dari <b>nilai jual</b>, bukan dari keuntungan. Menukar kripto dengan kripto lain juga kena.</li>
+  <li><b>Setor sendiri</b>: bayar paling lambat tanggal 15 bulan berikutnya, lalu lapor lewat <b>SPT Masa PPh Unifikasi</b> paling lambat tanggal 20.</li>
+  <li>Cek riwayat transaksi di platform untuk memastikan pajaknya sudah dipungut.</li>
+  <li>Kripto yang masih dimiliki pada 31 Desember dicatat di L-1 Bagian A.</li></ul>
+  <p class="note-sm">Tarif ini berlaku sejak 1 Agustus 2025 (PMK 50/2025).</p>`;
 /* ============ CARI SUMBER PENGHASILAN (Revisi 48) ============
    Kata sehari-hari -> pilihan di pertanyaan 2. Satu kata boleh punya beberapa arti; pengguna yang memilih.
    [arti, pilihan INC, jenis di DNLJ/NOB (boleh kosong), catatan, kata kunci tambahan].
    Pilihan '' = tidak dicentang: '#id' di kolom jenis berarti tombolnya menuju pertanyaan itu.
+   Yang golongannya belum pasti (mining, staking, airdrop, forex) sengaja tidak dimuat, atas permintaan pemilik.
    Golongan mengikuti INC, DNLJ, NOB, dan KODE di berkas ini. Kripto: PMK 50/2025 (PPh Pasal 22 final). Ojol: penegasan DJP Agustus 2026 (PP 20/2026). */
 const KATA = [
   ['Gaji sebagai karyawan','gaji','','Termasuk THR, bonus, dan lembur dari kantor.','kerja pegawai swasta buruh pabrik kantor upah thr bonus lembur tunjangan kontrak satpam kasir admin'],
@@ -4292,7 +4305,7 @@ const KATA = [
   ['Dividen dari perusahaan luar negeri','ln','','','saham deviden asing'],
   ['Untung reksa dana','nonobj','laba','Bukan objek pajak, tetapi tetap dilaporkan.','reksadana bibit bareksa unit penyertaan investasi'],
   ['Kupon atau bunga obligasi, SBN, dan sukuk ritel','final','','','ori sbr sukri sukuk sr st surat utang negara investasi bunga'],
-  ['Jual kripto','final','','Lewat platform dalam negeri, pajaknya dipungut platform. Lewat platform luar negeri, bisa jadi Anda harus menyetor sendiri.','crypto cripto bitcoin btc ethereum usdt aset digital koin coin token trading indodax tokocrypto pintu binance investasi'],
+  ['Jual kripto','final','','Platform dalam negeri umumnya sudah memungut pajaknya. Platform luar negeri yang belum memungut: Anda setor sendiri. Rinciannya ada di langkah L-2 Bagian A.','crypto cripto bitcoin btc ethereum usdt aset digital koin coin token trading indodax tokocrypto pintu binance investasi'],
   ['Untung jual emas','dnl','jual','Yang dilaporkan keuntungannya: harga jual dikurangi harga beli. Emas yang hanya disimpan dicatat sebagai harta.','logam mulia antam perhiasan emas digital batangan investasi'],
   ['Untung jual mobil, motor, atau barang pribadi','dnl','jual','Hanya bila untung. Dijual rugi berarti tidak ada keuntungan yang dilaporkan di sini.','bekas second preloved hp laptop jam tas kendaraan'],
   ['Jual rumah atau tanah','final','','PPh finalnya dibayar saat penjualan.','properti bangunan ruko apartemen kavling'],
@@ -4319,9 +4332,7 @@ const KATA = [
   ['Bagian laba CV atau firma','nonobj','laba','','persekutuan komanditer sekutu kongsi usaha bersama'],
   ['Gaji dari perusahaan luar negeri (kerja remote)','ln','','','wfh remote working asing dollar upwork luar'],
   ['Tidak bekerja dan tidak punya penghasilan','nihil','','Hanya bila benar-benar tidak ada penghasilan sepanjang tahun.','menganggur pengangguran ibu rumah tangga irt mahasiswa pelajar belum kerja nganggur kosong'],
-  ['Uang pinjaman, KPR, atau pinjol','','#fs-utang','Uang pinjaman bukan penghasilan. Utangnya dijawab di pertanyaan utang.','utang hutang kredit paylater cicilan pinjaman online'],
-  ['Mining, staking, atau airdrop kripto','','','Pemandu belum memastikan tempat melaporkannya. Tanyakan ke Kring Pajak 1500200 atau KPP.','crypto cripto bitcoin tambang penambang koin'],
-  ['Trading forex atau futures','','','Pemandu belum memastikan tempat melaporkannya. Tanyakan ke Kring Pajak 1500200 atau KPP.','valas berjangka trader binary komoditas']
+  ['Uang pinjaman, KPR, atau pinjol','','#fs-utang','Uang pinjaman bukan penghasilan. Utangnya dijawab di pertanyaan utang.','utang hutang kredit paylater cicilan pinjaman online']
 ].map(x => ({t:x[0], k:x[1], j:x[2], n:x[3], w:cbNorm(x[0]).split(' '), e:cbNorm(x[4]).split(' ')}));
 const IQ_ABAI = new Set('saya aku dari yang di ke dan atau untuk dapat punya hasil penghasilan pendapatan uang untung keuntungan jadi sebagai karena dengan pajak dikasih'.split(' '));
 /* beda satu huruf masih dianggap sama, untuk salah ketik */
@@ -4336,16 +4347,16 @@ function iqFind(q){
   let a = cari(nilai); if (!a.length) a = cari((x, o) => x.length > 3 && [...o.w, ...o.e].some(y => y.length > 3 && iqMirip(x, y)) ? 1 : 0);
   const m = Math.max(0, ...a.map(x => x.c)); a = a.filter(x => x.c === m);
   if (a.some(x => x.s >= 4 * m)) a = a.filter(x => x.s >= 4 * m);   /* ada kata yang persis: yang hanya mirip awalannya tidak ikut */
-  return a.sort((x, y) => y.s - x.s || x.i - y.i).map(x => x.o);
+  const h = a.sort((x, y) => y.s - x.s || x.i - y.i).map(x => x.o); h.kurang = m < W.length; return h;
 }
 const iqSel = o => o.k === 'dnl' ? '#dnljs .dsel' : o.k === 'nonobj' ? '#nobs .nsel' : '';
 const iqOn = o => { const b = document.getElementById('inc-'+o.k); return !!b && b.checked && (!o.j || [...document.querySelectorAll(iqSel(o))].some(e => e.value === o.j)); };
 function iqPaint(){
   const q = $('#iq-in').value.trim(), out = $('#iq-out'); $('#iq-c').hidden = !!q;
   if (!q) { setH(out, ''); return; }
-  const a = iqFind(q).slice(0, 10);
-  if (!a.length) { setH(out, cbNorm(q).length < 2 ? '' : '<p class="note-sm">Belum ada di daftar. Coba kata lain, atau pilih yang paling mirip di bawah.</p>'); return; }
-  setH(out, `${a.length > 1 ? '<p class="note-sm">Pilih yang sesuai dengan keadaan Anda.</p>' : ''}<ul class="iq-r">${a.map(o => { const i = KATA.indexOf(o), c = INC.find(x => x.id === o.k), on = c && iqOn(o), j = !o.j || !c ? null : (o.k === 'dnl' ? DNLJ : NOB).find(x => x[0] === o.j);
+  const a0 = iqFind(q), a = a0.slice(0, 10);
+  if (!a.length) { setH(out, cbNorm(q).length < 2 ? '' : '<p class="note-sm">Belum ada di daftar. Coba kata lain. Masih ragu? Tanyakan ke Kring Pajak 1500200.</p>'); return; }
+  setH(out, `${a0.kurang ? '<p class="note-sm">Tidak ada yang persis. Ini yang paling mirip; pilih hanya bila sesuai.</p>' : a.length > 1 ? '<p class="note-sm">Pilih yang sesuai dengan keadaan Anda.</p>' : ''}<ul class="iq-r">${a.map(o => { const i = KATA.indexOf(o), c = INC.find(x => x.id === o.k), on = c && iqOn(o), j = !o.j || !c ? null : (o.k === 'dnl' ? DNLJ : NOB).find(x => x[0] === o.j);
     return `<li${on ? ' class="on"' : ''}><div><b>${esc(o.t)}</b>${c ? `<span class="to"><i>→</i> ${esc(c.t)}${j ? `, jenis: ${esc(j[1])}` : ''}</span>` : ''}${o.n ? `<small>${esc(o.n)}</small>` : ''}</div>${c ? `<button type="button" data-iq="${i}">${on ? '✓ Dicentang, lihat' : 'Centang ini'}</button>` : o.j ? `<button type="button" class="gh" data-iq="${i}">Ke pertanyaannya</button>` : ''}</li>`; }).join('')}</ul>`);
 }
 function iqPick(i){
