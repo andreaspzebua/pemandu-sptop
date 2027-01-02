@@ -663,6 +663,12 @@ details.ex.cx>summary::after{content:"Buka ▾"}details.ex.cx[open]>summary::aft
 @media(max-width:560px){.iq-r li{grid-template-columns:minmax(0,1fr)}.iq-r button{justify-self:start}}
 /* Revisi 47: daftar langkah di samping hanya ada di tampilan laptop (lihat gaya #laptop) */
 .rail{display:none}
+
+.h1av{position:relative;padding-left:calc(var(--av) + 14px);--av:84px}
+.by-av{position:absolute;left:0;top:50%;transform:translateY(-50%);width:var(--av);height:var(--av);border-radius:50%}
+@media(max-width:600px){.h1av{--av:58px;padding-left:calc(var(--av) + 10px);font-size:clamp(1.3rem,7vw,1.9rem)}}
+@media(max-width:375px){.h1av{--av:48px;padding-left:calc(var(--av) + 9px);font-size:clamp(1.2rem,6.7vw,1.6rem)}}
+@media(min-width:1000px){html[data-tab="panduan"] .h1av{--av:36px}}
 </style>
 <!-- Revisi 47: susunan khusus layar lebar. Tidak berlaku di HP, jendela sempit, cetakan, dan tidak ikut ke unduhan HTML (buildHTML) maupun PDF (semua aturan berawalan #). -->
 <style id="laptop" media="screen and (min-width:1100px)">
@@ -740,7 +746,7 @@ html[data-tab="panduan"] .wrap>.foot{width:auto;max-width:none;margin-left:296px
 <div class="wrap">
   <header class="top">
     <p class="kicker">SPT Tahunan PPh Orang Pribadi · Coretax · Tahun pajak 2025 dan seterusnya</p>
-    <h1><span class="h1a">Pemandu <mark>SPT Tahunan</mark></span><span class="h1b">bagi Orang Pribadi</span> <small class="by">by <a href="https://taxyapper.my.id" target="_blank" rel="noopener">taxyapper</a><span class="ver" title="Versi pemandu">v1.0</span></small></h1>
+    <h1 class="h1av"><img class="by-av" src="img/taxyapper.webp" width="266" height="266" alt=""><span class="h1a">Pemandu <mark>SPT Tahunan</mark></span><span class="h1b">bagi Orang Pribadi</span> <small class="by">by <a href="https://taxyapper.my.id" target="_blank" rel="noopener">taxyapper</a><span class="ver" title="Versi pemandu">v1.0</span></small></h1>
     <p class="lede">Jawab beberapa pertanyaan, lalu ikuti langkah bergambar Coretax sesuai kondisi Anda. Untuk Wajib Pajak yang tidak menyelenggarakan pembukuan.</p>
     <div class="dl" id="dl" role="note" aria-label="Batas lapor SPT Tahunan" hidden></div>
     <p class="note-sm">SPT 2024 ke belakang: lapor lewat DJP Online. <span class="upd">Terakhir diperbarui: <time datetime="2027-01-02">2 Januari 2027</time>.</span></p>
